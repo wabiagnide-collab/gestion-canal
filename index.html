@@ -2733,5 +2733,148 @@ function renderParametres(view){
 
 render();
 </script>
+  <script>
+(function(){
+  const CLOUD_URL = 'https://script.google.com/macros/s/AKfycbyMZaCQ6K9QODMyxzk-Kbe4pN98De5_PP9X94YPP04yRkR63NhZErDA0s83Pstkmq3xwA/exec';
+  const CLOUD_TOKEN = 'CANAL_GABON_SECRET_2026';
+  if(!CLOUD_URL || CLOUD_URL.includes('COLLEZ_VOTRE')) return;
+
+  const COLS = ['sales','recharges','payments','partners','diverseCommissions','users','audit'];
+  const LS_SNAP = 'canal_cloud_snap_v3';
+  const LS_DEL = 'canal_cloud_del_v3';
+  let prevSnap = {};
+  try { prevSnap = JSON.parse(localStorage.getItem(LS_SNAP) || '{}'); } catch(e){}
+  let syncing = false, lastUpdated = '';
+
+  function ensureTombstones(){
+    if(!state.tombstones) state.tombstones = {};
+    ['sales','recharges','payments','partners','diverseCommissions','users'].forEach(c => {
+      if(!state.tombstones[c]) state.tombstones[c] = {};
+    });
+  }
+
+  function rebuildSnap(){
+    prevSnap = { settings: JSON.stringify(state.settings || {}) };
+    COLS.forEach(col => {
+      prevSnap[col] = {};
+      (state[col] || []).forEach(it => {
+        if(it && it.id) prevSnap[col][it.id] = JSON.stringify(it);
+      });
+    });
+    localStorage.setItem(LS_SNAP, JSON.stringify(prevSnap));
+  }
+
+  function stampChanges(){
+    const now = Date.now();
+    ensureTombstones();
+    if (prevSnap.settings && JSON.stringify(state.settings || {}) !== prevSnap.settings) {
+      state._settingsUpdatedAt = now;
+    }
+    COLS.forEach(col => {
+      const arr = state[col] || [];
+      const curMap = {};
+      arr.forEach(item => {
+        if(!item || !item.id) return;
+        curMap[item.id] = item;
+        const sig = JSON.stringify(item);
+        const oldSig = prevSnap[col] ? prevSnap[col][item.id] : null;
+        if(!oldSig || oldSig !== sig){
+          if(col === 'sales' && oldSig){
+            let oldObj = null;
+            try { oldObj = JSON.parse(oldSig); } catch(e){}
+            if(oldObj){
+              if(item.canal !== oldObj.canal || item.canalbox !== oldObj.canalbox || item.note !== oldObj.note){
+                item._amountUpdatedAt = now;
+              }
+              if(!!item.settledCanal !== !!oldObj.settledCanal){
+                item._settledCanalUpdatedAt = now;
+              }
+              if(!!item.settledCanalbox !== !!oldObj.settledCanalbox){
+                item._settledCanalboxUpdatedAt = now;
+              }
+            }
+          }
+          item._updatedAt = now;
+        }
+      });
+      if(prevSnap[col]){
+        Object.keys(prevSnap[col]).forEach(oldId => {
+          if(!curMap[oldId] && state.tombstones[col]){
+            state.tombstones[col][oldId] = now;
+          }
+        });
+      }
+    });
+    localStorage.setItem(LS_DEL, JSON.stringify(state.tombstones || {}));
+    rebuildSnap();
+  }
+
+  function applyServer(srv){
+    if(!srv) return;
+    COLS.forEach(col => { if(Array.isArray(srv[col])) state[col] = srv[col]; });
+    if(srv.settings) state.settings = srv.settings;
+    if(srv._settingsUpdatedAt) state._settingsUpdatedAt = srv._settingsUpdatedAt;
+    if(srv.tombstones) state.tombstones = srv.tombstones;
+    try {
+      localStorage.setItem('gestion_sous_compte_canal_v3', JSON.stringify(state));
+      localStorage.setItem('gestion_sous_compte_canal_v2', JSON.stringify(state));
+      localStorage.setItem('gestion_sous_compte_canal_v1', JSON.stringify(state));
+    } catch(e){}
+    rebuildSnap();
+    if(typeof render === 'function') render();
+  }
+
+  async function pushSync(){
+    if(syncing) return;
+    syncing = true;
+    try {
+      stampChanges();
+      const res = await fetch(CLOUD_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          token: CLOUD_TOKEN,
+          state: state
+        })
+      });
+      const out = await res.json();
+      if(out && out.ok){
+        lastUpdated = out.updatedAt || '';
+        applyServer(out.state);
+      }
+    } catch(e){ console.warn('Sync cloud:', e); }
+    finally { syncing = false; }
+  }
+
+  async function pullSync(){
+    if(syncing) return;
+    syncing = true;
+    try {
+      const res = await fetch(CLOUD_URL + '?token=' + encodeURIComponent(CLOUD_TOKEN) + '&t=' + Date.now());
+      const out = await res.json();
+      if(out && out.ok){
+        if(out.state && out.updatedAt && out.updatedAt !== lastUpdated){
+          lastUpdated = out.updatedAt;
+          applyServer(out.state);
+        }
+      }
+    } catch(e){}
+    finally { syncing = false; }
+  }
+
+  const _oldSave = window.saveState;
+  window.saveState = function(){
+    if(_oldSave) _oldSave();
+    setTimeout(pushSync, 200);
+  };
+
+  if(!prevSnap.settings) rebuildSnap();
+  setTimeout(async () => {
+    await pullSync();
+    await pushSync();
+  }, 800);
+  setInterval(pullSync, 10000);
+})();
+</script>
 </body>
 </html>
