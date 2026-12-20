@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestion Sous-Compte Canal+ / CanalBox</title>
+<style>
+:root{
+  --bg:#f3f6fb; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --canal:#0b1220; --cyan:#06b6d4; --cyan-dark:#0891b2; --gold:#f59e0b;
+  --green:#16a34a; --red:#dc2626; --blue:#2563eb;
+  --radius:14px;
+}
+body.dark{
+  --bg:#0b1220; --card:#111827; --ink:#e5e7eb; --muted:#94a3b8; --line:#1f2937;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.topbar{background:linear-gradient(135deg,#0b1220,#111827);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+h1{font-size:16px;margin:0}
+.brand p{margin:2px 0 0;color:#94a3b8;font-size:12px}
+.top-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.user-chip{background:rgba(255,255,255,.1);padding:6px 10px;border-radius:999px;font-size:12px;color:#e2e8f0;display:flex;gap:6px;align-items:center}
+.role-badge{background:#06b6d4;color:#001018;font-weight:800;padding:2px 7px;border-radius:999px;font-size:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tab-btn{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600;font-size:13px}
+.tab-btn.active{background:var(--canal);color:#fff;border-color:var(--canal)}
+main{padding:16px;max-width:1450px;margin:0 auto}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+.section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.section h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.section h3{font-size:14px;margin:16px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.card-top{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.card-ico{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}
+.card-ico svg{display:block}
+.card strong{font-size:18px;letter-spacing:-.3px;word-break:break-word}
+.card small{font-size:11px;color:var(--muted)}
+.card.canal{border-left:4px solid #0b1220}
+.card.cyan{border-left:4px solid var(--cyan)}
+.card.green{border-left:4px solid var(--green)}
+.card.orange{border-left:4px solid var(--gold)}
+.card.blue{border-left:4px solid var(--blue)}
+.card.red{border-left:4px solid var(--red)}
+.up{color:var(--green);font-weight:700}
+.down{color:var(--red);font-weight:700}
+.flat{color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+input,select,textarea,button{font:inherit}
+.input, select.input{padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;background:var(--card);color:var(--ink);min-height:38px}
+.input:focus{outline:2px solid rgba(6,182,212,.35);border-color:var(--cyan)}
+.input:disabled{opacity:.6;cursor:not-allowed}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid #cbd5e1;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;min-height:38px}
+.btn:hover{filter:brightness(.97)}
+.btn-primary{background:var(--canal);color:#fff;border-color:var(--canal)}
+.btn-cyan{background:var(--cyan-dark);color:#fff;border-color:var(--cyan-dark)}
+.btn-danger{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.btn-sm{padding:6px 9px;min-height:32px;font-size:12px;border-radius:8px}
+.table-wrap{overflow-x:auto}
+table.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th,.table td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.table th:first-child,.table td:first-child{text-align:left}
+.table th{background:rgba(148,163,184,.12);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.table tr:hover td{background:rgba(148,163,184,.06)}
+.table tfoot td{font-weight:800;background:rgba(148,163,184,.12);border-top:2px solid #cbd5e1}
+.num-input{width:110px;text-align:right}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.note-box{background:#ecfeff;border:1px solid #a5f3fc;color:#155e75;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.5}
+body.dark .note-box{background:#083344;border-color:#155e75;color:#cffafe}
+.warn-box{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.5}
+body.dark .warn-box{background:#451a03;border-color:#92400e;color:#fde68a}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#e2e8f0;color:#334155}
+body.dark .badge{background:#1e293b;color:#cbd5e1}
+.badge.green{background:#dcfce7;color:#166534}
+.badge.red{background:#fee2e2;color:#991b1b}
+.badge.cyan{background:#cffafe;color:#155e75}
+.badge.orange{background:#ffedd5;color:#9a3412}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin-bottom:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 1px 2px rgba(15,23,42,.04);display:flex;flex-direction:column;gap:10px;min-width:0}
+.panel-head{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.panel-head h3{margin:0;font-size:15px}
+.panel-head .small{margin-left:auto}
+.panel-canal{border-top:4px solid #0b1220}
+.panel-canalbox{border-top:4px solid var(--cyan)}
+.panel-comm{border-top:4px solid var(--green)}
+.spark{width:100%;height:64px;display:block}
+.spark-cap{font-size:11px;color:var(--muted)}
+.hbars{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.hbar{display:grid;grid-template-columns:120px 1fr 120px;gap:8px;align-items:center;font-size:12px}
+.hbar-label{color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar-track{height:10px;background:rgba(148,163,184,.25);border-radius:999px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:999px}
+.hbar-val{text-align:right;font-variant-numeric:tabular-nums}
+.bulletin{border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;color:#0f172a}
+.bulletin-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:12px}
+.bulletin h2{margin:0;font-size:18px}
+.bulletin .small{color:#475569}
+.small{font-size:12px;color:var(--muted)}
+.right{text-align:right}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:999;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0b1220,#111827)}
+.login-card{background:#fff;color:#0f172a;border-radius:18px;padding:24px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.login-logo{display:flex;gap:8px;margin-bottom:10px}
+.login-card h1{font-size:18px;margin:0 0 4px}
+.login-card .field{margin-top:10px}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.chart-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+@media(max-width:700px){
+ main{padding:10px}
+ .section,.panel{padding:12px;border-radius:12px}
+ .card strong{font-size:16px}
+ .hbar{grid-template-columns:90px 1fr 92px}
+ .num-input{width:88px}
+ .hide-mobile{display:none}
+ .topbar{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+/* =========================================================
+   CONSTANTES & OUTILS
+========================================================= */
+const LS_KEY = 'gestion_sous_compte_canal_v2';
+const LS_SESSION = 'gestion_canal_session_uid';
+const SS_SESSION = 'gestion_canal_session_uid';
+
+const DEFAULT_PARTNER_NAMES = [
+  "BLA A DROITE","MEBIAME","SAMBALE","EPI","GAYE OWENDO","GAF POUBELLE",
+  "BESTIEUX 1","BESTIEUX 2","AWOUNDOU","MOUSSA","AKIM NATION","TIDIANE",
+  "SAWAB","ZARE/DJIDE","HERVE","FROMAGER","MIRIS"
+];
+
+const DEFAULT_SETTINGS = {
+  grossisteCanal: 4.16,
+  grossisteCanalbox: 3,
+  defaultPartnerCanal: 3,
+  defaultPartnerCanalbox: 2,
+  initialCanal: 0,
+  initialCanalbox: 0,
+  lowBalanceThreshold: 0,
+  unpaidAlertDays: 3,
+  currency: {
+    symbol: 'FCFA',
+    position: 'after',
+    separator: ' ',
+    decimals: 0,
+    decimalSeparator: ',',
+    secondaryEnabled: false,
+    secondarySymbol: 'CAD',
+    secondaryRate: 0.0022
+  }
+};
+
+const ROLE_LABELS = { admin: 'Administrateur', manager: 'Gérant', viewer: 'Lecture seule' };
+
+const PERMS = {
+  'dashboard.view': ['admin','manager','viewer'],
+  'saisie.view': ['admin','manager','viewer'],
+  'saisie.edit': ['admin','manager'],
+  'sales.delete': ['admin','manager'],
+  'sales.validate': ['admin','manager'],
+  'recharges.view': ['admin','manager','viewer'],
+  'recharges.edit': ['admin','manager'],
+  'recharges.delete': ['admin','manager'],
+  'partenaires.view': ['admin','manager','viewer'],
+  'partners.edit': ['admin'],
+  'partners.delete': ['admin'],
+  'rapports.view': ['admin','manager','viewer'],
+  'payments.edit': ['admin','manager'],
+  'settings.view': ['admin'],
+  'settings.edit': ['admin'],
+  'users.edit': ['admin'],
+  'data.export': ['admin','manager'],
+  'data.import': ['admin'],
+  'data.reset': ['admin'],
+  'audit.view': ['admin'],
+  'diverse.edit': ['admin']
+};
+
+const TABS = [
+  { id:'dashboard', label:'📊 Tableau de bord', perm:'dashboard.view' },
+  { id:'saisie', label:'✍️ Saisie ventes', perm:'saisie.view' },
+  { id:'recharges', label:'🔋 Recharges', perm:'recharges.view' },
+  { id:'partenaires', label:'👥 Partenaires', perm:'partenaires.view' },
+  { id:'rapports', label:'🧾 Rapports & bulletins', perm:'rapports.view' },
+  { id:'parametres', label:'⚙️ Administration', perm:'settings.view' }
+];
+
+const MONTH_NAMES_SHORT = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function sGet(store, key){
+  try { return (store==='local'?localStorage:sessionStorage).getItem(key); } catch(e){ return null; }
+}
+function sSet(store, key, val){
+  try {
+    const s = store==='local'?localStorage:sessionStorage;
+    if(val===null || val===undefined) s.removeItem(key); else s.setItem(key, String(val));
+  } catch(e){}
+}
+
+function hashPin(pin){
+  let h = 5381;
+  const s = 'canal_salt_v2_' + String(pin);
+  for(let i=0;i<s.length;i++){ h = ((h<<5)+h) + s.charCodeAt(i); h = h>>>0; }
+  return 'h' + h.toString(36);
+}
+
+function localDateStr(d=new Date()){
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function todayStr(){ return localDateStr(); }
+function currentMonth(){ return todayStr().slice(0,7); }
+function prevMonth(m){
+  let [y,mo] = m.split('-').map(Number);
+  mo--; if(mo===0){ mo=12; y--; }
+  return `${y}-${String(mo).padStart(2,'0')}`;
+}
+function endOfMonth(month){
+  const [y,m] = month.split('-').map(Number);
+  const d = new Date(y, m, 0);
+  return `${y}-${String(m).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function dateDaysAgo(days){
+  const d = new Date();
+  d.setDate(d.getDate() - days);
+  return localDateStr(d);
+}
+function monthLabel(m){
+  if(!/^\d{4}-\d{2}$/.test(m)) return m;
+  const [y,mo] = m.split('-');
+  return `${MONTH_NAMES_SHORT[parseInt(mo,10)-1]} ${y}`;
+}
+function fmtDay(dateStr){
+  const s = String(dateStr||'');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const [y,m,d] = s.split('-');
+  return `${d}/${m}/${y}`;
+}
+function fmtDateTime(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  const day = String(d.getDate()).padStart(2,'0');
+  const mo = String(d.getMonth()+1).padStart(2,'0');
+  const h = String(d.getHours()).padStart(2,'0');
+  const mi = String(d.getMinutes()).padStart(2,'0');
+  return `${day}/${mo} ${h}:${mi}`;
+}
+function esc(v){
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function n(v){
+  if(v===undefined || v===null) return 0;
+  const s = String(v).replace(/\s/g,'').replace(',','.');
+  const x = parseFloat(s);
+  return Number.isFinite(x) ? x : 0;
+}
+function numOr(v, def=0){
+  if(v===undefined || v===null || v==='') return def;
+  const x = Number(v);
+  return Number.isFinite(x) ? x : def;
+}
+function r2(v){ return Math.round((Number(v)||0)*100)/100; }
+
+function formatMoneyWith(v, c){
+  c = c || {};
+  const dec = Math.max(0, Math.min(4, Number(c.decimals)||0));
+  let x = Number(v)||0;
+  const neg = x < 0;
+  x = Math.abs(x);
+  let s = x.toFixed(dec);
+  let parts = s.split('.');
+  let int = parts[0];
+  let frac = parts[1] || '';
+  const sep = (c.separator === undefined) ? ' ' : c.separator;
+  int = int.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  let out = dec>0 ? int + (c.decimalSeparator||',') + frac : int;
+  const sym = c.symbol || '';
+  if(sym){
+    out = (c.position==='before') ? (sym + ' ' + out) : (out + ' ' + sym);
+  }
+  return (neg?'-':'') + out;
+}
+function fmtMoney(v){ return formatMoneyWith(v, state.settings.currency); }
+function fmtQty(v){ return Math.round(Number(v)||0).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' '); }
+function fmtSecondary(v){
+  const c = state.settings.currency || {};
+  if(!c.secondaryEnabled || !c.secondaryRate) return '';
+  const val = (Number(v)||0) * Number(c.secondaryRate);
+  if(!Number.isFinite(val)) return '';
+  const s = val.toLocaleString('fr-FR',{maximumFractionDigits:2});
+  return `≈ ${s} ${c.secondarySymbol||''}`;
+}
+
+/* Logos SVG intégrés */
+function logoCanal(size=26){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b1220"/><rect x="3" y="3" width="26" height="26" rx="5" fill="none" stroke="#334155" stroke-width="1"/><text x="16" y="21" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="12" fill="#ffffff">C+</text></svg>`;
+}
+function logoCanalbox(size=26){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#06b6d4"/><rect x="3" y="3" width="26" height="26" rx="5" fill="none" stroke="#0e7490" stroke-width="1"/><text x="16" y="21" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="11" fill="#001018">CB</text></svg>`;
+}
+
+/* =========================================================
+   ÉTAT & NORMALISATION
+========================================================= */
+function defaultUsers(){
+  return [{
+    id: 'u_admin',
+    name: 'Propriétaire',
+    role: 'admin',
+    pinHash: hashPin('1234'),
+    active: true,
+    createdAt: new Date().toISOString()
+  }];
+}
+
+function makeDefaultState(){
+  return {
+    settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+    partners: DEFAULT_PARTNER_NAMES.map((name,i)=>({
+      id: 'p'+(i+1),
+      name,
+      rateCanal: DEFAULT_SETTINGS.defaultPartnerCanal,
+      rateCanalbox: DEFAULT_SETTINGS.defaultPartnerCanalbox
+    })),
+    sales: [],
+    recharges: [],
+    payments: [],
+    diverseCommissions: [],
+    users: defaultUsers(),
+    audit: []
+  };
+}
+
+function normalizeState(data){
+  const def = makeDefaultState();
+  const rs = data.settings || {};
+  const cur = rs.currency || {};
+  const settings = {
+    grossisteCanal: numOr(rs.grossisteCanal, DEFAULT_SETTINGS.grossisteCanal),
+    grossisteCanalbox: numOr(rs.grossisteCanalbox, DEFAULT_SETTINGS.grossisteCanalbox),
+    defaultPartnerCanal: numOr(rs.defaultPartnerCanal, DEFAULT_SETTINGS.defaultPartnerCanal),
+    defaultPartnerCanalbox: numOr(rs.defaultPartnerCanalbox, DEFAULT_SETTINGS.defaultPartnerCanalbox),
+    initialCanal: numOr(rs.initialCanal, DEFAULT_SETTINGS.initialCanal),
+    initialCanalbox: numOr(rs.initialCanalbox, DEFAULT_SETTINGS.initialCanalbox),
+    lowBalanceThreshold: numOr(rs.lowBalanceThreshold, DEFAULT_SETTINGS.lowBalanceThreshold),
+    unpaidAlertDays: numOr(rs.unpaidAlertDays, DEFAULT_SETTINGS.unpaidAlertDays),
+    currency: {
+      symbol: cur.symbol !== undefined ? String(cur.symbol) : DEFAULT_SETTINGS.currency.symbol,
+      position: cur.position === 'before' ? 'before' : 'after',
+      separator: cur.separator !== undefined ? String(cur.separator) : DEFAULT_SETTINGS.currency.separator,
+      decimals: Math.max(0, Math.min(4, numOr(cur.decimals, DEFAULT_SETTINGS.currency.decimals))),
+      decimalSeparator: cur.decimalSeparator !== undefined ? String(cur.decimalSeparator) : DEFAULT_SETTINGS.currency.decimalSeparator,
+      secondaryEnabled: !!cur.secondaryEnabled,
+      secondarySymbol: cur.secondarySymbol !== undefined ? String(cur.secondarySymbol) : DEFAULT_SETTINGS.currency.secondarySymbol,
+      secondaryRate: numOr(cur.secondaryRate, DEFAULT_SETTINGS.currency.secondaryRate)
+    }
+  };
+
+  const partners = Array.isArray(data.partners)
+    ? data.partners.map((p,i)=>({
+        id: p.id ? String(p.id) : 'p'+i+'_'+uid(),
+        name: String(p.name || 'Partenaire'),
+        rateCanal: numOr(p.rateCanal, settings.defaultPartnerCanal),
+        rateCanalbox: numOr(p.rateCanalbox, settings.defaultPartnerCanalbox)
+      }))
+    : def.partners;
+
+  const sales = Array.isArray(data.sales)
+    ? data.sales.map(x=>{
+        const oldSettled = !!x.settled;
+        const oldAt = x.settledAt || null;
+        return {
+          id: String(x.id || uid()),
+          date: (String(x.date || '').slice(0,10)) || todayStr(),
+          partnerId: String(x.partnerId || ''),
+          canal: numOr(x.canal, 0),
+          canalbox: numOr(x.canalbox, 0),
+          note: String(x.note || ''),
+          settledCanal: x.settledCanal !== undefined ? !!x.settledCanal : oldSettled,
+          settledCanalAt: x.settledCanalAt || (oldSettled ? oldAt : null) || null,
+          settledCanalbox: x.settledCanalbox !== undefined ? !!x.settledCanalbox : oldSettled,
+          settledCanalboxAt: x.settledCanalboxAt || (oldSettled ? oldAt : null) || null
+        };
+      })
+    : [];
+
+  const recharges = Array.isArray(data.recharges)
+    ? data.recharges.map(x=>({
+        id: String(x.id || uid()),
+        date: (String(x.date || '').slice(0,10)) || todayStr(),
+        canal: numOr(x.canal, 0),
+        canalbox: numOr(x.canalbox, 0),
+        note: String(x.note || '')
+      }))
+    : [];
+
+  const payments = Array.isArray(data.payments)
+    ? data.payments.map(x=>({
+        id: String(x.id || uid()),
+        date: (String(x.date || '').slice(0,10)) || todayStr(),
+        partnerId: String(x.partnerId || ''),
+        month: String(x.month || (String(x.date || todayStr()).slice(0,7))),
+        amount: numOr(x.amount, 0),
+        note: String(x.note || '')
+      }))
+    : [];
+
+  const diverseCommissions = Array.isArray(data.diverseCommissions)
+    ? data.diverseCommissions.map(x=>({
+        id: String(x.id || uid()),
+        label: String(x.label || 'Divers'),
+        type: x.type === 'fixed' ? 'fixed' : 'percent',
+        base: ['salesC','salesCB','salesTotal','rechargeC','rechargeCB','rechargeTotal','none'].includes(x.base) ? x.base : 'none',
+        value: numOr(x.value, 0),
+        sign: x.sign === '-' ? '-' : '+',
+        month: /^\d{4}-\d{2}$/.test(String(x.month||'')) ? String(x.month) : '',
+        active: x.active !== false
+      }))
+    : [];
+
+  let users = Array.isArray(data.users)
+    ? data.users.map((u,i)=>({
+        id: u.id ? String(u.id) : 'u_'+i+'_'+uid(),
+        name: String(u.name || 'Utilisateur'),
+        role: ['admin','manager','viewer'].includes(u.role) ? u.role : 'viewer',
+        pinHash: u.pinHash ? String(u.pinHash) : hashPin('1234'),
+        active: u.active !== false,
+        createdAt: u.createdAt ? String(u.createdAt) : new Date().toISOString()
+      }))
+    : def.users;
+
+  if(!users.some(u=>u.role==='admin' && u.active)){
+    users.push({
+      id: 'u_admin', name:'Propriétaire', role:'admin',
+      pinHash: hashPin('1234'), active:true, createdAt:new Date().toISOString()
+    });
+  }
+
+  const audit = Array.isArray(data.audit)
+    ? data.audit.slice(-500).map(x=>({
+        id: String(x.id || uid()),
+        at: String(x.at || new Date().toISOString()),
+        userName: String(x.userName || '—'),
+        role: String(x.role || '—'),
+        action: String(x.action || ''),
+        details: String(x.details || '')
+      }))
+    : [];
+
+  return { settings, partners, sales, recharges, payments, diverseCommissions, users, audit };
+}
+
+function loadState(){
+  try {
+    const raw = sGet('local', LS_KEY);
+    if(!raw) return makeDefaultState();
+    return normalizeState(JSON.parse(raw));
+  } catch(e){ return makeDefaultState(); }
+}
+function saveState(){
+  try { sSet('local', LS_KEY, JSON.stringify(state)); }
+  catch(e){ console.warn('Sauvegarde impossible', e); }
+}
+
+let state = loadState();
+let currentUserId = sGet('local', LS_SESSION) || sGet('session', SS_SESSION) || null;
+
+const ui = {
+  tab: 'dashboard',
+  month: currentMonth(),
+  saisieDate: todayStr(),
+  rechargeDate: todayStr(),
+  reportMonth: currentMonth(),
+  reportPartner: (state.partners[0] && state.partners[0].id) || '',
+  filter: 'all',
+  search: ''
+};
+
+/* =========================================================
+   SESSION & PERMISSIONS
+========================================================= */
+function currentUser(){
+  if(!currentUserId) return null;
+  return state.users.find(u=>u.id===currentUserId && u.active) || null;
+}
+function can(perm){
+  const u = currentUser();
+  if(!u) return false;
+  return (PERMS[perm] || []).includes(u.role);
+}
+function requireCan(perm){
+  if(can(perm)) return true;
+  toast('Accès refusé pour ce rôle');
+  return false;
+}
+function logAudit(action, details){
+  const u = currentUser();
+  state.audit.push({
+    id: uid(), at: new Date().toISOString(),
+    userName: u ? u.name : '—', role: u ? u.role : '—',
+    action: action || '', details: details || ''
+  });
+  if(state.audit.length > 500) state.audit = state.audit.slice(-500);
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* =========================================================
+   CALCULS
+========================================================= */
+function partnerById(id){ return state.partners.find(p=>p.id===id); }
+function ratesFor(partnerId){
+  const p = partnerById(partnerId);
+  return {
+    c: p ? Number(p.rateCanal)||0 : Number(state.settings.defaultPartnerCanal)||0,
+    cb: p ? Number(p.rateCanalbox)||0 : Number(state.settings.defaultPartnerCanalbox)||0
+  };
+}
+
+function computeDiverse(st, month){
+  st.diverseLines = [];
+  st.diverseTotal = 0;
+  (state.diverseCommissions || []).forEach(dc=>{
+    if(!dc.active) return;
+    if(dc.month && dc.month !== month) return;
+    let baseVal = 0;
+    switch(dc.base){
+      case 'salesC': baseVal = st.salesC; break;
+      case 'salesCB': baseVal = st.salesCB; break;
+      case 'salesTotal': baseVal = st.salesC + st.salesCB; break;
+      case 'rechargeC': baseVal = st.rechargePaidC; break;
+      case 'rechargeCB': baseVal = st.rechargePaidCB; break;
+      case 'rechargeTotal': baseVal = st.rechargePaidC + st.rechargePaidCB; break;
+      default: baseVal = 0;
+    }
+    let amt = dc.type==='percent' ? baseVal * (Number(dc.value)||0)/100 : (Number(dc.value)||0);
+    if(dc.sign === '-') amt = -amt;
+    st.diverseTotal += amt;
+    st.diverseLines.push({ label: dc.label || 'Divers', amount: amt });
+  });
+}
+
+function monthStats(month){
+  const st = {
+    salesC:0, salesCB:0, totalSales:0,
+    settledC:0, settledCB:0, pendingC:0, pendingCB:0,
+    rechargePaidC:0, rechargePaidCB:0,
+    creditedC:0, creditedCB:0,
+    grossisteCommC:0, grossisteCommCB:0, grossisteComm:0,
+    partnerCommC:0, partnerCommCB:0, partnerComm:0,
+    diverseTotal:0, diverseLines:[],
+    resteC:0, resteCB:0, marge:0,
+    byPartner:{}
+  };
+  const rc = (Number(state.settings.grossisteCanal)||0)/100;
+  const rcb = (Number(state.settings.grossisteCanalbox)||0)/100;
+
+  state.sales.forEach(s=>{
+    if(String(s.date).slice(0,7) !== month) return;
+    const c = Number(s.canal)||0;
+    const cb = Number(s.canalbox)||0;
+    st.salesC += c;
+    st.salesCB += cb;
+    if(s.settledCanal) st.settledC += c; else st.pendingC += c;
+    if(s.settledCanalbox) st.settledCB += cb; else st.pendingCB += cb;
+
+    const r = ratesFor(s.partnerId);
+    const commC = c * r.c / 100;
+    const commCB = cb * r.cb / 100;
+    st.partnerCommC += commC;
+    st.partnerCommCB += commCB;
+
+    if(!st.byPartner[s.partnerId]){
+      st.byPartner[s.partnerId] = {
+        canal:0, canalbox:0, commC:0, commCB:0, comm:0,
+        settledC:0, pendingC:0, settledCB:0, pendingCB:0
+      };
+    }
+    const bp = st.byPartner[s.partnerId];
+    bp.canal += c; bp.canalbox += cb;
+    bp.commC += commC; bp.commCB += commCB;
+    bp.comm += commC + commCB;
+    if(s.settledCanal) bp.settledC += c; else bp.pendingC += c;
+    if(s.settledCanalbox) bp.settledCB += cb; else bp.pendingCB += cb;
+  });
+
+  state.recharges.forEach(r0=>{
+    if(String(r0.date).slice(0,7) !== month) return;
+    const c = Number(r0.canal)||0;
+    const cb = Number(r0.canalbox)||0;
+    st.rechargePaidC += c;
+    st.rechargePaidCB += cb;
+    st.creditedC += c * (1 + rc);
+    st.creditedCB += cb * (1 + rcb);
+    st.grossisteCommC += c * rc;
+    st.grossisteCommCB += cb * rcb;
+  });
+
+  st.totalSales = st.salesC + st.salesCB;
+  st.grossisteComm = st.grossisteCommC + st.grossisteCommCB;
+  st.partnerComm = st.partnerCommC + st.partnerCommCB;
+  st.resteC = st.grossisteCommC - st.partnerCommC;
+  st.resteCB = st.grossisteCommCB - st.partnerCommCB;
+
+  computeDiverse(st, month);
+
+  st.marge = st.grossisteComm + st.diverseTotal - st.partnerComm;
+  return st;
+}
+
+function soldeUpTo(dateStr){
+  let creditC = Number(state.settings.initialCanal)||0;
+  let creditCB = Number(state.settings.initialCanalbox)||0;
+  let salesC = 0, salesCB = 0;
+  const rc = (Number(state.settings.grossisteCanal)||0)/100;
+  const rcb = (Number(state.settings.grossisteCanalbox)||0)/100;
+
+  state.recharges.forEach(r=>{
+    if(String(r.date) <= dateStr){
+      creditC += (Number(r.canal)||0) * (1 + rc);
+      creditCB += (Number(r.canalbox)||0) * (1 + rcb);
+    }
+  });
+  state.sales.forEach(s=>{
+    if(String(s.date) <= dateStr){
+      salesC += Number(s.canal)||0;
+      salesCB += Number(s.canalbox)||0;
+    }
+  });
+  return { canal: creditC - salesC, canalbox: creditCB - salesCB };
+}
+function soldeAt(month){ return soldeUpTo(endOfMonth(month)); }
+
+function dayStats(dateStr){
+  const st = { salesC:0, salesCB:0, settledC:0, settledCB:0, pendingC:0, pendingCB:0, rechargeC:0, rechargeCB:0 };
+  state.sales.forEach(s=>{
+    if(s.date !== dateStr) return;
+    const c = Number(s.canal)||0, cb = Number(s.canalbox)||0;
+    st.salesC += c; st.salesCB += cb;
+    if(s.settledCanal) st.settledC += c; else st.pendingC += c;
+    if(s.settledCanalbox) st.settledCB += cb; else st.pendingCB += cb;
+  });
+  state.recharges.forEach(r=>{
+    if(r.date !== dateStr) return;
+    st.rechargeC += Number(r.canal)||0;
+    st.rechargeCB += Number(r.canalbox)||0;
+  });
+  return st;
+}
+
+function yearStats(year){
+  const res = {
+    months:{}, salesC:0, salesCB:0, totalSales:0,
+    rechargePaid:0, grossisteComm:0, partnerComm:0, diverseTotal:0, marge:0
+  };
+  for(let m=1; m<=12; m++){
+    const ms = `${year}-${String(m).padStart(2,'0')}`;
+    const st = monthStats(ms);
+    res.months[m] = st;
+    res.salesC += st.salesC;
+    res.salesCB += st.salesCB;
+    res.totalSales += st.totalSales;
+    res.rechargePaid += st.rechargePaidC + st.rechargePaidCB;
+    res.grossisteComm += st.grossisteComm;
+    res.partnerComm += st.partnerComm;
+    res.diverseTotal += st.diverseTotal;
+    res.marge += st.marge;
+  }
+  return res;
+}
+
+function paymentsFor(partnerId, month){
+  return state.payments
+    .filter(x=>x.partnerId===partnerId && (x.month || String(x.date).slice(0,7))===month)
+    .reduce((a,x)=>a+(Number(x.amount)||0),0);
+}
+
+function deltaHtml(cur, prev){
+  cur = Number(cur)||0; prev = Number(prev)||0;
+  if(!prev) return cur ? '<span class="up">▲ nouveau</span>' : '<span class="flat">—</span>';
+  const d = (cur-prev)/prev*100;
+  const cls = d>=0 ? 'up' : 'down';
+  return `<span class="${cls}">${d>=0?'▲':'▼'} ${Math.abs(d).toLocaleString('fr-FR',{maximumFractionDigits:1})} %</span>`;
+}
+
+/* =========================================================
+   GRAPHIQUES & CARTES
+========================================================= */
+function svgBars(values, color, h=64){
+  const w = 240;
+  const n = values.length || 1;
+  const gap = 2;
+  const bw = (w - gap*(n+1))/n;
+  const max = Math.max(1, ...values.map(v=>Math.abs(Number(v)||0)));
+  let rects = '';
+  values.forEach((v,i)=>{
+    const val = Math.abs(Number(v)||0);
+    const bh = val ? Math.max(2, (val/max)*(h-6)) : 1;
+    const x = gap + i*(bw+gap);
+    rects += `<rect x="${x.toFixed(1)}" y="${(h-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5" fill="${color}" opacity="${val?0.9:0.2}"/>`;
+  });
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${rects}</svg>`;
+}
+
+function hbars(items){
+  const max = Math.max(1, ...items.map(x=>Math.abs(Number(x.value)||0)));
+  return `<div class="hbars">${items.map(x=>{
+    const val = Number(x.value)||0;
+    const w = Math.min(100, Math.round(Math.abs(val)/max*100));
+    return `<div class="hbar">
+      <span class="hbar-label">${esc(x.label)}</span>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${w}%;background:${x.color||'#0891b2'}"></div></div>
+      <b class="hbar-val">${fmtMoney(val)}</b>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function cardHtml(icon, label, value, sub, cls){
+  return `<div class="card ${cls||''}">
+    <div class="card-top"><span class="card-ico">${icon}</span><span>${esc(label)}</span></div>
+    <strong>${value}</strong>
+    ${sub ? `<small>${sub}</small>` : ''}
+  </div>`;
+}
+
+/* =========================================================
+   RENDU GÉNÉRAL
+========================================================= */
+function render(){
+  const app = document.getElementById('app');
+  const u = currentUser();
+  if(!u){ renderLogin(); return; }
+
+  const allowed = TABS.filter(t=>can(t.perm));
+  if(!allowed.length){
+    app.innerHTML = '<div class="section"><h2>Accès insuffisant</h2><p class="small">Votre compte n’a accès à aucun module.</p></div>';
+    return;
+  }
+  if(!allowed.some(t=>t.id===ui.tab)) ui.tab = allowed[0].id;
+
+  app.innerHTML = `
+    <header class="topbar">
+      <div class="brand">
+        <div style="display:flex;gap:6px;align-items:center">${logoCanal(30)}${logoCanalbox(30)}</div>
+        <div>
+          <h1>Gestion Sous-Compte Canal+ / CanalBox</h1>
+          <p>Ventes partenaires · Recharges · Commissions · Soldes</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="user-chip">👤 ${esc(u.name)} <span class="role-badge">${esc(ROLE_LABELS[u.role])}</span></span>
+        <button class="btn btn-sm" id="themeBtn" title="Mode sombre">🌙</button>
+        <button class="btn btn-sm" id="logoutBtn">Déconnexion</button>
+      </div>
+    </header>
+    <nav class="tabs">
+      ${allowed.map(t=>`<button class="tab-btn ${ui.tab===t.id?'active':''}" data-tab="${t.id}">${t.label}</button>`).join('')}
+    </nav>
+    <main id="view"></main>
+    <footer>Gestion Sous-Compte Canal+ / CanalBox — sauvegarde locale dans le navigateur. Session : ${esc(u.name)} (${esc(ROLE_LABELS[u.role])}).</footer>
+  `;
+
+  app.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.onclick = ()=>{ ui.tab = btn.dataset.tab; render(); };
+  });
+  app.querySelector('#logoutBtn').onclick = ()=>{
+    logAudit('Déconnexion', '');
+    saveState();
+    currentUserId = null;
+    sSet('local', LS_SESSION, null);
+    sSet('session', SS_SESSION, null);
+    render();
+  };
+  app.querySelector('#themeBtn').onclick = ()=>{
+    document.body.classList.toggle('dark');
+    sSet('local','gestion_canal_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+  };
+
+  const view = document.getElementById('view');
+  if(ui.tab==='dashboard') renderDashboard(view);
+  else if(ui.tab==='saisie') renderSaisie(view);
+  else if(ui.tab==='recharges') renderRecharges(view);
+  else if(ui.tab==='partenaires') renderPartenaires(view);
+  else if(ui.tab==='rapports') renderRapports(view);
+  else renderParametres(view);
+
+  app.querySelectorAll('[data-goto]').forEach(b=>{
+    b.onclick = ()=>{ ui.tab = b.dataset.goto; render(); };
+  });
+}
+
+/* =========================================================
+   LOGIN
+========================================================= */
+function renderLogin(){
+  const app = document.getElementById('app');
+  const users = state.users.filter(u=>u.active);
+  const defaultAdminOnly = state.users.length===1 && state.users[0].role==='admin' && state.users[0].pinHash===hashPin('1234');
+
+  app.innerHTML = `
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">${logoCanal(44)}${logoCanalbox(44)}</div>
+      <h1>Gestion Sous-Compte Canal+ / CanalBox</h1>
+      <p class="small">Connectez-vous pour accéder à votre espace.</p>
+      <div class="field">
+        <label>Utilisateur</label>
+        <select id="loginUser" class="input">
+          ${users.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} — ${esc(ROLE_LABELS[u.role])}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field">
+        <label>Code PIN</label>
+        <input id="loginPin" type="password" inputmode="numeric" class="input" placeholder="••••">
+      </div>
+      <label class="small" style="display:flex;gap:6px;align-items:center;margin:8px 0">
+        <input type="checkbox" id="loginRemember"> Se souvenir de moi sur cet appareil
+      </label>
+      <button class="btn btn-primary" id="loginBtn" style="width:100%">🔓 Se connecter</button>
+      <div id="loginMsg" class="small" style="color:#b91c1c;margin-top:8px"></div>
+      ${defaultAdminOnly ? '<div class="warn-box" style="margin-top:12px">Premier démarrage : utilisateur <strong>Propriétaire</strong>, PIN <strong>1234</strong>. Changez-le dans Administration → Utilisateurs.</div>' : ''}
+      <p class="small" style="margin-top:12px">Sans compte ? Demandez à l’administrateur de créer votre accès.</p>
+    </div>
+  </div>`;
+
+  const doLogin = ()=>{
+    const uidSel = app.querySelector('#loginUser').value;
+    const pin = app.querySelector('#loginPin').value;
+    const remember = app.querySelector('#loginRemember').checked;
+    const msg = app.querySelector('#loginMsg');
+    const user = state.users.find(u=>u.id===uidSel && u.active);
+    if(!user){ msg.textContent = 'Utilisateur introuvable ou désactivé.'; return; }
+    if(user.pinHash !== hashPin(pin)){ msg.textContent = 'Code PIN incorrect.'; return; }
+    currentUserId = user.id;
+    if(remember){ sSet('local', LS_SESSION, user.id); sSet('session', SS_SESSION, null); }
+    else { sSet('session', SS_SESSION, user.id); sSet('local', LS_SESSION, null); }
+    logAudit('Connexion', user.name);
+    saveState();
+    render();
+  };
+  app.querySelector('#loginBtn').onclick = doLogin;
+  app.querySelector('#loginPin').addEventListener('keydown', e=>{
+    if(e.key==='Enter') doLogin();
+  });
+}
+
+/* =========================================================
+   TABLEAU DE BORD
+========================================================= */
+function renderDashboard(view){
+  if(!/^\d{4}-\d{2}$/.test(ui.month)) ui.month = currentMonth();
+  const month = ui.month;
+  const st = monthStats(month);
+  const pst = monthStats(prevMonth(month));
+  const solde = soldeAt(month);
+  const today = todayStr();
+  const day = dayStats(today);
+  const soldeNow = soldeUpTo(today);
+
+  const year = month.slice(0,4);
+  const yst = yearStats(year);
+  const prevY = String(Number(year)-1);
+  const pyst = yearStats(prevY);
+
+  const yearMonthsC = [], yearMonthsCB = [];
+  for(let m=1; m<=12; m++){
+    const ms = yst.months[m];
+    yearMonthsC.push(ms.salesC);
+    yearMonthsCB.push(ms.salesCB);
+  }
+
+  /* Alertes */
+  let alerts = [];
+  const th = Number(state.settings.lowBalanceThreshold)||0;
+  if(th>0){
+    if(soldeNow.canal < th) alerts.push(`Solde Canal+ bas : ${fmtMoney(soldeNow.canal)} (seuil ${fmtMoney(th)})`);
+    if(soldeNow.canalbox < th) alerts.push(`Solde CanalBox bas : ${fmtMoney(soldeNow.canalbox)} (seuil ${fmtMoney(th)})`);
+  }
+  const alertDays = Number(state.settings.unpaidAlertDays)||0;
+  if(alertDays>0){
+    const limit = dateDaysAgo(alertDays);
+    let count = 0, amt = 0;
+    state.sales.forEach(s=>{
+      if(String(s.date) > limit) return;
+      const c = Number(s.canal)||0, cb = Number(s.canalbox)||0;
+      let unp = 0;
+      if(!s.settledCanal) unp += c;
+      if(!s.settledCanalbox) unp += cb;
+      if(unp>0){ count++; amt += unp; }
+    });
+    if(count) alerts.push(`${count} vente(s) non payée(s) depuis plus de ${alertDays} jour(s) — montant ${fmtMoney(amt)}`);
+  }
+
+  /* Bloc commissions */
+  const recuC = st.grossisteCommC;
+  const recuCB = st.grossisteCommCB;
+  const revC = st.partnerCommC;
+  const revCB = st.partnerCommCB;
+  const resteC = recuC - revC;
+  const resteCB = recuCB - revCB;
+  const totalCumule = resteC + resteCB + st.diverseTotal;
+
+  const commBars = hbars([
+    { label:'Reçu C+', value:recuC, color:'#16a34a' },
+    { label:'Reçu CB', value:recuCB, color:'#0ea5e9' },
+    { label:'À reverser C+', value:revC, color:'#f59e0b' },
+    { label:'À reverser CB', value:revCB, color:'#f97316' },
+    { label:'Reste C+', value:resteC, color:'#0b1220' },
+    { label:'Reste CB', value:resteCB, color:'#0891b2' },
+    { label:'Divers', value:st.diverseTotal, color:'#64748b' }
+  ]);
+
+  const diverseList = st.diverseLines.length
+    ? `<div class="small"><strong>Commissions diverses :</strong> ${st.diverseLines.map(x=>`${esc(x.label)} : ${fmtMoney(x.amount)}`).join(' · ')}</div>`
+    : '';
+
+  /* Tableau annuel */
+  let yearRows = '';
+  for(let m=1; m<=12; m++){
+    const ms = yst.months[m];
+    const mStr = `${year}-${String(m).padStart(2,'0')}`;
+    const hl = mStr===month ? 'style="background:rgba(6,182,212,.10)"' : '';
+    yearRows += `<tr ${hl}>
+      <td>${MONTH_NAMES_SHORT[m-1]} ${year}</td>
+      <td>${fmtMoney(ms.salesC)}</td>
+      <td>${fmtMoney(ms.salesCB)}</td>
+      <td><strong>${fmtMoney(ms.totalSales)}</strong></td>
+      <td>${fmtMoney(ms.rechargePaidC + ms.rechargePaidCB)}</td>
+      <td>${fmtMoney(ms.grossisteComm)}</td>
+      <td>${fmtMoney(ms.diverseTotal)}</td>
+      <td>${fmtMoney(ms.partnerComm)}</td>
+      <td><strong>${fmtMoney(ms.marge)}</strong></td>
+    </tr>`;
+  }
+
+  /* Top partenaires */
+  const partnerRows = Object.entries(st.byPartner)
+    .map(([pid,v])=>{
+      const p = partnerById(pid);
+      return { p, ...v };
+    })
+    .filter(x=>x.p)
+    .sort((a,b)=>(b.canal+b.canalbox)-(a.canal+a.canalbox));
+
+  const topPartnersHtml = partnerRows.length
+    ? `<div class="table-wrap"><table class="table">
+        <thead><tr>
+          <th>Partenaire</th><th>Ventes C+</th><th>Ventes CB</th><th>Total</th>
+          <th>Taux C+/CB</th><th>Commission</th>
+          <th>Payé C+</th><th>Attente C+</th><th>Payé CB</th><th>Attente CB</th>
+        </tr></thead>
+        <tbody>
+          ${partnerRows.map(x=>`<tr>
+            <td><strong>${esc(x.p.name)}</strong></td>
+            <td>${fmtMoney(x.canal)}</td>
+            <td>${fmtMoney(x.canalbox)}</td>
+            <td><strong>${fmtMoney(x.canal+x.canalbox)}</strong></td>
+            <td>${x.p.rateCanal}% / ${x.p.rateCanalbox}%</td>
+            <td>${fmtMoney(x.comm)}</td>
+            <td><span class="up">${fmtMoney(x.settledC)}</span></td>
+            <td><span class="down">${fmtMoney(x.pendingC)}</span></td>
+            <td><span class="up">${fmtMoney(x.settledCB)}</span></td>
+            <td><span class="down">${fmtMoney(x.pendingCB)}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table></div>`
+    : '<p class="small">Aucune vente sur ce mois.</p>';
+
+  view.innerHTML = `
+    <div class="section">
+      <div class="controls">
+        <div class="field">
+          <label>Mois analysé</label>
+          <input type="month" id="dashMonth" class="input" value="${month}">
+        </div>
+        <span class="badge cyan">Solde calculé à fin ${esc(monthLabel(month))}</span>
+        <span class="badge">Aujourd’hui : ${esc(fmtDay(today))}</span>
+      </div>
+
+      ${alerts.length ? `<div class="warn-box" style="margin-bottom:12px"><strong>⚠️ Alertes :</strong><br>${alerts.map(a=>`• ${esc(a)}`).join('<br>')}</div>` : ''}
+
+      <h2>📌 Aujourd’hui</h2>
+      <div class="cards">
+        ${cardHtml('📺','Ventes C+ jour', fmtMoney(day.salesC), `Payé ${fmtMoney(day.settledC)} · Attente ${fmtMoney(day.pendingC)}`, 'canal')}
+        ${cardHtml('📦','Ventes CB jour', fmtMoney(day.salesCB), `Payé ${fmtMoney(day.settledCB)} · Attente ${fmtMoney(day.pendingCB)}`, 'cyan')}
+        ${cardHtml('✅','Encaissé jour', fmtMoney(day.settledC + day.settledCB), 'C+ et CB validés', 'green')}
+        ${cardHtml('⏳','En attente jour', fmtMoney(day.pendingC + day.pendingCB), 'À valider', 'orange')}
+        ${cardHtml('🏦','Solde C+ actuel', fmtMoney(soldeNow.canal), fmtSecondary(soldeNow.canal), 'canal')}
+        ${cardHtml('🏦','Solde CB actuel', fmtMoney(soldeNow.canalbox), fmtSecondary(soldeNow.canalbox), 'cyan')}
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="panel panel-canal">
+        <div class="panel-head">
+          ${logoCanal(28)}
+          <h3>CANAL+</h3>
+          <span class="small">${esc(monthLabel(month))}</span>
+        </div>
+        <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+          ${cardHtml('🔋','Total recharge', fmtMoney(st.rechargePaidC), 'Payé au grossiste', 'orange')}
+          ${cardHtml('💰','Ventes payées', fmtMoney(st.settledC), `Sur ${fmtMoney(st.salesC)} vendus`, 'green')}
+          ${cardHtml('📈','Commission', fmtMoney(recuC), `Taux ${state.settings.grossisteCanal}%`, 'blue')}
+          ${cardHtml('🏦','Solde fin mois', fmtMoney(solde.canal), fmtSecondary(solde.canal), 'canal')}
+        </div>
+        ${svgBars(yearMonthsC, '#0b1220')}
+        <div class="spark-cap">Ventes Canal+ par mois — ${year}</div>
+      </div>
+
+      <div class="panel panel-canalbox">
+        <div class="panel-head">
+          ${logoCanalbox(28)}
+          <h3>CANALBOX</h3>
+          <span class="small">${esc(monthLabel(month))}</span>
+        </div>
+        <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+          ${cardHtml('🔋','Total recharge', fmtMoney(st.rechargePaidCB), 'Payé au grossiste', 'orange')}
+          ${cardHtml('💰','Ventes payées', fmtMoney(st.settledCB), `Sur ${fmtMoney(st.salesCB)} vendus`, 'green')}
+          ${cardHtml('📈','Commission', fmtMoney(recuCB), `Taux ${state.settings.grossisteCanalbox}%`, 'blue')}
+          ${cardHtml('🏦','Solde fin mois', fmtMoney(solde.canalbox), fmtSecondary(solde.canalbox), 'cyan')}
+        </div>
+        ${svgBars(yearMonthsCB, '#06b6d4')}
+        <div class="spark-cap">Ventes CanalBox par mois — ${year}</div>
+      </div>
+    </div>
+
+    <div class="panel panel-comm" style="margin-bottom:16px">
+      <div class="panel-head">
+        <span class="card-ico" style="font-size:22px">💼</span>
+        <h3>COMMISSIONS — ${esc(monthLabel(month))}</h3>
+        <span class="small">Marge totale : <strong>${fmtMoney(totalCumule)}</strong></span>
+      </div>
+      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+        ${cardHtml('📥','Reçu C+', fmtMoney(recuC), `Grossiste ${state.settings.grossisteCanal}%`, 'green')}
+        ${cardHtml('📥','Reçu CB', fmtMoney(recuCB), `Grossiste ${state.settings.grossisteCanalbox}%`, 'green')}
+        ${cardHtml('📤','À reverser C+', fmtMoney(revC), 'Partenaires', 'orange')}
+        ${cardHtml('📤','À reverser CB', fmtMoney(revCB), 'Partenaires', 'orange')}
+        ${cardHtml('🧮','Reste C+', fmtMoney(resteC), 'Marge C+', 'canal')}
+        ${cardHtml('🧮','Reste CB', fmtMoney(resteCB), 'Marge CB', 'cyan')}
+        ${cardHtml('➕','Commissions diverses', fmtMoney(st.diverseTotal), 'Paramétrables', 'blue')}
+        ${cardHtml('🏁','Total cumulé', fmtMoney(totalCumule), 'Toutes marges', 'green')}
+      </div>
+      ${commBars}
+      ${diverseList}
+    </div>
+
+    <div class="section">
+      <h2>📅 Vue annuelle ${year} ${Number(year)-1 ? `— comparaison avec ${prevY}` : ''}</h2>
+      <div class="cards">
+        ${cardHtml('💰',`Ventes totales ${year}`, fmtMoney(yst.totalSales), deltaHtml(yst.totalSales, pyst.totalSales)+' vs '+prevY, 'blue')}
+        ${cardHtml('📈',`Commission grossiste ${year}`, fmtMoney(yst.grossisteComm), deltaHtml(yst.grossisteComm, pyst.grossisteComm)+' vs '+prevY, 'green')}
+        ${cardHtml('📤',`À reverser ${year}`, fmtMoney(yst.partnerComm), deltaHtml(yst.partnerComm, pyst.partnerComm)+' vs '+prevY)}
+        ${cardHtml('🏁',`Marge ${year}`, fmtMoney(yst.marge), deltaHtml(yst.marge, pyst.marge)+' vs '+prevY, 'orange')}
+      </div>
+
+      <div class="table-wrap" style="margin-top:12px">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Mois</th><th>Ventes C+</th><th>Ventes CB</th><th>Total ventes</th>
+              <th>Recharges payées</th><th>Comm. grossiste</th><th>Divers</th><th>Comm. partenaires</th><th>Marge</th>
+            </tr>
+          </thead>
+          <tbody>${yearRows}</tbody>
+          <tfoot>
+            <tr>
+              <td>Total ${year}</td>
+              <td>${fmtMoney(yst.salesC)}</td>
+              <td>${fmtMoney(yst.salesCB)}</td>
+              <td>${fmtMoney(yst.totalSales)}</td>
+              <td>${fmtMoney(yst.rechargePaid)}</td>
+              <td>${fmtMoney(yst.grossisteComm)}</td>
+              <td>${fmtMoney(yst.diverseTotal)}</td>
+              <td>${fmtMoney(yst.partnerComm)}</td>
+              <td>${fmtMoney(yst.marge)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🏆 Partenaires — ${esc(monthLabel(month))}</h2>
+      ${topPartnersHtml}
+    </div>
+  `;
+
+  view.querySelector('#dashMonth').onchange = e=>{
+    ui.month = e.target.value || currentMonth();
+    render();
+  };
+}
+
+/* =========================================================
+   SAISIE VENTES
+========================================================= */
+function upsertSale(date, partnerId, canal, canalbox, note){
+  const existing = state.sales.filter(s=>s.date===date && s.partnerId===partnerId);
+  if(canal<=0 && canalbox<=0){
+    if(existing.length) state.sales = state.sales.filter(s=>!(s.date===date && s.partnerId===partnerId));
+    return;
+  }
+  if(existing.length){
+    const keep = existing[0];
+    const oldC = Number(keep.canal)||0, oldCB = Number(keep.canalbox)||0;
+    keep.canal = canal;
+    keep.canalbox = canalbox;
+    if(note !== undefined && note !== null) keep.note = note || keep.note || '';
+    if(keep.settledCanal && canal !== oldC){ keep.settledCanal = false; keep.settledCanalAt = null; }
+    if(keep.settledCanalbox && canalbox !== oldCB){ keep.settledCanalbox = false; keep.settledCanalboxAt = null; }
+    state.sales = state.sales.filter(s=> s===keep || !(s.date===date && s.partnerId===partnerId));
+  } else {
+    state.sales.push({
+      id: uid(), date, partnerId, canal, canalbox, note: note || '',
+      settledCanal:false, settledCanalAt:null,
+      settledCanalbox:false, settledCanalboxAt:null
+    });
+  }
+}
+
+function statusBadgeFor(sale, type){
+  const settled = type==='canal' ? sale.settledCanal : sale.settledCanalbox;
+  const at = type==='canal' ? sale.settledCanalAt : sale.settledCanalboxAt;
+  const amount = type==='canal' ? (Number(sale.canal)||0) : (Number(sale.canalbox)||0);
+  if(amount<=0) return '<span class="badge">—</span>';
+  if(settled){
+    return `<span class="badge green">✅ Payé</span>${at?`<div class="small">${esc(fmtDateTime(at))}</div>`:''}`;
+  }
+  return '<span class="badge">⏳ En attente</span>';
+}
+
+function toggleBtnFor(sale, type){
+  if(!can('sales.validate')) return '';
+  const amount = type==='canal' ? (Number(sale.canal)||0) : (Number(sale.canalbox)||0);
+  if(amount<=0) return '';
+  const settled = type==='canal' ? sale.settledCanal : sale.settledCanalbox;
+  const attr = type==='canal' ? 'data-toggle-canal' : 'data-toggle-canalbox';
+  if(settled){
+    return `<button class="btn btn-sm" ${attr}="${esc(sale.id)}">↩️ Annuler</button>`;
+  }
+  return `<button class="btn btn-sm btn-cyan" ${attr}="${esc(sale.id)}">✅ Valider</button>`;
+}
+
+function renderSaisie(view){
+  const date = ui.saisieDate || todayStr();
+  const month = date.slice(0,7);
+  const y = new Date(); y.setDate(y.getDate()-1);
+  const yesterday = localDateStr(y);
+
+  const daySales = state.sales.filter(s=>s.date===date);
+  const map = new Map();
+  daySales.forEach(s=>{
+    const cur = map.get(s.partnerId) || {canal:0, canalbox:0};
+    cur.canal += Number(s.canal)||0;
+    cur.canalbox += Number(s.canalbox)||0;
+    map.set(s.partnerId, cur);
+  });
+
+  const dayTotals = daySales.reduce((a,s)=>({
+    c: a.c + (Number(s.canal)||0),
+    cb: a.cb + (Number(s.canalbox)||0),
+    settledC: a.settledC + (s.settledCanal ? (Number(s.canal)||0) : 0),
+    settledCB: a.settledCB + (s.settledCanalbox ? (Number(s.canalbox)||0) : 0),
+    pendingC: a.pendingC + (!s.settledCanal ? (Number(s.canal)||0) : 0),
+    pendingCB: a.pendingCB + (!s.settledCanalbox ? (Number(s.canalbox)||0) : 0)
+  }), {c:0,cb:0,settledC:0,settledCB:0,pendingC:0,pendingCB:0});
+
+  const pendingC = daySales.filter(s=>!s.settledCanal && (Number(s.canal)||0)>0).length;
+  const pendingCB = daySales.filter(s=>!s.settledCanalbox && (Number(s.canalbox)||0)>0).length;
+  const pendingAny = daySales.filter(s=>(
+    (!s.settledCanal && (Number(s.canal)||0)>0) ||
+    (!s.settledCanalbox && (Number(s.canalbox)||0)>0)
+  )).length;
+
+  const editable = can('saisie.edit');
+
+  const rowsHtml = state.partners.map(p=>{
+    const ex = map.get(p.id) || {canal:0, canalbox:0};
+    const saved = daySales.find(s=>s.partnerId===p.id);
+    const stC = saved ? statusBadgeFor(saved, 'canal') : '<span class="badge">—</span>';
+    const stCB = saved ? statusBadgeFor(saved, 'canalbox') : '<span class="badge">—</span>';
+    const btnC = saved ? toggleBtnFor(saved, 'canal') : '';
+    const btnCB = saved ? toggleBtnFor(saved, 'canalbox') : '';
+    return `<tr data-pid="${esc(p.id)}">
+      <td><strong>${esc(p.name)}</strong><div class="small">${p.rateCanal}% C+ · ${p.rateCanalbox}% CB</div></td>
+      <td><input class="input num-input in-canal" inputmode="decimal" value="${ex.canal ? ex.canal : ''}" placeholder="0" ${editable?'':'disabled'}></td>
+      <td><input class="input num-input in-canalbox" inputmode="decimal" value="${ex.canalbox ? ex.canalbox : ''}" placeholder="0" ${editable?'':'disabled'}></td>
+      <td>${stC}${btnC?`<div style="margin-top:4px">${btnC}</div>`:''}</td>
+      <td>${stCB}${btnCB?`<div style="margin-top:4px">${btnCB}</div>`:''}</td>
+    </tr>`;
+  }).join('');
+
+  let recent = state.sales.filter(s=>String(s.date).slice(0,7)===month);
+  if(ui.filter==='unpaidC') recent = recent.filter(s=>!s.settledCanal && (Number(s.canal)||0)>0);
+  else if(ui.filter==='unpaidCB') recent = recent.filter(s=>!s.settledCanalbox && (Number(s.canalbox)||0)>0);
+  else if(ui.filter==='unpaidAny') recent = recent.filter(s=>(
+    (!s.settledCanal && (Number(s.canal)||0)>0) ||
+    (!s.settledCanalbox && (Number(s.canalbox)||0)>0)
+  ));
+  else if(ui.filter==='paidAll') recent = recent.filter(s=>(
+    ((Number(s.canal)||0)<=0 || s.settledCanal) &&
+    ((Number(s.canalbox)||0)<=0 || s.settledCanalbox)
+  ));
+  if(ui.search && ui.search.trim()){
+    const q = ui.search.trim().toLowerCase();
+    recent = recent.filter(s=>{
+      const p = partnerById(s.partnerId);
+      return p && p.name.toLowerCase().includes(q);
+    });
+  }
+  recent = recent.sort((a,b)=>{
+    const d = String(b.date).localeCompare(String(a.date));
+    if(d) return d;
+    const pa = partnerById(a.partnerId), pb = partnerById(b.partnerId);
+    return String(pa?pa.name:'').localeCompare(String(pb?pb.name:''));
+  }).slice(0,120);
+
+  const recentRows = recent.length ? recent.map(s=>{
+    const p = partnerById(s.partnerId);
+    const c = Number(s.canal)||0, cb = Number(s.canalbox)||0;
+    return `<tr>
+      <td>${esc(fmtDay(s.date))}</td>
+      <td>${p ? esc(p.name) : '<span class="badge red">Supprimé</span>'}</td>
+      <td>${fmtMoney(c)}</td>
+      <td>${fmtMoney(cb)}</td>
+      <td><strong>${fmtMoney(c+cb)}</strong></td>
+      <td>${statusBadgeFor(s,'canal')}${toggleBtnFor(s,'canal')?'<div style="margin-top:4px">'+toggleBtnFor(s,'canal')+'</div>':''}</td>
+      <td>${statusBadgeFor(s,'canalbox')}${toggleBtnFor(s,'canalbox')?'<div style="margin-top:4px">'+toggleBtnFor(s,'canalbox')+'</div>':''}</td>
+      <td>${can('sales.delete')?`<button class="btn btn-sm btn-danger" data-del-sale="${esc(s.id)}">Suppr.</button>`:''}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="8" class="small">Aucune vente correspondant aux critères.</td></tr>`;
+
+  view.innerHTML = `
+    <div class="section">
+      <h2>✍️ Saisie des ventes journalières</h2>
+      <div class="controls">
+        <div class="field">
+          <label>Date de la vente</label>
+          <input type="date" id="saisieDate" class="input" value="${date}">
+        </div>
+        <button class="btn btn-sm" data-quick-date="${todayStr()}">Aujourd'hui</button>
+        <button class="btn btn-sm" data-quick-date="${yesterday}">Hier</button>
+        <span class="badge cyan">${esc(monthLabel(month))}</span>
+        ${editable ? `<button class="btn btn-sm" id="dupYesterday">📋 Charger les montants d’hier</button>` : ''}
+        ${can('sales.validate') && pendingC ? `<button class="btn btn-sm btn-cyan" id="settleDayCanal">✅ Solder C+ journée (${pendingC})</button>` : ''}
+        ${can('sales.validate') && pendingCB ? `<button class="btn btn-sm btn-cyan" id="settleDayCanalbox">✅ Solder CB journée (${pendingCB})</button>` : ''}
+        ${can('sales.validate') && pendingAny ? `<button class="btn btn-sm" id="settleDayAll">✅ Solder tout (${pendingAny})</button>` : ''}
+      </div>
+
+      <div class="cards" style="margin-bottom:12px">
+        ${cardHtml('✅','Payé C+ (jour)', fmtMoney(dayTotals.settledC), `Ventes C+ : ${fmtMoney(dayTotals.c)}`, 'green')}
+        ${cardHtml('⏳','Attente C+ (jour)', fmtMoney(dayTotals.pendingC), 'À valider', 'orange')}
+        ${cardHtml('✅','Payé CB (jour)', fmtMoney(dayTotals.settledCB), `Ventes CB : ${fmtMoney(dayTotals.cb)}`, 'green')}
+        ${cardHtml('⏳','Attente CB (jour)', fmtMoney(dayTotals.pendingCB), 'À valider', 'orange')}
+      </div>
+
+      <div class="warn-box" style="margin-bottom:12px">
+        Saisis les montants vendus par partenaire en <strong>Canal+</strong> et <strong>CanalBox</strong>, puis enregistre la journée.  
+        Le paiement du partenaire se valide <strong>séparément</strong> pour Canal+ et CanalBox (boutons ✅ Valider / ↩️ Annuler).  
+        Si le partenaire envoie l’argent le soir ou le lendemain, garde la <strong>date réelle de vente</strong>.
+      </div>
+
+      ${state.partners.length ? `
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Partenaire</th><th>Vente Canal+</th><th>Vente CanalBox</th><th>Statut C+</th><th>Statut CB</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+          <tfoot>
+            <tr>
+              <td>Total journée</td>
+              <td id="saisieTotalC">0</td>
+              <td id="saisieTotalCB">0</td>
+              <td id="saisieTotalC2">C+ : 0</td>
+              <td id="saisieTotalCB2">CB : 0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      ${editable ? `<div class="flex" style="margin-top:12px">
+        <button class="btn btn-primary" id="saveSaisie">💾 Enregistrer la journée</button>
+        <span class="small">Total journée : <strong id="saisieTotal">0</strong></span>
+      </div>` : '<p class="small" style="margin-top:10px">Mode lecture seule : vous ne pouvez pas modifier les ventes.</p>'}
+      ` : `<p class="small">Aucun partenaire. <button class="btn btn-sm" data-goto="partenaires">Ajouter des partenaires</button></p>`}
+    </div>
+
+    <div class="section">
+      <h2>📋 Ventes enregistrées — ${esc(monthLabel(month))}</h2>
+      <div class="controls">
+        <div class="field">
+          <label>Filtre statut</label>
+          <select id="listFilter" class="input">
+            <option value="all" ${ui.filter==='all'?'selected':''}>Toutes</option>
+            <option value="unpaidC" ${ui.filter==='unpaidC'?'selected':''}>C+ non payé</option>
+            <option value="unpaidCB" ${ui.filter==='unpaidCB'?'selected':''}>CB non payé</option>
+            <option value="unpaidAny" ${ui.filter==='unpaidAny'?'selected':''}>Non payé (C+ ou CB)</option>
+            <option value="paidAll" ${ui.filter==='paidAll'?'selected':''}>Entièrement payé</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Rechercher partenaire</label>
+          <input id="listSearch" class="input" value="${esc(ui.search)}" placeholder="Nom...">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Date</th><th>Partenaire</th><th>Canal+</th><th>CanalBox</th><th>Total</th><th>Statut C+</th><th>Statut CB</th><th></th></tr></thead>
+          <tbody>${recentRows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const dateInput = view.querySelector('#saisieDate');
+  if(dateInput){
+    dateInput.onchange = e=>{ ui.saisieDate = e.target.value || todayStr(); render(); };
+  }
+  view.querySelectorAll('[data-quick-date]').forEach(b=>{
+    b.onclick = ()=>{ ui.saisieDate = b.dataset.quickDate; render(); };
+  });
+
+  function updateTotals(){
+    let tc = 0, tcb = 0;
+    view.querySelectorAll('.in-canal').forEach(inp=> tc += n(inp.value));
+    view.querySelectorAll('.in-canalbox').forEach(inp=> tcb += n(inp.value));
+    const elC = view.querySelector('#saisieTotalC');
+    const elCB = view.querySelector('#saisieTotalCB');
+    const elT = view.querySelector('#saisieTotal');
+    if(elC) elC.textContent = fmtMoney(tc);
+    if(elCB) elCB.textContent = fmtMoney(tcb);
+    if(elT) elT.textContent = fmtMoney(tc+tcb);
+  }
+  view.querySelectorAll('.in-canal,.in-canalbox').forEach(inp=> inp.addEventListener('input', updateTotals));
+  updateTotals();
+
+  const saveBtn = view.querySelector('#saveSaisie');
+  if(saveBtn){
+    saveBtn.onclick = ()=>{
+      if(!requireCan('saisie.edit')) return;
+      view.querySelectorAll('tr[data-pid]').forEach(row=>{
+        const pid = row.dataset.pid;
+        const c = Math.max(0, n(row.querySelector('.in-canal').value));
+        const cb = Math.max(0, n(row.querySelector('.in-canalbox').value));
+        upsertSale(date, pid, c, cb, undefined);
+      });
+      logAudit('Enregistrement ventes', 'Date ' + date);
+      saveState();
+      toast('Journée enregistrée');
+      render();
+    };
+  }
+
+  const dupBtn = view.querySelector('#dupYesterday');
+  if(dupBtn){
+    dupBtn.onclick = ()=>{
+      if(!requireCan('saisie.edit')) return;
+      const prev = state.sales.filter(s=>s.date===yesterday);
+      if(!prev.length){ toast('Aucune vente enregistrée hier'); return; }
+      if(!confirm(`Remplacer les montants affichés par ceux du ${fmtDay(yesterday)} ?`)) return;
+      const pmap = new Map();
+      prev.forEach(s=>{
+        const cur = pmap.get(s.partnerId) || {canal:0, canalbox:0};
+        cur.canal += Number(s.canal)||0;
+        cur.canalbox += Number(s.canalbox)||0;
+        pmap.set(s.partnerId, cur);
+      });
+      view.querySelectorAll('tr[data-pid]').forEach(row=>{
+        const pid = row.dataset.pid;
+        const ex = pmap.get(pid) || {canal:0, canalbox:0};
+        row.querySelector('.in-canal').value = ex.canal ? ex.canal : '';
+        row.querySelector('.in-canalbox').value = ex.canalbox ? ex.canalbox : '';
+      });
+      updateTotals();
+      toast('Montants de la veille chargés — vérifiez puis enregistrez');
+    };
+  }
+
+  function settleDay(type){
+    if(!requireCan('sales.validate')) return;
+    const list = state.sales.filter(s=>s.date===date);
+    let count = 0;
+    const now = new Date().toISOString();
+    list.forEach(s=>{
+      const c = Number(s.canal)||0, cb = Number(s.canalbox)||0;
+      if((type==='canal' || type==='all') && !s.settledCanal && c>0){ s.settledCanal = true; s.settledCanalAt = now; count++; }
+      if((type==='canalbox' || type==='all') && !s.settledCanalbox && cb>0){ s.settledCanalbox = true; s.settledCanalboxAt = now; count++; }
+    });
+    if(!count){ toast('Rien à solder'); return; }
+    logAudit('Validation journée', type + ' — ' + date + ' (' + count + ' validation(s))');
+    saveState();
+    toast('Journée soldée');
+    render();
+  }
+
+  const sdc = view.querySelector('#settleDayCanal');
+  if(sdc) sdc.onclick = ()=>{ if(confirm('Valider tous les paiements Canal+ du ' + fmtDay(date) + ' ?')) settleDay('canal'); };
+  const sdcb = view.querySelector('#settleDayCanalbox');
+  if(sdcb) sdcb.onclick = ()=>{ if(confirm('Valider tous les paiements CanalBox du ' + fmtDay(date) + ' ?')) settleDay('canalbox'); };
+  const sda = view.querySelector('#settleDayAll');
+  if(sda) sda.onclick = ()=>{ if(confirm('Valider tous les paiements C+ et CB du ' + fmtDay(date) + ' ?')) settleDay('all'); };
+
+  view.querySelectorAll('[data-toggle-canal]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('sales.validate')) return;
+      const s = state.sales.find(x=>x.id===btn.dataset.toggleCanal);
+      if(!s) return;
+      s.settledCanal = !s.settledCanal;
+      s.settledCanalAt = s.settledCanal ? new Date().toISOString() : null;
+      logAudit('Validation C+', s.date + ' — ' + (partnerById(s.partnerId)?.name||'') + ' — ' + (s.settledCanal?'payé':'annulé'));
+      saveState();
+      render();
+    };
+  });
+  view.querySelectorAll('[data-toggle-canalbox]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('sales.validate')) return;
+      const s = state.sales.find(x=>x.id===btn.dataset.toggleCanalbox);
+      if(!s) return;
+      s.settledCanalbox = !s.settledCanalbox;
+      s.settledCanalboxAt = s.settledCanalbox ? new Date().toISOString() : null;
+      logAudit('Validation CB', s.date + ' — ' + (partnerById(s.partnerId)?.name||'') + ' — ' + (s.settledCanalbox?'payé':'annulé'));
+      saveState();
+      render();
+    };
+  });
+
+  view.querySelectorAll('[data-del-sale]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('sales.delete')) return;
+      if(!confirm('Supprimer cette vente ?')) return;
+      const s = state.sales.find(x=>x.id===btn.dataset.delSale);
+      state.sales = state.sales.filter(x=>x.id!==btn.dataset.delSale);
+      logAudit('Suppression vente', s ? (s.date + ' — ' + (partnerById(s.partnerId)?.name||'')) : '');
+      saveState();
+      render();
+    };
+  });
+
+  const filterSel = view.querySelector('#listFilter');
+  if(filterSel) filterSel.onchange = e=>{ ui.filter = e.target.value; render(); };
+  const searchInp = view.querySelector('#listSearch');
+  if(searchInp){
+    searchInp.oninput = e=>{
+      ui.search = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const el = document.querySelector('#listSearch');
+      if(el){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch(_){} }
+    };
+  }
+}
+
+/* =========================================================
+   RECHARGES
+========================================================= */
+function upsertRecharge(date, canal, canalbox, note){
+  const existing = state.recharges.filter(r=>r.date===date);
+  if(canal<=0 && canalbox<=0){
+    if(existing.length) state.recharges = state.recharges.filter(r=>r.date!==date);
+    return;
+  }
+  if(existing.length){
+    const keep = existing[0];
+    keep.canal = canal;
+    keep.canalbox = canalbox;
+    keep.note = note || '';
+    state.recharges = state.recharges.filter(r=> r===keep || r.date!==date);
+  } else {
+    state.recharges.push({ id: uid(), date, canal, canalbox, note: note || '' });
+  }
+}
+
+function renderRecharges(view){
+  const date = ui.rechargeDate || todayStr();
+  const month = date.slice(0,7);
+  const exs = state.recharges.filter(r=>r.date===date);
+  const exC = exs.reduce((a,r)=>a+(Number(r.canal)||0),0);
+  const exCB = exs.reduce((a,r)=>a+(Number(r.canalbox)||0),0);
+  const exNote = exs[0] ? exs[0].note : '';
+  const st = monthStats(month);
+  const editable = can('recharges.edit');
+
+  const list = state.recharges
+    .filter(r=>String(r.date).slice(0,7)===month)
+    .sort((a,b)=> String(b.date).localeCompare(String(a.date)));
+
+  const rc = (Number(state.settings.grossisteCanal)||0)/100;
+  const rcb = (Number(state.settings.grossisteCanalbox)||0)/100;
+
+  const listRows = list.length ? list.map(r=>{
+    const c = Number(r.canal)||0, cb = Number(r.canalbox)||0;
+    const credited = c*(1+rc) + cb*(1+rcb);
+    const comm = c*rc + cb*rcb;
+    return `<tr>
+      <td>${esc(fmtDay(r.date))}</td>
+      <td>${fmtMoney(c)}</td>
+      <td>${fmtMoney(cb)}</td>
+      <td>${fmtMoney(credited)}</td>
+      <td>${fmtMoney(comm)}</td>
+      <td>${esc(r.note || '')}</td>
+      <td>${can('recharges.delete')?`<button class="btn btn-sm btn-danger" data-del-recharge="${esc(r.id)}">Suppr.</button>`:''}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="7" class="small">Aucune recharge sur ce mois.</td></tr>`;
+
+  view.innerHTML = `
+    <div class="section">
+      <h2>🔋 Recharges du compte principal</h2>
+      <div class="controls">
+        <div class="field">
+          <label>Date de recharge</label>
+          <input type="date" id="rechargeDate" class="input" value="${date}">
+        </div>
+        <span class="badge cyan">${esc(monthLabel(month))}</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label>Montant payé Canal+</label>
+          <input id="rechCanal" class="input" inputmode="decimal" value="${exC ? exC : ''}" placeholder="Ex: 1 000 000" ${editable?'':'disabled'}>
+        </div>
+        <div class="field">
+          <label>Montant payé CanalBox</label>
+          <input id="rechCanalbox" class="input" inputmode="decimal" value="${exCB ? exCB : ''}" placeholder="Ex: 500 000" ${editable?'':'disabled'}>
+        </div>
+        <div class="field">
+          <label>Note (optionnel)</label>
+          <input id="rechNote" class="input" value="${esc(exNote)}" placeholder="Ex: recharge grossiste" ${editable?'':'disabled'}>
+        </div>
+      </div>
+
+      <div class="note-box" id="rechPreview" style="margin:12px 0"></div>
+
+      ${editable ? `<button class="btn btn-primary" id="saveRecharge">💾 Enregistrer la recharge</button>` : '<p class="small">Mode lecture seule.</p>'}
+    </div>
+
+    <div class="section">
+      <h2>📋 Recharges — ${esc(monthLabel(month))}</h2>
+      <div class="cards">
+        ${cardHtml('🔋','Payé Canal+', fmtMoney(st.rechargePaidC), '', 'orange')}
+        ${cardHtml('🔋','Payé CanalBox', fmtMoney(st.rechargePaidCB), '', 'cyan')}
+        ${cardHtml('📈','Commission grossiste', fmtMoney(st.grossisteComm), `C+ ${fmtMoney(st.grossisteCommC)} · CB ${fmtMoney(st.grossisteCommCB)}`, 'green')}
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Date</th><th>Payé C+</th><th>Payé CB</th><th>Crédit reçu total</th><th>Commission grossiste</th><th>Note</th><th></th></tr></thead>
+          <tbody>${listRows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const dateInput = view.querySelector('#rechargeDate');
+  dateInput.onchange = e=>{ ui.rechargeDate = e.target.value || todayStr(); render(); };
+
+  function updatePreview(){
+    const c = n(view.querySelector('#rechCanal').value);
+    const cb = n(view.querySelector('#rechCanalbox').value);
+    const creditedC = c*(1+rc);
+    const creditedCB = cb*(1+rcb);
+    const comm = c*rc + cb*rcb;
+    view.querySelector('#rechPreview').innerHTML = `
+      <strong>Crédit reçu :</strong> Canal+ ${fmtMoney(creditedC)} · CanalBox ${fmtMoney(creditedCB)} · Total ${fmtMoney(creditedC+creditedCB)}<br>
+      <strong>Commission grossiste :</strong> ${fmtMoney(comm)} (Canal+ ${fmtMoney(c*rc)} · CanalBox ${fmtMoney(cb*rcb)})
+    `;
+  }
+  view.querySelector('#rechCanal').addEventListener('input', updatePreview);
+  view.querySelector('#rechCanalbox').addEventListener('input', updatePreview);
+  updatePreview();
+
+  const saveBtn = view.querySelector('#saveRecharge');
+  if(saveBtn){
+    saveBtn.onclick = ()=>{
+      if(!requireCan('recharges.edit')) return;
+      const c = Math.max(0, n(view.querySelector('#rechCanal').value));
+      const cb = Math.max(0, n(view.querySelector('#rechCanalbox').value));
+      const note = view.querySelector('#rechNote').value.trim();
+      upsertRecharge(date, c, cb, note);
+      logAudit('Recharge', date + ' — C+ ' + fmtMoney(c) + ' / CB ' + fmtMoney(cb));
+      saveState();
+      toast('Recharge enregistrée');
+      render();
+    };
+  }
+
+  view.querySelectorAll('[data-del-recharge]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('recharges.delete')) return;
+      if(!confirm('Supprimer cette recharge ?')) return;
+      const r = state.recharges.find(x=>x.id===btn.dataset.delRecharge);
+      state.recharges = state.recharges.filter(x=>x.id!==btn.dataset.delRecharge);
+      logAudit('Suppression recharge', r ? r.date : '');
+      saveState();
+      render();
+    };
+  });
+}
+
+/* =========================================================
+   PARTENAIRES
+========================================================= */
+function renderPartenaires(view){
+  const editable = can('partners.edit');
+  const canDelete = can('partners.delete');
+  const allSales = state.sales;
+
+  const rows = state.partners.map(p=>{
+    const ps = allSales.filter(s=>s.partnerId===p.id);
+    const total = ps.reduce((a,s)=>a+(Number(s.canal)||0)+(Number(s.canalbox)||0),0);
+    const settledTotal = ps.filter(s=>s.settledCanal||s.settledCanalbox).reduce((a,s)=>{
+      return a + (s.settledCanal?(Number(s.canal)||0):0) + (s.settledCanalbox?(Number(s.canalbox)||0):0);
+    },0);
+    const pendingTotal = ps.reduce((a,s)=>{
+      return a + (!s.settledCanal?(Number(s.canal)||0):0) + (!s.settledCanalbox?(Number(s.canalbox)||0):0);
+    },0);
+    return `<tr>
+      <td><strong>${esc(p.name)}</strong></td>
+      <td>${p.rateCanal} %</td>
+      <td>${p.rateCanalbox} %</td>
+      <td>${ps.length} vente(s)</td>
+      <td>${fmtMoney(total)}</td>
+      <td><span class="up">${fmtMoney(settledTotal)}</span></td>
+      <td><span class="down">${fmtMoney(pendingTotal)}</span></td>
+      <td>
+        ${editable?`<button class="btn btn-sm" data-edit-partner="${esc(p.id)}">Modifier</button>`:''}
+        ${canDelete?`<button class="btn btn-sm btn-danger" data-del-partner="${esc(p.id)}">Supprimer</button>`:''}
+      </td>
+    </tr>`;
+  }).join('');
+
+  view.innerHTML = `
+    ${editable ? `
+    <div class="section">
+      <h2>👥 Ajouter un partenaire</h2>
+      <div class="controls">
+        <div class="field">
+          <label>Nom du partenaire</label>
+          <input id="newName" class="input" placeholder="Ex: BLA A DROITE">
+        </div>
+        <div class="field">
+          <label>Taux Canal+ (%)</label>
+          <input id="newRateC" type="number" step="0.01" class="input" style="width:110px" value="${state.settings.defaultPartnerCanal}">
+        </div>
+        <div class="field">
+          <label>Taux CanalBox (%)</label>
+          <input id="newRateCB" type="number" step="0.01" class="input" style="width:110px" value="${state.settings.defaultPartnerCanalbox}">
+        </div>
+        <button class="btn btn-primary" id="addPartner">➕ Ajouter</button>
+      </div>
+      <p class="small">Taux par défaut : Canal+ ${state.settings.defaultPartnerCanal} % · CanalBox ${state.settings.defaultPartnerCanalbox} % (modifiables dans Administration).</p>
+    </div>` : ''}
+
+    <div class="section">
+      <h2>📋 Liste des partenaires</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Partenaire</th><th>Taux C+</th><th>Taux CB</th><th>Activité</th><th>Ventes cumulées</th><th>✅ Payé</th><th>⏳ En attente</th><th></th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="8" class="small">Aucun partenaire.</td></tr>'}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const addBtn = view.querySelector('#addPartner');
+  if(addBtn){
+    addBtn.onclick = ()=>{
+      if(!requireCan('partners.edit')) return;
+      const name = view.querySelector('#newName').value.trim();
+      if(!name){ alert('Entre le nom du partenaire.'); return; }
+      if(state.partners.some(p=>p.name.toLowerCase()===name.toLowerCase())){ alert('Ce partenaire existe déjà.'); return; }
+      const rc = Math.max(0, n(view.querySelector('#newRateC').value));
+      const rcb = Math.max(0, n(view.querySelector('#newRateCB').value));
+      state.partners.push({ id: uid(), name, rateCanal: rc, rateCanalbox: rcb });
+      logAudit('Ajout partenaire', name);
+      saveState();
+      toast('Partenaire ajouté');
+      render();
+    };
+  }
+
+  view.querySelectorAll('[data-edit-partner]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('partners.edit')) return;
+      const p = partnerById(btn.dataset.editPartner);
+      if(!p) return;
+      const name = prompt('Nom du partenaire', p.name);
+      if(name===null) return;
+      if(!name.trim()){ alert('Nom obligatoire.'); return; }
+      const rc = prompt('Taux Canal+ (%)', p.rateCanal);
+      if(rc===null) return;
+      const rcb = prompt('Taux CanalBox (%)', p.rateCanalbox);
+      if(rcb===null) return;
+      p.name = name.trim();
+      p.rateCanal = Math.max(0, n(rc));
+      p.rateCanalbox = Math.max(0, n(rcb));
+      logAudit('Modification partenaire', p.name + ' — ' + p.rateCanal + '%/' + p.rateCanalbox + '%');
+      saveState();
+      toast('Partenaire modifié');
+      render();
+    };
+  });
+
+  view.querySelectorAll('[data-del-partner]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('partners.delete')) return;
+      const p = partnerById(btn.dataset.delPartner);
+      if(!p) return;
+      const count = state.sales.filter(s=>s.partnerId===p.id).length;
+      if(count>0){
+        if(!confirm(`Ce partenaire a ${count} vente(s). Supprimer le partenaire ET ses ventes/paiements liés ?`)) return;
+      } else {
+        if(!confirm(`Supprimer ${p.name} ?`)) return;
+      }
+      state.partners = state.partners.filter(x=>x.id!==p.id);
+      state.sales = state.sales.filter(s=>s.partnerId!==p.id);
+      state.payments = state.payments.filter(x=>x.partnerId!==p.id);
+      if(ui.reportPartner===p.id) ui.reportPartner = state.partners[0]?.id || '';
+      logAudit('Suppression partenaire', p.name);
+      saveState();
+      toast('Partenaire supprimé');
+      render();
+    };
+  });
+}
+
+/* =========================================================
+   RAPPORTS & BULLETINS
+========================================================= */
+function download(filename, content, type='application/json'){
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1500);
+}
+function csvEscape(v){
+  const s = String(v ?? '');
+  return '"' + s.replace(/"/g,'""') + '"';
+}
+function downloadCSV(filename, rows){
+  const csv = '\ufeff' + rows.map(r=>r.map(csvEscape).join(';')).join('\r\n');
+  download(filename, csv, 'text/csv;charset=utf-8;');
+}
+function printElement(id){
+  const el = document.getElementById(id);
+  if(!el){ toast('Bulletin introuvable'); return; }
+  const w = window.open('', '_blank');
+  if(!w){ alert('Autorise les pop-ups pour imprimer.'); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bulletin de commission</title>
+  <style>
+    @page{size:A4 landscape;margin:12mm}
+    body{font-family:Arial,sans-serif;color:#111;padding:10px;font-size:11.5px}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border:1px solid #999;padding:5px 6px;text-align:right;vertical-align:top}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#eee;font-size:10.5px;text-transform:uppercase}
+    h2{margin:0 0 4px;font-size:17px}
+    .bulletin-head{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:8px;gap:16px}
+    .small{font-size:10px;color:#555}
+    .badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;background:#e2e8f0}
+    .badge.green{background:#dcfce7;color:#166534}
+    .badge.red{background:#fee2e2;color:#991b1b}
+    .badge.cyan{background:#cffafe;color:#155e75}
+    .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .up{color:#166534;font-weight:700}
+    .down{color:#b91c1c;font-weight:700}
+    .right{text-align:right}
+    svg{vertical-align:middle}
+  </style></head><body>${el.innerHTML}</body></html>`);
+  w.document.close();
+  w.focus();
+  setTimeout(()=>{ w.print(); }, 350);
+}
+
+function renderRapports(view){
+  if(!/^\d{4}-\d{2}$/.test(ui.reportMonth)) ui.reportMonth = currentMonth();
+  const month = ui.reportMonth;
+  const st = monthStats(month);
+
+  if(!partnerById(ui.reportPartner)) ui.reportPartner = state.partners[0]?.id || '';
+  const pid = ui.reportPartner;
+  const partner = partnerById(pid);
+
+  const summaryRows = state.partners.map(p=>{
+    const ps = st.byPartner[p.id] || {canal:0,canalbox:0,comm:0,commC:0,commCB:0,settledC:0,pendingC:0,settledCB:0,pendingCB:0};
+    const paid = paymentsFor(p.id, month);
+    return {
+      p, canal: ps.canal, canalbox: ps.canalbox, comm: ps.comm,
+      paid, due: ps.comm - paid
+    };
+  });
+
+  const totalComm = summaryRows.reduce((a,x)=>a+x.comm,0);
+  const totalPaid = summaryRows.reduce((a,x)=>a+x.paid,0);
+  const totalDue = totalComm - totalPaid;
+
+  const summaryHtml = summaryRows.map(x=>{
+    const badge = x.due <= 0.5
+      ? '<span class="badge green">Soldé</span>'
+      : `<span class="badge red">${fmtMoney(x.due)} dû</span>`;
+    return `<tr>
+      <td><strong>${esc(x.p.name)}</strong></td>
+      <td>${fmtMoney(x.canal)}</td>
+      <td>${fmtMoney(x.canalbox)}</td>
+      <td><strong>${fmtMoney(x.canal+x.canalbox)}</strong></td>
+      <td>${fmtMoney(x.comm)}</td>
+      <td>${fmtMoney(x.paid)}</td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join('');
+
+  let bulletinHtml = '<p class="small">Aucun partenaire sélectionné.</p>';
+  let pSales = [];
+  let tC=0,tCB=0,tCommC=0,tCommCB=0, totalCommP=0, paidP=0, dueP=0;
+
+  if(partner){
+    pSales = state.sales
+      .filter(s=>s.partnerId===partner.id && String(s.date).slice(0,7)===month)
+      .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+
+    const rateC = Number(partner.rateCanal)||0;
+    const rateCB = Number(partner.rateCanalbox)||0;
+
+    const lines = pSales.map(s=>{
+      const c = Number(s.canal)||0;
+      const cb = Number(s.canalbox)||0;
+      const cc = c*rateC/100;
+      const ccb = cb*rateCB/100;
+      tC += c; tCB += cb; tCommC += cc; tCommCB += ccb;
+      const statC = c>0 ? (s.settledCanal ? '<span class="badge green">✅ Payé</span>' : '<span class="badge">⏳ Attente</span>') : '—';
+      const statCB = cb>0 ? (s.settledCanalbox ? '<span class="badge green">✅ Payé</span>' : '<span class="badge">⏳ Attente</span>') : '—';
+      return `<tr>
+        <td>${esc(fmtDay(s.date))}</td>
+        <td>${fmtMoney(c)}</td>
+        <td>${rateC}%</td>
+        <td>${fmtMoney(cc)}<div class="small">${rateC}% × ${fmtMoney(c)}</div></td>
+        <td>${fmtMoney(cb)}</td>
+        <td>${rateCB}%</td>
+        <td>${fmtMoney(ccb)}<div class="small">${rateCB}% × ${fmtMoney(cb)}</div></td>
+        <td><strong>${fmtMoney(cc+ccb)}</strong></td>
+        <td>${statC}</td>
+        <td>${statCB}</td>
+      </tr>`;
+    }).join('');
+
+    totalCommP = tCommC + tCommCB;
+    paidP = paymentsFor(partner.id, month);
+    dueP = totalCommP - paidP;
+
+    bulletinHtml = `
+      <div id="bulletinPrint" class="bulletin">
+        <div class="bulletin-head">
+          <div style="display:flex;gap:10px;align-items:center">
+            ${logoCanal(36)}${logoCanalbox(36)}
+            <div>
+              <h2>Bulletin de commission partenaire</h2>
+              <div class="small">Gestion Sous-Compte Canal+ / CanalBox</div>
+            </div>
+          </div>
+          <div class="right small">
+            <strong>Partenaire :</strong> ${esc(partner.name)}<br>
+            <strong>Période :</strong> ${esc(monthLabel(month))}<br>
+            <strong>Taux attribués :</strong> Canal+ ${rateC} % · CanalBox ${rateCB} %
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Ventes C+</th><th>Taux C+</th><th>Comm. C+</th>
+              <th>Ventes CB</th><th>Taux CB</th><th>Comm. CB</th>
+              <th>Total commission</th>
+              <th>Statut C+</th><th>Statut CB</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${lines || '<tr><td colspan="10" class="small">Aucune vente sur la période.</td></tr>'}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td><strong>Totaux</strong></td>
+              <td><strong>${fmtMoney(tC)}</strong></td>
+              <td>${rateC}%</td>
+              <td><strong>${fmtMoney(tCommC)}</strong></td>
+              <td><strong>${fmtMoney(tCB)}</strong></td>
+              <td>${rateCB}%</td>
+              <td><strong>${fmtMoney(tCommCB)}</strong></td>
+              <td><strong>${fmtMoney(totalCommP)}</strong></td>
+              <td colspan="2"></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="flex" style="margin-top:14px;justify-content:space-between">
+          <div>
+            <div class="small">Commission totale due</div>
+            <strong style="font-size:18px">${fmtMoney(totalCommP)}</strong>
+          </div>
+          <div>
+            <div class="small">Déjà payé (commission)</div>
+            <strong>${fmtMoney(paidP)}</strong>
+          </div>
+          <div>
+            <div class="small">Reste à payer</div>
+            <strong style="font-size:18px;color:${dueP>0.5?'#b91c1c':'#166534'}">${fmtMoney(dueP)}</strong>
+          </div>
+          <div>
+            ${dueP<=0.5 ? '<span class="badge green">Soldé</span>' : '<span class="badge red">À payer</span>'}
+          </div>
+        </div>
+
+        <div class="small" style="margin-top:10px">
+          Détail du calcul : commission Canal+ = ventes Canal+ × ${rateC} % ; commission CanalBox = ventes CanalBox × ${rateCB} %.
+        </div>
+
+        <div class="small" style="margin-top:26px;display:flex;justify-content:space-between">
+          <span>Établi le ${esc(fmtDay(todayStr()))}</span>
+          <span>Signature gérant / propriétaire</span>
+        </div>
+      </div>
+    `;
+  }
+
+  view.innerHTML = `
+    <div class="section no-print">
+      <h2>🧾 Rapports & bulletins</h2>
+      <div class="controls">
+        <div class="field">
+          <label>Mois</label>
+          <input type="month" id="reportMonth" class="input" value="${month}">
+        </div>
+        <div class="field">
+          <label>Partenaire pour le bulletin</label>
+          <select id="reportPartner" class="input">
+            ${state.partners.map(p=>`<option value="${esc(p.id)}" ${p.id===pid?'selected':''}>${esc(p.name)}</option>`).join('')}
+          </select>
+        </div>
+        ${can('data.export') ? `<button class="btn" id="exportSummary">⬇️ Export synthèse CSV</button>` : ''}
+      </div>
+
+      <h2 style="margin-top:16px">Synthèse des commissions — ${esc(monthLabel(month))}</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Partenaire</th><th>Ventes C+</th><th>Ventes CB</th><th>Total ventes</th><th>Commission</th><th>Payé</th><th>Statut</th></tr>
+          </thead>
+          <tbody>${summaryHtml || '<tr><td colspan="7" class="small">Aucun partenaire.</td></tr>'}</tbody>
+          <tfoot>
+            <tr>
+              <td>Total</td>
+              <td colspan="3"></td>
+              <td>${fmtMoney(totalComm)}</td>
+              <td>${fmtMoney(totalPaid)}</td>
+              <td>${totalDue>0.5?fmtMoney(totalDue)+' dû':'Soldé'}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="flex no-print" style="margin-bottom:12px">
+        <button class="btn" id="printBulletin">🖨️ Imprimer / PDF</button>
+        ${can('data.export') ? `<button class="btn" id="exportBulletin">⬇️ Export bulletin CSV</button>` : ''}
+      </div>
+      ${bulletinHtml}
+      ${partner && can('payments.edit') ? `
+      <div class="flex no-print" style="margin-top:14px">
+        <div class="field">
+          <label>Montant du paiement (commission)</label>
+          <input id="payAmount" class="input" inputmode="decimal" value="${dueP>0.5 ? r2(dueP) : ''}" style="width:150px">
+        </div>
+        <div class="field">
+          <label>Note</label>
+          <input id="payNote" class="input" placeholder="Espèces / Mobile money...">
+        </div>
+        <button class="btn btn-primary" id="addPayment">💾 Enregistrer le paiement commission</button>
+      </div>` : ''}
+    </div>
+  `;
+
+  view.querySelector('#reportMonth').onchange = e=>{ ui.reportMonth = e.target.value || currentMonth(); render(); };
+  view.querySelector('#reportPartner').onchange = e=>{ ui.reportPartner = e.target.value; render(); };
+
+  const expSummary = view.querySelector('#exportSummary');
+  if(expSummary){
+    expSummary.onclick = ()=>{
+      if(!requireCan('data.export')) return;
+      const rows = [['Partenaire','Ventes Canal+','Ventes CanalBox','Total ventes','Commission','Payé','Reste']];
+      summaryRows.forEach(x=>{
+        rows.push([x.p.name, r2(x.canal), r2(x.canalbox), r2(x.canal+x.canalbox), r2(x.comm), r2(x.paid), r2(x.due)]);
+      });
+      rows.push(['TOTAL','','','', r2(totalComm), r2(totalPaid), r2(totalDue)]);
+      downloadCSV(`synthese-commissions-${month}.csv`, rows);
+    };
+  }
+
+  view.querySelector('#printBulletin').onclick = ()=> printElement('bulletinPrint');
+
+  const expBulletin = view.querySelector('#exportBulletin');
+  if(expBulletin){
+    expBulletin.onclick = ()=>{
+      if(!requireCan('data.export')) return;
+      if(!partner){ alert('Aucun partenaire.'); return; }
+      const rows = [['Date','Ventes Canal+','Taux C+','Comm. C+','Ventes CanalBox','Taux CB','Comm. CB','Total commission','Statut C+','Statut CB']];
+      const rateC = Number(partner.rateCanal)||0;
+      const rateCB = Number(partner.rateCanalbox)||0;
+      pSales.forEach(s=>{
+        const c = Number(s.canal)||0, cb = Number(s.canalbox)||0;
+        const cc = c*rateC/100, ccb = cb*rateCB/100;
+        rows.push([
+          s.date, r2(c), rateC, r2(cc), r2(cb), rateCB, r2(ccb), r2(cc+ccb),
+          c>0 ? (s.settledCanal?'Payé':'En attente') : '',
+          cb>0 ? (s.settledCanalbox?'Payé':'En attente') : ''
+        ]);
+      });
+      rows.push(['TOTAL', r2(tC), rateC, r2(tCommC), r2(tCB), rateCB, r2(tCommCB), r2(totalCommP), '', '']);
+      rows.push(['Déjà payé', r2(paidP)]);
+      rows.push(['Reste à payer', r2(dueP)]);
+      downloadCSV(`bulletin-${partner.name.replace(/[^a-z0-9]+/gi,'-')}-${month}.csv`, rows);
+    };
+  }
+
+  const addPayBtn = view.querySelector('#addPayment');
+  if(addPayBtn && partner){
+    addPayBtn.onclick = ()=>{
+      if(!requireCan('payments.edit')) return;
+      const amount = n(view.querySelector('#payAmount').value);
+      if(amount<=0){ alert('Montant invalide.'); return; }
+      const note = view.querySelector('#payNote').value.trim();
+      state.payments.push({ id: uid(), date: todayStr(), partnerId: partner.id, month, amount, note });
+      logAudit('Paiement commission', partner.name + ' — ' + fmtMoney(amount) + ' — ' + month);
+      saveState();
+      toast('Paiement commission enregistré');
+      render();
+    };
+  }
+}
+
+/* =========================================================
+   ADMINISTRATION / PARAMÈTRES
+========================================================= */
+function loadDemo(){
+  const month = currentMonth();
+  state.sales = [];
+  state.recharges = [];
+  state.payments = [];
+  if(!state.partners.length) state.partners = makeDefaultState().partners;
+  const partners = state.partners.slice(0,8);
+  state.recharges.push({ id: uid(), date: `${month}-01`, canal: 1000000, canalbox: 500000, note: 'Démo' });
+  for(let d=1; d<=10; d++){
+    const date = `${month}-${String(d).padStart(2,'0')}`;
+    partners.forEach((p,i)=>{
+      if((d+i)%3===0) return;
+      const canal = Math.round((((i+1)*15000 + d*7000) % 90000)/5000)*5000;
+      const cb = Math.round((((i+2)*8000 + d*3000) % 50000)/5000)*5000;
+      if(canal<=0 && cb<=0) return;
+      const settledCanal = (d+i)%5===0;
+      const settledCanalbox = (d+i)%4===0;
+      state.sales.push({
+        id: uid(), date, partnerId: p.id, canal, canalbox: cb, note: 'Démo',
+        settledCanal, settledCanalAt: settledCanal ? new Date().toISOString() : null,
+        settledCanalbox, settledCanalboxAt: settledCanalbox ? new Date().toISOString() : null
+      });
+    });
+  }
+}
+
+function renderParametres(view){
+  const s = state.settings;
+  const cur = s.currency;
+
+  /* Liste commissions diverses */
+  const dcRows = (state.diverseCommissions||[]).map(dc=>{
+    const baseLabels = {
+      salesC:'Ventes C+', salesCB:'Ventes CB', salesTotal:'Total ventes',
+      rechargeC:'Recharges C+', rechargeCB:'Recharges CB', rechargeTotal:'Total recharges', none:'Aucune (fixe)'
+    };
+    const valLabel = dc.type==='percent' ? `${dc.value} %` : fmtMoney(dc.value);
+    return `<tr>
+      <td><strong>${esc(dc.label)}</strong></td>
+      <td>${dc.type==='percent'?'Pourcentage':'Montant fixe'}</td>
+      <td>${esc(baseLabels[dc.base]||dc.base)}</td>
+      <td>${esc(dc.sign)} ${valLabel}</td>
+      <td>${dc.month ? esc(monthLabel(dc.month)) : 'Tous les mois'}</td>
+      <td><span class="badge ${dc.active?'green':''}">${dc.active?'Active':'Inactive'}</span></td>
+      <td>
+        <button class="btn btn-sm" data-edit-dc="${esc(dc.id)}">Modifier</button>
+        <button class="btn btn-sm" data-toggle-dc="${esc(dc.id)}">${dc.active?'Désactiver':'Activer'}</button>
+        <button class="btn btn-sm btn-danger" data-del-dc="${esc(dc.id)}">Suppr.</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  /* Utilisateurs */
+  const u = currentUser();
+  const userRows = state.users.map(x=>{
+    const isSelf = x.id===u.id;
+    return `<tr>
+      <td><strong>${esc(x.name)}</strong>${isSelf?' <span class="badge cyan">Vous</span>':''}</td>
+      <td>
+        <select class="input" data-role-user="${esc(x.id)}" style="min-height:32px;padding:4px 6px">
+          ${['admin','manager','viewer'].map(r=>`<option value="${r}" ${x.role===r?'selected':''}>${ROLE_LABELS[r]}</option>`).join('')}
+        </select>
+      </td>
+      <td><input type="checkbox" data-active-user="${esc(x.id)}" ${x.active?'checked':''}></td>
+      <td class="small">${esc(fmtDateTime(x.createdAt))}</td>
+      <td>
+        <button class="btn btn-sm" data-reset-pin="${esc(x.id)}">Réinitialiser PIN</button>
+        ${!isSelf ? `<button class="btn btn-sm btn-danger" data-del-user="${esc(x.id)}">Suppr.</button>`:''}
+      </td>
+    </tr>`;
+  }).join('');
+
+  /* Audit */
+  const auditRows = (state.audit||[]).slice().reverse().slice(0,60).map(a=>`<tr>
+    <td>${esc(fmtDateTime(a.at))}</td>
+    <td>${esc(a.userName)} <span class="small">(${esc(ROLE_LABELS[a.role]||a.role)})</span></td>
+    <td>${esc(a.action)}</td>
+    <td>${esc(a.details)}</td>
+  </tr>`).join('');
+
+  view.innerHTML = `
+    <div class="section">
+      <h2>⚙️ Commissions</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label>Taux grossiste Canal+ (%)</label>
+          <input id="setGC" type="number" step="0.01" class="input" value="${s.grossisteCanal}">
+        </div>
+        <div class="field">
+          <label>Taux grossiste CanalBox (%)</label>
+          <input id="setGCB" type="number" step="0.01" class="input" value="${s.grossisteCanalbox}">
+        </div>
+        <div class="field">
+          <label>Taux partenaire Canal+ par défaut (%)</label>
+          <input id="setPC" type="number" step="0.01" class="input" value="${s.defaultPartnerCanal}">
+        </div>
+        <div class="field">
+          <label>Taux partenaire CanalBox par défaut (%)</label>
+          <input id="setPCB" type="number" step="0.01" class="input" value="${s.defaultPartnerCanalbox}">
+        </div>
+        <div class="field">
+          <label>Solde initial Canal+</label>
+          <input id="setIC" type="number" step="1" class="input" value="${s.initialCanal}">
+        </div>
+        <div class="field">
+          <label>Solde initial CanalBox</label>
+          <input id="setICB" type="number" step="1" class="input" value="${s.initialCanalbox}">
+        </div>
+        <div class="field">
+          <label>Seuil alerte solde bas</label>
+          <input id="setLow" type="number" step="1" class="input" value="${s.lowBalanceThreshold}">
+        </div>
+        <div class="field">
+          <label>Alerte impayés après (jours)</label>
+          <input id="setUnpaid" type="number" step="1" class="input" value="${s.unpaidAlertDays}">
+        </div>
+      </div>
+      <div class="flex" style="margin-top:12px">
+        <button class="btn btn-primary" id="saveSettings">💾 Enregistrer les paramètres</button>
+        <button class="btn" id="applyDefaultRates">Appliquer les taux partenaires par défaut à tous</button>
+      </div>
+      <div class="note-box" style="margin-top:12px">
+        Les taux partenaires par défaut servent pour les nouveaux partenaires. Chaque partenaire garde ses taux modifiables dans l’onglet Partenaires.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>💱 Devise d’affichage</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label>Symbole</label>
+          <input id="curSymbol" class="input" value="${esc(cur.symbol)}" placeholder="FCFA">
+        </div>
+        <div class="field">
+          <label>Position</label>
+          <select id="curPosition" class="input">
+            <option value="after" ${cur.position==='after'?'selected':''}>Après le montant (1 000 FCFA)</option>
+            <option value="before" ${cur.position==='before'?'selected':''}>Avant le montant (FCFA 1 000)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Séparateur de milliers</label>
+          <select id="curSep" class="input">
+            <option value=" " ${cur.separator===' '?'selected':''}>Espace</option>
+            <option value="," ${cur.separator===','?'selected':''}>Virgule</option>
+            <option value="." ${cur.separator==='.'?'selected':''}>Point</option>
+            <option value="" ${cur.separator===''?'selected':''}>Aucun</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Décimales</label>
+          <input id="curDecimals" type="number" min="0" max="4" step="1" class="input" value="${cur.decimals}">
+        </div>
+        <div class="field">
+          <label>Séparateur décimal</label>
+          <select id="curDecSep" class="input">
+            <option value="," ${cur.decimalSeparator===','?'selected':''}>Virgule</option>
+            <option value="." ${cur.decimalSeparator==='.'?'selected':''}>Point</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Devise secondaire (affichage)</label>
+          <label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px">
+            <input type="checkbox" id="curSecEnabled" ${cur.secondaryEnabled?'checked':''}> Activer l’équivalent secondaire
+          </label>
+        </div>
+        <div class="field">
+          <label>Symbole secondaire</label>
+          <input id="curSecSymbol" class="input" value="${esc(cur.secondarySymbol)}" placeholder="CAD">
+        </div>
+        <div class="field">
+          <label>Taux de change (1 devise principale = ? secondaire)</label>
+          <input id="curSecRate" type="number" step="0.000001" class="input" value="${cur.secondaryRate}">
+        </div>
+      </div>
+      <div class="note-box" id="curPreview" style="margin-top:12px"></div>
+      <div class="flex" style="margin-top:12px">
+        <button class="btn btn-primary" id="saveCurrency">💾 Enregistrer la devise</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>➕ Commissions diverses</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label>Libellé</label>
+          <input id="dcLabel" class="input" placeholder="Ex: Frais de service">
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select id="dcType" class="input">
+            <option value="percent">Pourcentage</option>
+            <option value="fixed">Montant fixe</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Base de calcul</label>
+          <select id="dcBase" class="input">
+            <option value="none">Aucune (fixe)</option>
+            <option value="salesC">Ventes Canal+</option>
+            <option value="salesCB">Ventes CanalBox</option>
+            <option value="salesTotal">Total ventes</option>
+            <option value="rechargeC">Recharges Canal+</option>
+            <option value="rechargeCB">Recharges CanalBox</option>
+            <option value="rechargeTotal">Total recharges</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Valeur</label>
+          <input id="dcValue" type="number" step="0.01" class="input" placeholder="0">
+        </div>
+        <div class="field">
+          <label>Signe</label>
+          <select id="dcSign" class="input">
+            <option value="+">+ Ajout</option>
+            <option value="-">− Déduction</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Mois d’application (optionnel)</label>
+          <input id="dcMonth" type="month" class="input" value="">
+        </div>
+        <div class="field">
+          <label>Active</label>
+          <label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px">
+            <input type="checkbox" id="dcActive" checked> Commission active
+          </label>
+        </div>
+      </div>
+      <div class="flex" style="margin-top:10px">
+        <button class="btn btn-primary" id="dcSave">➕ Ajouter la commission diverse</button>
+        <button class="btn" id="dcCancel" style="display:none">Annuler modification</button>
+        <input type="hidden" id="dcId" value="">
+      </div>
+      <div class="table-wrap" style="margin-top:12px">
+        <table class="table">
+          <thead><tr><th>Libellé</th><th>Type</th><th>Base</th><th>Valeur</th><th>Mois</th><th>Statut</th><th></th></tr></thead>
+          <tbody>${dcRows || '<tr><td colspan="7" class="small">Aucune commission diverse.</td></tr>'}</tbody>
+        </table>
+      </div>
+      <div class="note-box" style="margin-top:10px">
+        Les commissions diverses actives s’ajoutent (ou se déduisent) dans le bloc COMMISSIONS du tableau de bord et dans la marge.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🔐 Utilisateurs & accès</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label>Nom</label>
+          <input id="userName" class="input" placeholder="Ex: Gérant Gabon">
+        </div>
+        <div class="field">
+          <label>Rôle</label>
+          <select id="userRole" class="input">
+            <option value="manager">Gérant</option>
+            <option value="viewer">Lecture seule</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Code PIN</label>
+          <input id="userPin" class="input" inputmode="numeric" placeholder="4 à 8 chiffres">
+        </div>
+      </div>
+      <div class="flex" style="margin-top:10px">
+        <button class="btn btn-primary" id="addUser">➕ Créer l’utilisateur</button>
+      </div>
+      <div class="table-wrap" style="margin-top:12px">
+        <table class="table">
+          <thead><tr><th>Nom</th><th>Rôle</th><th>Actif</th><th>Créé le</th><th></th></tr></thead>
+          <tbody>${userRows}</tbody>
+        </table>
+      </div>
+      <div class="warn-box" style="margin-top:10px">
+        <strong>Rôles :</strong> Administrateur = tout ; Gérant = saisie ventes, recharges, validations, paiements de commission ; Lecture seule = consultation uniquement.  
+        Les accès sont stockés localement dans ce navigateur (PIN simple). Pour une vraie sécurité multi-appareils, prévoir la version cloud.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📜 Journal des actions (dernières 60)</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Date/heure</th><th>Utilisateur</th><th>Action</th><th>Détails</th></tr></thead>
+          <tbody>${auditRows || '<tr><td colspan="4" class="small">Aucune action enregistrée.</td></tr>'}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>💾 Sauvegarde / restauration</h2>
+      <div class="flex">
+        <button class="btn" id="exportJson">⬇️ Exporter JSON (sauvegarde)</button>
+        <label class="btn" style="cursor:pointer">
+          ⬆️ Importer JSON
+          <input type="file" id="importJson" accept=".json" style="display:none">
+        </label>
+        <button class="btn" id="exportSalesCsv">⬇️ Export ventes CSV</button>
+        <button class="btn" id="exportRechargesCsv">⬇️ Export recharges CSV</button>
+        <button class="btn" id="loadDemo">🎬 Charger données de démo</button>
+        <button class="btn btn-danger" id="resetAll">🗑️ Réinitialiser</button>
+      </div>
+      <p class="small" style="margin-top:10px">
+        Les données sont stockées dans le navigateur de cet appareil. Pour transférer vers un autre téléphone/PC, utilise l’export/import JSON.
+      </p>
+      <div class="warn-box" style="margin-top:10px">
+        <strong>Synchronisation Canada ⇄ Gabon :</strong> cette version est 100 % locale (gratuite). Pour partager les mêmes données en direct entre toi et le gérant, la solution gratuite recommandée est <strong>Google Apps Script + Google Sheet</strong> (le Sheet devient la base, l’application un lien web accessible aux deux).
+      </div>
+    </div>
+  `;
+
+  /* --- Paramètres --- */
+  view.querySelector('#saveSettings').onclick = ()=>{
+    if(!requireCan('settings.edit')) return;
+    state.settings.grossisteCanal = Math.max(0, n(view.querySelector('#setGC').value));
+    state.settings.grossisteCanalbox = Math.max(0, n(view.querySelector('#setGCB').value));
+    state.settings.defaultPartnerCanal = Math.max(0, n(view.querySelector('#setPC').value));
+    state.settings.defaultPartnerCanalbox = Math.max(0, n(view.querySelector('#setPCB').value));
+    state.settings.initialCanal = n(view.querySelector('#setIC').value);
+    state.settings.initialCanalbox = n(view.querySelector('#setICB').value);
+    state.settings.lowBalanceThreshold = Math.max(0, n(view.querySelector('#setLow').value));
+    state.settings.unpaidAlertDays = Math.max(0, n(view.querySelector('#setUnpaid').value));
+    logAudit('Modification paramètres', `Grossiste C+ ${state.settings.grossisteCanal}% / CB ${state.settings.grossisteCanalbox}%`);
+    saveState();
+    toast('Paramètres enregistrés');
+    render();
+  };
+
+  view.querySelector('#applyDefaultRates').onclick = ()=>{
+    if(!requireCan('settings.edit')) return;
+    if(!confirm('Appliquer les taux partenaires par défaut à TOUS les partenaires ?')) return;
+    state.partners.forEach(p=>{
+      p.rateCanal = Number(state.settings.defaultPartnerCanal)||0;
+      p.rateCanalbox = Number(state.settings.defaultPartnerCanalbox)||0;
+    });
+    logAudit('Application taux par défaut', 'Tous les partenaires');
+    saveState();
+    toast('Taux appliqués à tous les partenaires');
+    render();
+  };
+
+  /* --- Devise --- */
+  function readCurrencyForm(){
+    return {
+      symbol: view.querySelector('#curSymbol').value,
+      position: view.querySelector('#curPosition').value,
+      separator: view.querySelector('#curSep').value,
+      decimals: Math.max(0, Math.min(4, n(view.querySelector('#curDecimals').value))),
+      decimalSeparator: view.querySelector('#curDecSep').value,
+      secondaryEnabled: view.querySelector('#curSecEnabled').checked,
+      secondarySymbol: view.querySelector('#curSecSymbol').value,
+      secondaryRate: n(view.querySelector('#curSecRate').value)
+    };
+  }
+  function updateCurPreview(){
+    const candidate = readCurrencyForm();
+    const sample = formatMoneyWith(1234567.89, candidate);
+    let sec = '';
+    if(candidate.secondaryEnabled && candidate.secondaryRate){
+      const val = 1234567.89 * candidate.secondaryRate;
+      sec = ' — équivalent ≈ ' + val.toLocaleString('fr-FR',{maximumFractionDigits:2}) + ' ' + candidate.secondarySymbol;
+    }
+    view.querySelector('#curPreview').innerHTML = `<strong>Aperçu :</strong> ${esc(sample)}${esc(sec)}`;
+  }
+  ['#curSymbol','#curPosition','#curSep','#curDecimals','#curDecSep','#curSecEnabled','#curSecSymbol','#curSecRate'].forEach(sel=>{
+    const el = view.querySelector(sel);
+    if(el){ el.addEventListener('input', updateCurPreview); el.addEventListener('change', updateCurPreview); }
+  });
+  updateCurPreview();
+
+  view.querySelector('#saveCurrency').onclick = ()=>{
+    if(!requireCan('settings.edit')) return;
+    state.settings.currency = readCurrencyForm();
+    logAudit('Modification devise', state.settings.currency.symbol + ' / ' + state.settings.currency.position);
+    saveState();
+    toast('Devise enregistrée');
+    render();
+  };
+
+  /* --- Commissions diverses --- */
+  const dcIdInput = view.querySelector('#dcId');
+  const dcSaveBtn = view.querySelector('#dcSave');
+  const dcCancelBtn = view.querySelector('#dcCancel');
+
+  function resetDcForm(){
+    dcIdInput.value = '';
+    view.querySelector('#dcLabel').value = '';
+    view.querySelector('#dcType').value = 'percent';
+    view.querySelector('#dcBase').value = 'none';
+    view.querySelector('#dcValue').value = '';
+    view.querySelector('#dcSign').value = '+';
+    view.querySelector('#dcMonth').value = '';
+    view.querySelector('#dcActive').checked = true;
+    dcSaveBtn.textContent = '➕ Ajouter la commission diverse';
+    dcCancelBtn.style.display = 'none';
+  }
+
+  dcSaveBtn.onclick = ()=>{
+    if(!requireCan('diverse.edit')) return;
+    const label = view.querySelector('#dcLabel').value.trim();
+    if(!label){ alert('Libellé obligatoire.'); return; }
+    const value = n(view.querySelector('#dcValue').value);
+    const type = view.querySelector('#dcType').value;
+    const base = view.querySelector('#dcBase').value;
+    if(type==='percent' && base==='none'){ alert('Pour un pourcentage, choisis une base de calcul.'); return; }
+    const obj = {
+      label, type, base, value,
+      sign: view.querySelector('#dcSign').value,
+      month: view.querySelector('#dcMonth').value || '',
+      active: view.querySelector('#dcActive').checked
+    };
+    const id = dcIdInput.value;
+    if(id){
+      const dc = state.diverseCommissions.find(x=>x.id===id);
+      if(dc){ Object.assign(dc, obj); logAudit('Modification commission diverse', label); }
+    } else {
+      state.diverseCommissions.push({ id: uid(), ...obj });
+      logAudit('Ajout commission diverse', label);
+    }
+    saveState();
+    toast('Commission diverse enregistrée');
+    render();
+  };
+  dcCancelBtn.onclick = ()=>{ resetDcForm(); };
+
+  view.querySelectorAll('[data-edit-dc]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('diverse.edit')) return;
+      const dc = state.diverseCommissions.find(x=>x.id===btn.dataset.editDc);
+      if(!dc) return;
+      dcIdInput.value = dc.id;
+      view.querySelector('#dcLabel').value = dc.label;
+      view.querySelector('#dcType').value = dc.type;
+      view.querySelector('#dcBase').value = dc.base;
+      view.querySelector('#dcValue').value = dc.value;
+      view.querySelector('#dcSign').value = dc.sign;
+      view.querySelector('#dcMonth').value = dc.month || '';
+      view.querySelector('#dcActive').checked = dc.active;
+      dcSaveBtn.textContent = '💾 Mettre à jour';
+      dcCancelBtn.style.display = '';
+      window.scrollTo({top:0, behavior:'smooth'});
+    };
+  });
+  view.querySelectorAll('[data-toggle-dc]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('diverse.edit')) return;
+      const dc = state.diverseCommissions.find(x=>x.id===btn.dataset.toggleDc);
+      if(!dc) return;
+      dc.active = !dc.active;
+      logAudit('Commission diverse', (dc.active?'Activée':'Désactivée') + ' — ' + dc.label);
+      saveState();
+      render();
+    };
+  });
+  view.querySelectorAll('[data-del-dc]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('diverse.edit')) return;
+      const dc = state.diverseCommissions.find(x=>x.id===btn.dataset.delDc);
+      if(!dc) return;
+      if(!confirm('Supprimer la commission diverse « ' + dc.label + ' » ?')) return;
+      state.diverseCommissions = state.diverseCommissions.filter(x=>x.id!==dc.id);
+      logAudit('Suppression commission diverse', dc.label);
+      saveState();
+      render();
+    };
+  });
+
+  /* --- Utilisateurs --- */
+  view.querySelector('#addUser').onclick = ()=>{
+    if(!requireCan('users.edit')) return;
+    const name = view.querySelector('#userName').value.trim();
+    const role = view.querySelector('#userRole').value;
+    const pin = view.querySelector('#userPin').value.trim();
+    if(!name){ alert('Nom obligatoire.'); return; }
+    if(!/^\d{4,8}$/.test(pin)){ alert('Le PIN doit contenir 4 à 8 chiffres.'); return; }
+    if(state.users.some(x=>x.name.toLowerCase()===name.toLowerCase())){ alert('Ce nom existe déjà.'); return; }
+    state.users.push({ id: uid(), name, role, pinHash: hashPin(pin), active:true, createdAt: new Date().toISOString() });
+    logAudit('Création utilisateur', name + ' — ' + ROLE_LABELS[role]);
+    saveState();
+    toast('Utilisateur créé');
+    render();
+  };
+
+  view.querySelectorAll('[data-role-user]').forEach(sel=>{
+    sel.onchange = ()=>{
+      if(!requireCan('users.edit')) return;
+      const usr = state.users.find(x=>x.id===sel.dataset.roleUser);
+      if(!usr) return;
+      const newRole = sel.value;
+      const activeAdmins = state.users.filter(x=>x.role==='admin' && x.active).length;
+      if(usr.role==='admin' && usr.active && newRole!=='admin' && activeAdmins<=1){
+        alert('Impossible : il doit rester au moins un administrateur actif.');
+        render();
+        return;
+      }
+      usr.role = newRole;
+      logAudit('Changement rôle', usr.name + ' → ' + ROLE_LABELS[newRole]);
+      saveState();
+      toast('Rôle modifié');
+      render();
+    };
+  });
+
+  view.querySelectorAll('[data-active-user]').forEach(chk=>{
+    chk.onchange = ()=>{
+      if(!requireCan('users.edit')) return;
+      const usr = state.users.find(x=>x.id===chk.dataset.activeUser);
+      if(!usr) return;
+      if(!chk.checked && usr.id===currentUser().id){
+        alert('Vous ne pouvez pas désactiver votre propre compte.');
+        render();
+        return;
+      }
+      const activeAdmins = state.users.filter(x=>x.role==='admin' && x.active).length;
+      if(usr.role==='admin' && usr.active && !chk.checked && activeAdmins<=1){
+        alert('Impossible : il doit rester au moins un administrateur actif.');
+        render();
+        return;
+      }
+      usr.active = chk.checked;
+      logAudit('Activation utilisateur', usr.name + ' → ' + (usr.active?'actif':'désactivé'));
+      saveState();
+      toast('Statut utilisateur modifié');
+      render();
+    };
+  });
+
+  view.querySelectorAll('[data-reset-pin]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('users.edit')) return;
+      const usr = state.users.find(x=>x.id===btn.dataset.resetPin);
+      if(!usr) return;
+      const pin = prompt('Nouveau code PIN (4 à 8 chiffres) pour ' + usr.name, '');
+      if(pin===null) return;
+      if(!/^\d{4,8}$/.test(String(pin).trim())){ alert('PIN invalide (4 à 8 chiffres).'); return; }
+      usr.pinHash = hashPin(String(pin).trim());
+      logAudit('Réinitialisation PIN', usr.name);
+      saveState();
+      toast('PIN mis à jour');
+    };
+  });
+
+  view.querySelectorAll('[data-del-user]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!requireCan('users.edit')) return;
+      const usr = state.users.find(x=>x.id===btn.dataset.delUser);
+      if(!usr) return;
+      if(usr.id===currentUser().id){ alert('Vous ne pouvez pas supprimer votre propre compte.'); return; }
+      const activeAdmins = state.users.filter(x=>x.role==='admin' && x.active && x.id!==usr.id).length;
+      if(usr.role==='admin' && usr.active && activeAdmins<1){ alert('Impossible : il doit rester au moins un administrateur actif.'); return; }
+      if(!confirm('Supprimer l’utilisateur ' + usr.name + ' ?')) return;
+      state.users = state.users.filter(x=>x.id!==usr.id);
+      logAudit('Suppression utilisateur', usr.name);
+      saveState();
+      toast('Utilisateur supprimé');
+      render();
+    };
+  });
+
+  /* --- Données --- */
+  view.querySelector('#exportJson').onclick = ()=>{
+    if(!requireCan('data.export')) return;
+    download(`sauvegarde-canal-${todayStr()}.json`, JSON.stringify(state, null, 2), 'application/json');
+  };
+  view.querySelector('#importJson').onchange = e=>{
+    if(!requireCan('data.import')) return;
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try {
+        const data = JSON.parse(String(reader.result));
+        if(!data || !Array.isArray(data.partners) || !Array.isArray(data.sales)){
+          throw new Error('Format JSON invalide');
+        }
+        if(!confirm('Importer ce fichier remplacera toutes les données actuelles (y compris utilisateurs). Continuer ?')) return;
+        state = normalizeState(data);
+        if(!currentUser()){
+          const admin = state.users.find(u=>u.role==='admin' && u.active) || state.users.find(u=>u.active);
+          currentUserId = admin ? admin.id : null;
+          if(currentUserId){
+            sSet('local', LS_SESSION, currentUserId);
+            sSet('session', SS_SESSION, null);
+          }
+        }
+        logAudit('Import JSON', file.name);
+        saveState();
+        ui.month = currentMonth();
+        ui.saisieDate = todayStr();
+        ui.rechargeDate = todayStr();
+        ui.reportMonth = currentMonth();
+        ui.reportPartner = state.partners[0]?.id || '';
+        toast('Import JSON réussi');
+        render();
+      } catch(err){
+        alert('Impossible d’importer : ' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  };
+  view.querySelector('#exportSalesCsv').onclick = ()=>{
+    if(!requireCan('data.export')) return;
+    const rows = [['Date','Partenaire','Canal+','CanalBox','Total','Statut C+','Validé C+ le','Statut CB','Validé CB le','Note']];
+    state.sales.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(s=>{
+      const p = partnerById(s.partnerId);
+      const c = Number(s.canal)||0, cb = Number(s.canalbox)||0;
+      rows.push([
+        s.date, p ? p.name : s.partnerId, r2(c), r2(cb), r2(c+cb),
+        c>0 ? (s.settledCanal?'Payé':'En attente') : '',
+        s.settledCanal && s.settledCanalAt ? fmtDateTime(s.settledCanalAt) : '',
+        cb>0 ? (s.settledCanalbox?'Payé':'En attente') : '',
+        s.settledCanalbox && s.settledCanalboxAt ? fmtDateTime(s.settledCanalboxAt) : '',
+        s.note||''
+      ]);
+    });
+    downloadCSV(`ventes-canal-${todayStr()}.csv`, rows);
+  };
+  view.querySelector('#exportRechargesCsv').onclick = ()=>{
+    if(!requireCan('data.export')) return;
+    const rows = [['Date','Payé Canal+','Payé CanalBox','Note']];
+    state.recharges.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(r=>{
+      rows.push([r.date, r2(r.canal), r2(r.canalbox), r.note||'']);
+    });
+    downloadCSV(`recharges-canal-${todayStr()}.csv`, rows);
+  };
+  view.querySelector('#loadDemo').onclick = ()=>{
+    if(!requireCan('data.reset')) return;
+    if(!confirm('Charger des données de démonstration ? Les ventes/recharges/paiements actuels seront remplacés.')) return;
+    loadDemo();
+    logAudit('Chargement démo', '');
+    saveState();
+    toast('Données de démo chargées');
+    render();
+  };
+  view.querySelector('#resetAll').onclick = ()=>{
+    if(!requireCan('data.reset')) return;
+    if(!confirm('Tout effacer et revenir à la configuration par défaut (utilisateur Propriétaire / PIN 1234) ?')) return;
+    state = makeDefaultState();
+    currentUserId = 'u_admin';
+    sSet('local', LS_SESSION, currentUserId);
+    sSet('session', SS_SESSION, null);
+    saveState();
+    ui.month = currentMonth();
+    ui.saisieDate = todayStr();
+    ui.rechargeDate = todayStr();
+    ui.reportMonth = currentMonth();
+    ui.reportPartner = state.partners[0]?.id || '';
+    ui.filter = 'all';
+    ui.search = '';
+    toast('Application réinitialisée');
+    render();
+  };
+}
+
+/* =========================================================
+   DÉMARRAGE
+========================================================= */
+(function initTheme(){
+  const saved = sGet('local','gestion_canal_theme');
+  if(saved==='dark') document.body.classList.add('dark');
+})();
+
+render();
+</script>
+</body>
+</html>
