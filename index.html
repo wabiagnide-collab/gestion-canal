@@ -6,33 +6,20 @@
 <meta name="google" content="notranslate">
 <title>INTEGRALE SOLUTION — Gestion Sous-Compte Canal+ / CanalBox</title>
 <style>
-:root{
-  --bg:#f1f5f9; --bg2:#e2e8f0; --card:#ffffff; --card2:#f8fafc;
-  --ink:#0f172a; --muted:#475569; --line:#cbd5e1;
-  --canal:#0b1220; --cyan:#0284c7; --cyan-dark:#0369a1;
-  --gold:#d97706; --gold2:#f59e0b; --gold-dark:#92400e;
-  --green:#16a34a; --red:#dc2626; --blue:#2563eb;
-  --radius:14px;
-}
-body.dark{
-  --bg:#040d1a; --bg2:#071b33; --card:#0a2240; --card2:#0e2c52;
-  --ink:#f8fafc; --muted:#94b8e0; --line:#1e3a5f;
-  --gold:#facc15; --gold2:#eab308; --cyan:#00d4ff;
-}
+:root{--bg:#f1f5f9;--bg2:#e2e8f0;--card:#ffffff;--card2:#f8fafc;--ink:#0f172a;--muted:#475569;--line:#cbd5e1;--canal:#0b1220;--cyan:#0284c7;--cyan-dark:#0369a1;--gold:#d97706;--gold2:#f59e0b;--gold-dark:#92400e;--green:#16a34a;--red:#dc2626;--blue:#2563eb;--radius:14px}
+body.dark{--bg:#040d1a;--bg2:#071b33;--card:#0a2240;--card2:#0e2c52;--ink:#f8fafc;--muted:#94b8e0;--line:#1e3a5f;--gold:#facc15;--gold2:#eab308;--cyan:#00d4ff}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f1f5f9;color:#0f172a;font-size:14px;min-height:100vh}
 .topbar{background:linear-gradient(135deg,#ffffff,#fffbeb);border-bottom:3px solid #f59e0b;color:#0f172a;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 3px 12px rgba(15,23,42,.08)}
 .brand{display:flex;align-items:center;gap:12px}
 .ent-logo{background:linear-gradient(135deg,#facc15,#f59e0b);color:#020a14;font-weight:900;padding:8px 12px;border-radius:10px;font-size:15px;letter-spacing:.5px;box-shadow:0 4px 12px rgba(245,158,11,.3);border:1px solid #fde68a}
-h1{font-size:16px;margin:0;color:#0f172a;letter-spacing:.3px}
+h1{font-size:16px;margin:0;color:#0f172a}
 .brand p{margin:2px 0 0;color:#475569;font-size:12px}
 .top-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .user-chip{background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 10px;border-radius:999px;font-size:12px;color:#0f172a;display:flex;gap:6px;align-items:center}
 .role-badge{background:#f59e0b;color:#020a14;font-weight:800;padding:2px 7px;border-radius:999px;font-size:10px}
 .cloud-pill{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#e2e8f0;color:#334155;border:1px solid #cbd5e1}
-.cloud-pill.ok{background:#dcfce7;color:#166534;border:1px solid #22c55e}
-.cloud-pill.warn{background:#fef3c7;color:#92400e;border:1px solid #eab308}
-.cloud-pill.err{background:#fee2e2;color:#991b1b;border:1px solid #ef4444}
+.cloud-pill.ok{background:#dcfce7;color:#166534;border:1px solid #22c55e}.cloud-pill.warn{background:#fef3c7;color:#92400e;border:1px solid #eab308}.cloud-pill.err{background:#fee2e2;color:#991b1b;border:1px solid #ef4444}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#ffffff;border-bottom:1px solid #cbd5e1;position:sticky;top:0;z-index:20}
 .tab-btn{white-space:nowrap;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px}
 .tab-btn.active{background:linear-gradient(135deg,#facc15,#f59e0b);color:#020a14;border-color:#f59e0b;box-shadow:0 2px 10px rgba(245,158,11,.3)}
@@ -42,11 +29,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px;border-top:1p
 .clock-box{display:flex;flex-direction:column;gap:4px}
 .clock-time{font-family:'Courier New',monospace;font-size:28px;font-weight:900;color:#b45309;letter-spacing:2px;text-shadow:0 1px 0 #fde68a,0 2px 8px rgba(180,83,9,.2)}
 .clock-sub{font-size:11px;color:#475569;font-weight:600}
-.date-3d{
-  font-size:26px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#d97706;
-  text-shadow:0 1px 0 #fef08a,0 2px 0 #facc15,0 3px 0 #eab308,0 4px 0 #ca8a04,0 5px 0 #a16207,0 7px 12px rgba(0,0,0,.28);
-  padding:6px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;
-}
+.date-3d{font-size:26px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#d97706;text-shadow:0 1px 0 #fef08a,0 2px 0 #facc15,0 3px 0 #eab308,0 4px 0 #ca8a04,0 5px 0 #a16207,0 7px 12px rgba(0,0,0,.28);padding:6px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d}
 .section{background:#ffffff;border:1px solid #cbd5e1;border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
 .section h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px;color:#b45309}
 .section h3{font-size:14px;margin:16px 0 8px;color:#92400e}
@@ -56,12 +39,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px;border-top:1p
 .card-ico{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}
 .card strong{font-size:18px;letter-spacing:-.3px;word-break:break-word;color:#0f172a}
 .card small{font-size:11px;color:#64748b}
-.card.canal{border-left:4px solid #0b1220}
-.card.cyan{border-left:4px solid #0284c7}
-.card.green{border-left:4px solid #16a34a}
-.card.orange{border-left:4px solid #f59e0b}
-.card.blue{border-left:4px solid #2563eb}
-.card.red{border-left:4px solid #dc2626}
+.card.canal{border-left:4px solid #0b1220}.card.cyan{border-left:4px solid #0284c7}.card.green{border-left:4px solid #16a34a}.card.orange{border-left:4px solid #f59e0b}.card.blue{border-left:4px solid #2563eb}.card.red{border-left:4px solid #dc2626}
 .up{color:#16a34a;font-weight:700}.down{color:#dc2626;font-weight:700}.flat{color:#64748b}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
 .field{display:flex;flex-direction:column;gap:4px}
@@ -96,17 +74,9 @@ table.table{width:100%;border-collapse:collapse;font-size:13px}
 .panel-head{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #cbd5e1}
 .panel-head h3{margin:0;font-size:15px;color:#b45309}
 .panel-head .small{margin-left:auto}
-.panel-canal{border-top:4px solid #0b1220}.panel-canalbox{border-top:4px solid #0284c7}.panel-comm{border-top:4px solid #16a34a}
 .spark{width:100%;height:64px;display:block}.spark-cap{font-size:11px;color:#64748b}
-.hbars{display:flex;flex-direction:column;gap:6px;margin-top:4px}
-.hbar{display:grid;grid-template-columns:120px 1fr 120px;gap:8px;align-items:center;font-size:12px}
-.hbar-label{color:#475569;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hbar-track{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
-.hbar-fill{height:100%;border-radius:999px}
-.hbar-val{text-align:right;font-variant-numeric:tabular-nums;color:#0f172a}
 .bulletin{border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#ffffff;color:#0f172a}
 .bulletin-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:12px}
-.bulletin h2{margin:0;font-size:18px;color:#0f172a}
 .small{font-size:12px;color:#64748b}
 .right{text-align:right}.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spacer{flex:1}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#f59e0b;color:#020a14;font-weight:800;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:999;box-shadow:0 8px 30px rgba(0,0,0,.35)}
@@ -126,7 +96,11 @@ table.table{width:100%;border-collapse:collapse;font-size:13px}
 .alert-red{background:#fee2e2;color:#991b1b;border-left:4px solid #dc2626}
 .alert-orange{background:#ffedd5;color:#9a3412;border-left:4px solid #f59e0b}
 .lock-banner{background:#fef3c7;border:1px solid #fcd34d;color:#78350f;padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:12px;font-weight:700}
-@media(max-width:700px){main{padding:10px}.section,.panel{padding:12px}.card strong{font-size:16px}.hbar{grid-template-columns:90px 1fr 92px}.num-input{width:88px}.date-3d{font-size:18px}.clock-time{font-size:22px}}</style>
+.roum-row{display:grid;grid-template-columns:minmax(160px,1.1fr) 130px minmax(160px,1.3fr);gap:8px;align-items:center;margin-bottom:6px}
+.perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-top:6px}
+.perm-item{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+@media(max-width:700px){main{padding:10px}.section,.panel{padding:12px}.card strong{font-size:16px}.num-input{width:88px}.date-3d{font-size:18px}.clock-time{font-size:22px}.roum-row{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -141,11 +115,74 @@ const LS_BKCFG='canal_backup_cfg_v1';
 const LS_SNAP='canal_cloud_snap_v5';
 const LS_SESSION='gestion_canal_session_uid';
 const SS_SESSION='gestion_canal_session_uid';
+
 const DEFAULT_PARTNER_NAMES=["BLA A DROITE","MEBIAME","SAMBALE","EPI","GAYE OWENDO","GAF POUBELLE","BESTIEUX 1","BESTIEUX 2","AWOUNDOU","MOUSSA","AKIM NATION","TIDIANE","SAWAB","ZARE/DJIDE","HERVE","FROMAGER","MIRIS"];
 const DEFAULT_SETTINGS={grossisteCanal:4.16,grossisteCanalbox:3,defaultPartnerCanal:3,defaultPartnerCanalbox:2,initialCanal:0,initialCanalbox:0,lowBalanceThreshold:0,unpaidAlertDays:3,lockAfterDays:2,referenceTimezoneOffset:60,lockedMonths:[],currency:{symbol:'FCFA',position:'after',separator:' ',decimals:0,decimalSeparator:',',secondaryEnabled:false,secondarySymbol:'CAD',secondaryRate:0.0022}};
 const ROLE_LABELS={admin:'Administrateur',manager:'Gérant',viewer:'Lecture seule'};
-const PERMS={'dashboard.view':['admin','manager','viewer'],'saisie.view':['admin','manager','viewer'],'saisie.edit':['admin','manager'],'sales.delete':['admin','manager'],'sales.validate':['admin','manager'],'recharges.view':['admin','manager','viewer'],'recharges.edit':['admin','manager'],'recharges.delete':['admin','manager'],'partenaires.view':['admin','manager','viewer'],'partners.edit':['admin'],'partners.delete':['admin'],'rapports.view':['admin','manager','viewer'],'payments.edit':['admin','manager'],'settings.view':['admin'],'settings.edit':['admin'],'users.edit':['admin'],'data.export':['admin','manager'],'data.import':['admin'],'data.reset':['admin'],'audit.view':['admin'],'diverse.edit':['admin'],'months.lock':['admin'],'backup.manage':['admin','manager']};
-const TABS=[{id:'dashboard',label:'📊 Tableau de bord',perm:'dashboard.view'},{id:'saisie',label:'✍️ Saisie ventes',perm:'saisie.view'},{id:'recharges',label:'🔋 Recharges',perm:'recharges.view'},{id:'partenaires',label:'👥 Partenaires',perm:'partenaires.view'},{id:'rapports',label:'🧾 Rapports & bulletins',perm:'rapports.view'},{id:'parametres',label:'⚙️ Administration',perm:'settings.view'}];
+
+const ALL_PERMS=[
+  ['dashboard.view','Tableau de bord'],
+  ['saisie.view','Voir ventes'],
+  ['saisie.edit','Saisir/modifier ventes'],
+  ['sales.validate','Valider paiements C+/CB'],
+  ['sales.delete','Supprimer ventes'],
+  ['recharges.view','Voir recharges'],
+  ['recharges.edit','Saisir recharges'],
+  ['recharges.delete','Supprimer recharges'],
+  ['partenaires.view','Voir partenaires'],
+  ['partners.edit','Modifier partenaires'],
+  ['partners.delete','Supprimer partenaires'],
+  ['roulement.view','Voir Roulement'],
+  ['roulement.edit','Saisir Roulement'],
+  ['rapports.view','Voir rapports/bulletins'],
+  ['payments.edit','Paiements commissions'],
+  ['backup.manage','Sauvegardes auto/manuelles'],
+  ['data.export','Exporter données'],
+  ['data.import','Importer JSON'],
+  ['data.reset','Réinitialiser'],
+  ['months.lock','Clôturer/rouvrir mois'],
+  ['settings.view','Voir administration'],
+  ['settings.edit','Modifier paramètres'],
+  ['users.edit','Gérer utilisateurs & accès'],
+  ['diverse.edit','Commissions diverses']
+];
+
+const PERMS={
+  'dashboard.view':['admin','manager','viewer'],
+  'saisie.view':['admin','manager','viewer'],
+  'saisie.edit':['admin','manager'],
+  'sales.validate':['admin','manager'],
+  'sales.delete':['admin','manager'],
+  'recharges.view':['admin','manager','viewer'],
+  'recharges.edit':['admin','manager'],
+  'recharges.delete':['admin','manager'],
+  'partenaires.view':['admin','manager','viewer'],
+  'partners.edit':['admin'],
+  'partners.delete':['admin'],
+  'roulement.view':['admin','manager','viewer'],
+  'roulement.edit':['admin','manager'],
+  'rapports.view':['admin','manager','viewer'],
+  'payments.edit':['admin','manager'],
+  'backup.manage':['admin','manager'],
+  'data.export':['admin','manager'],
+  'data.import':['admin'],
+  'data.reset':['admin'],
+  'months.lock':['admin'],
+  'settings.view':['admin'],
+  'settings.edit':['admin'],
+  'users.edit':['admin'],
+  'diverse.edit':['admin']
+};
+
+const TABS=[
+  {id:'dashboard',label:'📊 Tableau de bord',perm:'dashboard.view'},
+  {id:'saisie',label:'✍️ Saisie ventes',perm:'saisie.view'},
+  {id:'recharges',label:'🔋 Recharges',perm:'recharges.view'},
+  {id:'roulement',label:'💰 Roulement',perm:'roulement.view'},
+  {id:'partenaires',label:'👥 Partenaires',perm:'partenaires.view'},
+  {id:'rapports',label:'🧾 Rapports & bulletins',perm:'rapports.view'},
+  {id:'parametres',label:'⚙️ Administration',perm:'settings.view'}
+];
 const MONTH_NAMES_SHORT=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const DAY_NAMES=['DIMANCHE','LUNDI','MARDI','MERCREDI','JEUDI','VENDREDI','SAMEDI'];
 
@@ -173,33 +210,87 @@ function fmtMoney(v){return formatMoneyWith(v,state.settings.currency);}
 function fmtSecondary(v){const c=state.settings.currency||{};if(!c.secondaryEnabled||!c.secondaryRate)return '';const val=(Number(v)||0)*Number(c.secondaryRate);if(!Number.isFinite(val))return '';return '≈ '+val.toLocaleString('fr-FR',{maximumFractionDigits:2})+' '+(c.secondarySymbol||'');}
 function logoCanal(sz=26){return `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#020a14" stroke="#facc15"/><text x="16" y="21" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="#facc15">C+</text></svg>`;}
 function logoCanalbox(sz=26){return `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#00d4ff"/><text x="16" y="21" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="#001018">CB</text></svg>`;}
-function defaultUsers(){return [{id:'u_admin',name:'Propriétaire',role:'admin',pinHash:hashPin('1234'),active:true,createdAt:new Date().toISOString(),_updatedAt:Date.now()}];}
-function makeDefaultState(){return {settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),_settingsUpdatedAt:Date.now(),partners:DEFAULT_PARTNER_NAMES.map((name,i)=>({id:'p'+(i+1),name,rateCanal:DEFAULT_SETTINGS.defaultPartnerCanal,rateCanalbox:DEFAULT_SETTINGS.defaultPartnerCanalbox,_updatedAt:Date.now()})),sales:[],recharges:[],payments:[],diverseCommissions:[],users:defaultUsers(),audit:[],tombstones:{sales:{},recharges:{},payments:{},partners:{},diverseCommissions:{},users:{}}};}
+function defaultUsers(){return [{id:'u_admin',name:'Propriétaire',role:'admin',pinHash:hashPin('1234'),active:true,createdAt:new Date().toISOString(),_updatedAt:Date.now(),customPerms:null}];}
+function defaultRoulementConfig(){return {fondAlloue:2000000,fondHistory:[{id:'fh_init',date:'2024-01-01',amount:2000000,comment:'Fond initial',at:new Date().toISOString()}],lowFundThreshold:500000,_updatedAt:Date.now()};}
+function defaultRoulementRow(date){
+  return {
+    id:'r_'+date,date,
+    canalMachine:0,canalboxMachine:0,myPos:0,agregateur:0,flashAirtel:0,flashLibertis:0,espece:0,autre1:0,autre2:0,autre3:0,
+    comments:{canalMachine:'',canalboxMachine:'',myPos:'',agregateur:'',flashAirtel:'',flashLibertis:'',espece:'',autre1:'',autre2:'',autre3:'',total:'',aRemb1:'',aRemb2:'',aRemb3:'',aRemb4:'',aRemb5:'',phoneLibertis:'',phoneAirtel:''},
+    aRembourser:[
+      {label:'A REMBOURSER 1',amount:0,comment:''},
+      {label:'A REMBOURSER 2',amount:0,comment:''},
+      {label:'A REMBOURSER 3',amount:0,comment:''},
+      {label:'A REMBOURSER 4',amount:0,comment:''},
+      {label:'A REMBOURSER 5',amount:0,comment:''}
+    ],
+    phoneLibertis:0,phoneLibertisComment:'',
+    phoneAirtel:0,phoneAirtelComment:'',
+    note:'',_updatedAt:Date.now()
+  };
+}
+function makeDefaultState(){
+  return {
+    settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+    _settingsUpdatedAt:Date.now(),
+    roulementConfig:defaultRoulementConfig(),
+    _roulementConfigUpdatedAt:Date.now(),
+    partners:DEFAULT_PARTNER_NAMES.map((name,i)=>({id:'p'+(i+1),name,rateCanal:DEFAULT_SETTINGS.defaultPartnerCanal,rateCanalbox:DEFAULT_SETTINGS.defaultPartnerCanalbox,_updatedAt:Date.now()})),
+    sales:[],recharges:[],payments:[],diverseCommissions:[],roulements:[],
+    users:defaultUsers(),audit:[],
+    tombstones:{sales:{},recharges:{},payments:{},partners:{},diverseCommissions:{},users:{},roulements:{}}
+  };
+}
+function normalizeRoulementRow(x){
+  const d=(String(x.date||'').slice(0,10))||todayStr();
+  const base=defaultRoulementRow(d);
+  const arr=Array.isArray(x.aRembourser)?x.aRembourser:[];
+  const aRemb=base.aRembourser.map((it,i)=>{
+    const src=arr[i]||{};
+    return {label:String(src.label||it.label),amount:numOr(src.amount,0),comment:String(src.comment||'')};
+  });
+  const cm=Object.assign({},base.comments,x.comments||{});
+  return {
+    id:String(x.id||('r_'+d)),date:d,
+    canalMachine:numOr(x.canalMachine,0),canalboxMachine:numOr(x.canalboxMachine,0),
+    myPos:numOr(x.myPos,0),agregateur:numOr(x.agregateur,0),flashAirtel:numOr(x.flashAirtel,0),flashLibertis:numOr(x.flashLibertis,0),
+    espece:numOr(x.espece,0),autre1:numOr(x.autre1,0),autre2:numOr(x.autre2,0),autre3:numOr(x.autre3,0),
+    comments:cm,aRembourser:aRemb,
+    phoneLibertis:numOr(x.phoneLibertis,0),phoneLibertisComment:String(x.phoneLibertisComment||''),
+    phoneAirtel:numOr(x.phoneAirtel,0),phoneAirtelComment:String(x.phoneAirtelComment||''),
+    note:String(x.note||''),_updatedAt:numOr(x._updatedAt,0)
+  };
+}
 function normalizeState(data){
   const def=makeDefaultState();const rs=data.settings||{};const cur=rs.currency||{};
   const settings={grossisteCanal:numOr(rs.grossisteCanal,4.16),grossisteCanalbox:numOr(rs.grossisteCanalbox,3),defaultPartnerCanal:numOr(rs.defaultPartnerCanal,3),defaultPartnerCanalbox:numOr(rs.defaultPartnerCanalbox,2),initialCanal:numOr(rs.initialCanal,0),initialCanalbox:numOr(rs.initialCanalbox,0),lowBalanceThreshold:numOr(rs.lowBalanceThreshold,0),unpaidAlertDays:numOr(rs.unpaidAlertDays,3),lockAfterDays:numOr(rs.lockAfterDays,2),referenceTimezoneOffset:numOr(rs.referenceTimezoneOffset,60),lockedMonths:Array.isArray(rs.lockedMonths)?rs.lockedMonths.filter(x=>/^\d{4}-\d{2}$/.test(x)):[],currency:{symbol:cur.symbol!==undefined?String(cur.symbol):'FCFA',position:cur.position==='before'?'before':'after',separator:cur.separator!==undefined?String(cur.separator):' ',decimals:Math.max(0,Math.min(4,numOr(cur.decimals,0))),decimalSeparator:cur.decimalSeparator!==undefined?String(cur.decimalSeparator):',',secondaryEnabled:!!cur.secondaryEnabled,secondarySymbol:cur.secondarySymbol!==undefined?String(cur.secondarySymbol):'CAD',secondaryRate:numOr(cur.secondaryRate,0.0022)}};
+  const rc=data.roulementConfig||{};
+  const roulementConfig={
+    fondAlloue:numOr(rc.fondAlloue,2000000),
+    fondHistory:Array.isArray(rc.fondHistory)?rc.fondHistory.map(h=>({id:String(h.id||uid()),date:(String(h.date||'').slice(0,10))||'2024-01-01',amount:numOr(h.amount,2000000),comment:String(h.comment||''),at:String(h.at||new Date().toISOString())})):def.roulementConfig.fondHistory,
+    lowFundThreshold:numOr(rc.lowFundThreshold,0),
+    _updatedAt:numOr(rc._updatedAt,0)
+  };
   const partners=Array.isArray(data.partners)?data.partners.map((p,i)=>({id:p.id?String(p.id):'p'+i+'_'+uid(),name:String(p.name||'Partenaire'),rateCanal:numOr(p.rateCanal,settings.defaultPartnerCanal),rateCanalbox:numOr(p.rateCanalbox,settings.defaultPartnerCanalbox),_updatedAt:numOr(p._updatedAt,0)})):def.partners;
   const sales=Array.isArray(data.sales)?data.sales.map(x=>{const os=!!x.settled,oa=x.settledAt||null;return {id:String(x.id||uid()),date:(String(x.date||'').slice(0,10))||todayStr(),partnerId:String(x.partnerId||''),canal:numOr(x.canal,0),canalbox:numOr(x.canalbox,0),note:String(x.note||''),settledCanal:x.settledCanal!==undefined?!!x.settledCanal:os,settledCanalAt:x.settledCanalAt||(os?oa:null)||null,settledCanalbox:x.settledCanalbox!==undefined?!!x.settledCanalbox:os,settledCanalboxAt:x.settledCanalboxAt||(os?oa:null)||null,_updatedAt:numOr(x._updatedAt,0),_amountUpdatedAt:numOr(x._amountUpdatedAt,0),_settledCanalUpdatedAt:numOr(x._settledCanalUpdatedAt,0),_settledCanalboxUpdatedAt:numOr(x._settledCanalboxUpdatedAt,0)};}):[];
   const recharges=Array.isArray(data.recharges)?data.recharges.map(x=>({id:String(x.id||uid()),date:(String(x.date||'').slice(0,10))||todayStr(),canal:numOr(x.canal,0),canalbox:numOr(x.canalbox,0),creditedTotal:numOr(x.creditedTotal,0),note:String(x.note||''),_updatedAt:numOr(x._updatedAt,0)})):[];
   const payments=Array.isArray(data.payments)?data.payments.map(x=>({id:String(x.id||uid()),date:(String(x.date||'').slice(0,10))||todayStr(),partnerId:String(x.partnerId||''),month:String(x.month||(String(x.date||todayStr()).slice(0,7))),amount:numOr(x.amount,0),note:String(x.note||''),_updatedAt:numOr(x._updatedAt,0)})):[];
   const diverseCommissions=Array.isArray(data.diverseCommissions)?data.diverseCommissions.map(x=>({id:String(x.id||uid()),label:String(x.label||'Divers'),type:x.type==='fixed'?'fixed':'percent',base:['salesC','salesCB','salesTotal','rechargeC','rechargeCB','rechargeTotal','none'].includes(x.base)?x.base:'none',value:numOr(x.value,0),sign:x.sign==='-'?'-':'+',month:/^\d{4}-\d{2}$/.test(String(x.month||''))?String(x.month):'',active:x.active!==false,_updatedAt:numOr(x._updatedAt,0)})):[];
-  let users=Array.isArray(data.users)?data.users.map((u,i)=>({id:u.id?String(u.id):'u_'+i+'_'+uid(),name:String(u.name||'Utilisateur'),role:['admin','manager','viewer'].includes(u.role)?u.role:'viewer',pinHash:u.pinHash?String(u.pinHash):hashPin('1234'),active:u.active!==false,createdAt:u.createdAt?String(u.createdAt):new Date().toISOString(),_updatedAt:numOr(u._updatedAt,0)})):def.users;
-  if(!users.some(u=>u.role==='admin'&&u.active))users.push({id:'u_admin',name:'Propriétaire',role:'admin',pinHash:hashPin('1234'),active:true,createdAt:new Date().toISOString(),_updatedAt:Date.now()});
+  const roulements=Array.isArray(data.roulements)?data.roulements.map(normalizeRoulementRow):[];
+  let users=Array.isArray(data.users)?data.users.map((u,i)=>({id:u.id?String(u.id):'u_'+i+'_'+uid(),name:String(u.name||'Utilisateur'),role:['admin','manager','viewer'].includes(u.role)?u.role:'viewer',pinHash:u.pinHash?String(u.pinHash):hashPin('1234'),active:u.active!==false,createdAt:u.createdAt?String(u.createdAt):new Date().toISOString(),_updatedAt:numOr(u._updatedAt,0),customPerms:Array.isArray(u.customPerms)?u.customPerms:null})):def.users;
+  if(!users.some(u=>u.role==='admin'&&u.active))users.push({id:'u_admin',name:'Propriétaire',role:'admin',pinHash:hashPin('1234'),active:true,createdAt:new Date().toISOString(),_updatedAt:Date.now(),customPerms:null});
   const audit=Array.isArray(data.audit)?data.audit.slice(-800).map(x=>({id:String(x.id||uid()),at:String(x.at||new Date().toISOString()),userName:String(x.userName||'—'),role:String(x.role||'—'),action:String(x.action||''),details:String(x.details||'')})):[];
   const t=data.tombstones||{};
-  const tombstones={sales:{...(t.sales||{})},recharges:{...(t.recharges||{})},payments:{...(t.payments||{})},partners:{...(t.partners||{})},diverseCommissions:{...(t.diverseCommissions||{})},users:{...(t.users||{})}};
-  return {settings,_settingsUpdatedAt:numOr(data._settingsUpdatedAt,0),partners,sales,recharges,payments,diverseCommissions,users,audit,tombstones};
+  const tombstones={sales:{...(t.sales||{})},recharges:{...(t.recharges||{})},payments:{...(t.payments||{})},partners:{...(t.partners||{})},diverseCommissions:{...(t.diverseCommissions||{})},users:{...(t.users||{})},roulements:{...(t.roulements||{})}};
+  return {settings,_settingsUpdatedAt:numOr(data._settingsUpdatedAt,0),roulementConfig,_roulementConfigUpdatedAt:numOr(data._roulementConfigUpdatedAt,0),partners,sales,recharges,payments,diverseCommissions,roulements,users,audit,tombstones};
 }
 function loadLocal(){try{const raw=sGet('local',LS_KEY);if(!raw)return makeDefaultState();return normalizeState(JSON.parse(raw));}catch(e){return makeDefaultState();}}
 function saveLocal(){try{sSet('local',LS_KEY,JSON.stringify(state));}catch(e){}}
 let state=loadLocal();
 let currentUserId=sGet('local',LS_SESSION)||sGet('session',SS_SESSION)||null;
 let syncing=false,lastServerUpdatedAt='',cloudTimer=null,cloudPending=false;
-let backupCfg=loadBackupCfg();
-let backupTimer=null;
-let vault=loadVault();
-
-const ui={tab:'dashboard',month:currentMonth(),saisieDate:refToday(),rechargeDate:refToday(),reportMonth:currentMonth(),reportPartner:(state.partners[0]&&state.partners[0].id)||'',filter:'all',search:'',waText:'',waDate:refToday(),waPreview:null};
+let backupCfg=loadBackupCfg(),backupTimer=null,vault=loadVault();
+const ui={tab:'dashboard',month:currentMonth(),saisieDate:refToday(),rechargeDate:refToday(),roulementDate:refToday(),roulementSort:'date_desc',roulementMonth:currentMonth(),reportMonth:currentMonth(),reportPartner:(state.partners[0]&&state.partners[0].id)||'',filter:'all',search:'',waText:'',waDate:refToday(),waPreview:null};
 
 function defaultBackupCfg(){return {enabled:true,mode:'incrementiel',scheduleType:'interval',intervalMinutes:60,dailyTime:'23:59',keepMax:10,autoDownload:false};}
 function loadBackupCfg(){try{const r=sGet('local',LS_BKCFG);return r?{...defaultBackupCfg(),...JSON.parse(r)}:defaultBackupCfg();}catch(e){return defaultBackupCfg();}}
@@ -207,7 +298,6 @@ function saveBackupCfg(){sSet('local',LS_BKCFG,JSON.stringify(backupCfg));}
 function loadVault(){try{const r=sGet('local',LS_VAULT);return r?JSON.parse(r):[];}catch(e){return [];}}
 function saveVault(){try{sSet('local',LS_VAULT,JSON.stringify(vault.slice(-30)));}catch(e){}}
 
-/* HORLOGE */
 let clockInt=null;
 function startClock(){
   clearInterval(clockInt);
@@ -216,59 +306,42 @@ function startClock(){
     const d=refNow(),p=d.getHours(),mi=d.getMinutes(),s=d.getSeconds(),ms=d.getMilliseconds();
     el.textContent=String(p).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':'+String(s).padStart(2,'0');
     const ml=document.getElementById('clockMs');if(ml)ml.textContent='.'+String(ms).padStart(3,'0');
-    const dt=document.getElementById('liveDate');
-    if(dt){dt.textContent=DAY_NAMES[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+' '+MONTH_NAMES_SHORT[d.getMonth()].toUpperCase()+' '+d.getFullYear();}
+    const dt=document.getElementById('liveDate');if(dt)dt.textContent=DAY_NAMES[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+' '+MONTH_NAMES_SHORT[d.getMonth()].toUpperCase()+' '+d.getFullYear();
     const loc=document.getElementById('localClock');if(loc){const nw=new Date();loc.textContent='PC local : '+String(nw.getHours()).padStart(2,'0')+':'+String(nw.getMinutes()).padStart(2,'0')+':'+String(nw.getSeconds()).padStart(2,'0');}
   },250);
 }
-
-/* SAUVEGARDES AUTOMATIQUES */
-function computeBackupPayload(mode){
-  const nowIso=new Date().toISOString();
-  if(mode==='complet'){
-    return {meta:{id:uid(),type:'complet',createdAt:nowIso,counts:{sales:state.sales.length,recharges:state.recharges.length,partners:state.partners.length}},data:JSON.parse(JSON.stringify(state))};
-  }
-  const last=vault[vault.length-1];
-  if(!last||mode==='differentiel'){
-    // Différentiel : tout ce qui a changé depuis la dernière sauvegarde complète (ou tout si aucune)
-    let refTime=0;
-    for(let i=vault.length-1;i>=0;i--){if(vault[i].meta.type==='complet'){refTime=Date.parse(vault[i].meta.createdAt)||0;break;}}
-    const subset=extractSince(refTime);
-    return {meta:{id:uid(),type:'differentiel',createdAt:nowIso,refTime:refTime||null,counts:subset.counts},data:subset};
-  }
-  // Incrémentiel : uniquement depuis la dernière sauvegarde (peu importe le type)
-  const refTime=Date.parse(last.meta.createdAt)||0;
-  const subset=extractSince(refTime);
-  return {meta:{id:uid(),type:'incrementiel',createdAt:nowIso,refTime:last.meta.createdAt,counts:subset.counts},data:subset};
-}
 function extractSince(refTime){
   const pick=arr=>(arr||[]).filter(x=>!refTime||((x._updatedAt||x._cloudTs||Date.parse(x.at||x.createdAt||0)||0)>=refTime));
-  const res={settings:state.settings,_settingsUpdatedAt:state._settingsUpdatedAt,partners:pick(state.partners),sales:pick(state.sales),recharges:pick(state.recharges),payments:pick(state.payments),diverseCommissions:pick(state.diverseCommissions),users:pick(state.users),audit:(state.audit||[]).slice(-200),tombstones:state.tombstones||{}};
-  res.counts={sales:res.sales.length,recharges:res.recharges.length,partners:res.partners.length};
+  const res={settings:state.settings,_settingsUpdatedAt:state._settingsUpdatedAt,roulementConfig:state.roulementConfig,_roulementConfigUpdatedAt:state._roulementConfigUpdatedAt,partners:pick(state.partners),sales:pick(state.sales),recharges:pick(state.recharges),payments:pick(state.payments),diverseCommissions:pick(state.diverseCommissions),roulements:pick(state.roulements),users:pick(state.users),audit:(state.audit||[]).slice(-200),tombstones:state.tombstones||{}};
+  res.counts={sales:res.sales.length,recharges:res.recharges.length,partners:res.partners.length,roulements:res.roulements.length};
   return res;
+}
+function computeBackupPayload(mode){
+  const nowIso=new Date().toISOString();
+  if(mode==='complet')return {meta:{id:uid(),type:'complet',createdAt:nowIso,counts:{sales:state.sales.length,recharges:state.recharges.length,partners:state.partners.length,roulements:state.roulements.length}},data:JSON.parse(JSON.stringify(state))};
+  const last=vault[vault.length-1];
+  if(!last||mode==='differentiel'){
+    let refTime=0;for(let i=vault.length-1;i>=0;i--){if(vault[i].meta.type==='complet'){refTime=Date.parse(vault[i].meta.createdAt)||0;break;}}
+    const subset=extractSince(refTime);return {meta:{id:uid(),type:'differentiel',createdAt:nowIso,refTime:refTime||null,counts:subset.counts},data:subset};
+  }
+  const refTime=Date.parse(last.meta.createdAt)||0,subset=extractSince(refTime);
+  return {meta:{id:uid(),type:'incrementiel',createdAt:nowIso,refTime:last.meta.createdAt,counts:subset.counts},data:subset};
 }
 function runBackup(mode,auto){
   const p=computeBackupPayload(mode);
-  vault.push(p);
-  if(vault.length>Math.max(1,backupCfg.keepMax||10))vault=vault.slice(-backupCfg.keepMax);
-  saveVault();
-  if(backupCfg.autoDownload||!auto){
-    download('backup-'+mode+'-'+todayStr()+'-'+Date.now()+'.json',JSON.stringify(p,null,2),'application/json');
-  }
-  if(currentUser())logAudit('Sauvegarde',mode+' ('+(p.data.counts?sales=JSON.stringify(p.data.counts):'')+')');
+  vault.push(p);if(vault.length>Math.max(1,backupCfg.keepMax||10))vault=vault.slice(-backupCfg.keepMax);saveVault();
+  if(backupCfg.autoDownload||!auto)download('backup-'+mode+'-'+todayStr()+'-'+Date.now()+'.json',JSON.stringify(p,null,2),'application/json');
+  if(currentUser())logAudit('Sauvegarde',mode);
   saveState();
-  if(!auto)toast('Sauvegarde '+mode+' effectuée');
-  else toast('Sauvegarde auto ('+mode+')');
+  toast(auto?'Sauvegarde auto ('+mode+')':'Sauvegarde '+mode+' effectuée');
   if(ui.tab==='parametres')render();
 }
 function startBackupScheduler(){
-  clearTimeout(backupTimer);
-  if(!backupCfg.enabled)return;
+  clearTimeout(backupTimer);if(!backupCfg.enabled)return;
   const now=new Date();
   if(backupCfg.scheduleType==='daily'){
     const [h,mi]=(backupCfg.dailyTime||'23:59').split(':').map(Number);
-    const next=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h||0,mi||0,0,0);
-    if(next<=now)next.setDate(next.getDate()+1);
+    const next=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h||0,mi||0,0,0);if(next<=now)next.setDate(next.getDate()+1);
     backupTimer=setTimeout(()=>{runBackup(backupCfg.mode,true);startBackupScheduler();},next-now);
   }else{
     const ms=Math.max(1,Number(backupCfg.intervalMinutes)||60)*60000;
@@ -278,23 +351,19 @@ function startBackupScheduler(){
 function restoreFromBackupPayload(payload){
   if(!payload||!payload.data)throw new Error('Sauvegarde vide');
   const mode=payload.meta?payload.meta.type:'complet';
-  if(mode==='complet'){
-    state=normalizeState(payload.data);
-    return;
-  }
-  // Fusion différentielle / incrémentielle dans l'état courant
+  if(mode==='complet'){state=normalizeState(payload.data);return;}
   const cur=JSON.parse(JSON.stringify(state));
-  ['partners','sales','recharges','payments','diverseCommissions','users'].forEach(col=>{
+  ['partners','sales','recharges','payments','diverseCommissions','roulements','users'].forEach(col=>{
     const map={};(cur[col]||[]).forEach(x=>{if(x&&x.id)map[x.id]=x;});
-    (payload.data[col]||[]).forEach(x=>{if(x&&x.id){map[x.id]=x;}});
+    (payload.data[col]||[]).forEach(x=>{if(x&&x.id)map[x.id]=x;});
     cur[col]=Object.values(map);
   });
   if(payload.data.settings)cur.settings=payload.data.settings;
+  if(payload.data.roulementConfig)cur.roulementConfig=payload.data.roulementConfig;
   if(payload.data.tombstones)cur.tombstones=payload.data.tombstones;
   state=normalizeState(cur);
 }
 
-/* CLOUD */
 function markDeleted(col,id){if(!state.tombstones)state.tombstones={};if(!state.tombstones[col])state.tombstones[col]={};state.tombstones[col][id]=Date.now();}
 function scheduleSync(){if(!CLOUD_URL||CLOUD_URL.includes('COLLEZ'))return;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>pushSync(false),800);}
 function saveState(){saveLocal();scheduleSync();}
@@ -303,12 +372,12 @@ function stampChanges(){
   let prev={};try{prev=JSON.parse(localStorage.getItem(LS_SNAP)||'{}');}catch(e){}
   const now=Date.now();
   if(prev.settings&&JSON.stringify(state.settings)!==prev.settings)state._settingsUpdatedAt=now;
-  ['sales','recharges','payments','partners','diverseCommissions','users'].forEach(col=>{
+  if(prev.roulementConfig&&JSON.stringify(state.roulementConfig)!==prev.roulementConfig)state._roulementConfigUpdatedAt=now;
+  ['sales','recharges','payments','partners','diverseCommissions','roulements','users'].forEach(col=>{
     const arr=state[col]||[];const cur={};
     arr.forEach(it=>{
       if(!it||!it.id)return;cur[it.id]=1;
-      const sig=JSON.stringify(it);
-      const old=prev[col]?prev[col][it.id]:null;
+      const sig=JSON.stringify(it),old=prev[col]?prev[col][it.id]:null;
       if(!old||old!==sig){
         it._updatedAt=it._updatedAt||now;
         if(col==='sales'){
@@ -319,15 +388,14 @@ function stampChanges(){
         }
       }
     });
-    if(prev[col])Object.keys(prev[col]).forEach(id=>{if(!cur[id]){markDeleted(col,id);}});
+    if(prev[col])Object.keys(prev[col]).forEach(id=>{if(!cur[id])markDeleted(col,id);});
   });
-  const snap={settings:JSON.stringify(state.settings)};
-  ['sales','recharges','payments','partners','diverseCommissions','users'].forEach(col=>{snap[col]={};(state[col]||[]).forEach(it=>{if(it&&it.id)snap[col][it.id]=JSON.stringify(it);});});
+  const snap={settings:JSON.stringify(state.settings),roulementConfig:JSON.stringify(state.roulementConfig)};
+  ['sales','recharges','payments','partners','diverseCommissions','roulements','users'].forEach(col=>{snap[col]={};(state[col]||[]).forEach(it=>{if(it&&it.id)snap[col][it.id]=JSON.stringify(it);});});
   localStorage.setItem(LS_SNAP,JSON.stringify(snap));
 }
 function applyServer(srv){
-  if(!srv)return;
-  state=normalizeState(srv);saveLocal();
+  if(!srv)return;state=normalizeState(srv);saveLocal();
   const tag=(document.activeElement&&document.activeElement.tagName)||'';
   if(!['INPUT','TEXTAREA','SELECT'].includes(tag))render();
   updateCloudBadge('✅ Cloud à jour ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')','ok');
@@ -339,30 +407,28 @@ async function pushSync(showToast){
   try{
     stampChanges();
     const res=await fetch(CLOUD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:CLOUD_TOKEN,state:state})});
-    const out=await res.json();
-    if(!out||!out.ok)throw new Error(out&&out.error||'Erreur');
-    lastServerUpdatedAt=out.updatedAt||'';
-    applyServer(out.state);
+    const out=await res.json();if(!out||!out.ok)throw new Error(out&&out.error||'Erreur');
+    lastServerUpdatedAt=out.updatedAt||'';applyServer(out.state);
     if(showToast)toast('Synchronisation réussie');
-  }catch(e){
-    updateCloudBadge('⚠️ Hors ligne (local)','err');
-    if(showToast)toast('Cloud injoignable — sauvegarde locale conservée');
-  }finally{syncing=false;if(cloudPending){cloudPending=false;scheduleSync();}}
+  }catch(e){updateCloudBadge('⚠️ Hors ligne (local)','err');if(showToast)toast('Cloud injoignable — sauvegarde locale conservée');}
+  finally{syncing=false;if(cloudPending){cloudPending=false;scheduleSync();}}
 }
 async function pullSync(){
   if(!CLOUD_URL||CLOUD_URL.includes('COLLEZ')||syncing)return;
   try{
     const res=await fetch(CLOUD_URL+'?token='+encodeURIComponent(CLOUD_TOKEN)+'&t='+Date.now());
     const out=await res.json();
-    if(out&&out.ok&&out.updatedAt&&out.updatedAt!==lastServerUpdatedAt&&out.state){
-      lastServerUpdatedAt=out.updatedAt;applyServer(out.state);
-    }else updateCloudBadge('✅ Cloud à jour','ok');
+    if(out&&out.ok&&out.updatedAt&&out.updatedAt!==lastServerUpdatedAt&&out.state){lastServerUpdatedAt=out.updatedAt;applyServer(out.state);}
+    else updateCloudBadge('✅ Cloud à jour','ok');
   }catch(e){updateCloudBadge('⚠️ Hors ligne (local)','err');}
 }
 
-/* AUTH */
 function currentUser(){if(!currentUserId)return null;return state.users.find(u=>u.id===currentUserId&&u.active)||null;}
-function can(p){const u=currentUser();if(!u)return false;return (PERMS[p]||[]).includes(u.role);}
+function can(p){
+  const u=currentUser();if(!u)return false;
+  if(Array.isArray(u.customPerms))return u.customPerms.includes(p);
+  return (PERMS[p]||[]).includes(u.role);
+}
 function requireCan(p){if(can(p))return true;toast('Accès refusé');return false;}
 function logAudit(a,d){const u=currentUser();state.audit.push({id:uid(),at:new Date().toISOString(),userName:u?u.name:'—',role:u?u.role:'—',action:a||'',details:d||''});if(state.audit.length>800)state.audit=state.audit.slice(-800);}
 function toast(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2600);}
@@ -373,7 +439,6 @@ function isDateLocked(d){if(isMonthLocked(String(d).slice(0,7)))return true;cons
 function canEditDate(d){const u=currentUser();if(!u)return false;if(u.role==='admin')return true;return !isDateLocked(d);}
 function lockReason(d){if(isMonthLocked(String(d).slice(0,7)))return 'Mois '+monthLabel(String(d).slice(0,7))+' clôturé';const days=numOr(state.settings.lockAfterDays,0);return days>0&&d<refDateMinus(days)?'Verrouillé après '+days+' jour(s)':'';}
 
-/* CALCULS */
 function computeDiverse(st,m){st.diverseLines=[];st.diverseTotal=0;(state.diverseCommissions||[]).forEach(dc=>{if(!dc.active||(dc.month&&dc.month!==m))return;let b=0;switch(dc.base){case'salesC':b=st.salesC;break;case'salesCB':b=st.salesCB;break;case'salesTotal':b=st.salesC+st.salesCB;break;case'rechargeC':b=st.rechargePaidC;break;case'rechargeCB':b=st.rechargePaidCB;break;case'rechargeTotal':b=st.rechargePaidC+st.rechargePaidCB;break;}let a=dc.type==='percent'?b*(Number(dc.value)||0)/100:(Number(dc.value)||0);if(dc.sign==='-')a=-a;st.diverseTotal+=a;st.diverseLines.push({label:dc.label||'Divers',amount:a});});}
 function monthStats(m){
   const st={salesC:0,salesCB:0,totalSales:0,settledC:0,settledCB:0,pendingC:0,pendingCB:0,rechargePaidC:0,rechargePaidCB:0,creditedC:0,creditedCB:0,grossisteCommC:0,grossisteCommCB:0,grossisteComm:0,partnerCommC:0,partnerCommCB:0,partnerComm:0,diverseTotal:0,diverseLines:[],resteC:0,resteCB:0,marge:0,byPartner:{},rechargeDiscrepancies:[]};
@@ -392,8 +457,7 @@ function monthStats(m){
   });
   state.recharges.forEach(r0=>{
     if(String(r0.date).slice(0,7)!==m)return;const c=Number(r0.canal)||0,cb=Number(r0.canalbox)||0;
-    st.rechargePaidC+=c;st.rechargePaidCB+=cb;
-    st.creditedC+=c;st.creditedCB+=cb;
+    st.rechargePaidC+=c;st.rechargePaidCB+=cb;st.creditedC+=c;st.creditedCB+=cb;
     st.grossisteCommC+=c*rc;st.grossisteCommCB+=cb*rcb;
     const expected=c*(1+rc)+cb*(1+rcb),actual=Number(r0.creditedTotal)||0;
     if(actual>0&&Math.abs(actual-expected)>1)st.rechargeDiscrepancies.push({date:r0.date,expected,actual,diff:actual-expected});
@@ -415,9 +479,31 @@ function yearStats(y){const res={months:{},salesC:0,salesCB:0,totalSales:0,recha
 function paymentsFor(pid,m){return state.payments.filter(x=>x.partnerId===pid&&(x.month||String(x.date).slice(0,7))===m).reduce((a,x)=>a+(Number(x.amount)||0),0);}
 function deltaHtml(c,p){c=Number(c)||0;p=Number(p)||0;if(!p)return c?'<span class="up">▲ nouveau</span>':'<span class="flat">—</span>';const d=(c-p)/p*100;return `<span class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d).toLocaleString('fr-FR',{maximumFractionDigits:1})} %</span>`;}
 function svgBars(vals,color,h=64){const w=240,len=vals.length||1,gap=2,bw=(w-gap*(len+1))/len,max=Math.max(1,...vals.map(v=>Math.abs(Number(v)||0)));let r='';vals.forEach((v,i)=>{const val=Math.abs(Number(v)||0),bh=val?Math.max(2,(val/max)*(h-6)):1,x=gap+i*(bw+gap);r+=`<rect x="${x.toFixed(1)}" y="${(h-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5" fill="${color}" opacity="${val?0.9:0.2}"/>`;});return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${r}</svg>`;}
-function hbars(items){const max=Math.max(1,...items.map(x=>Math.abs(Number(x.value)||0)));return `<div class="hbars">${items.map(x=>{const val=Number(x.value)||0,w=Math.min(100,Math.round(Math.abs(val)/max*100));return `<div class="hbar"><span class="hbar-label">${esc(x.label)}</span><div class="hbar-track"><div class="hbar-fill" style="width:${w}%;background:${x.color||'#facc15'}"></div></div><b class="hbar-val">${fmtMoney(val)}</b></div>`;}).join('')}</div>`;}
 function cardHtml(ico,label,val,sub,cls){return `<div class="card ${cls||''}"><div class="card-top"><span class="card-ico">${ico}</span><span>${esc(label)}</span></div><strong>${val}</strong>${sub?`<small>${sub}</small>`:''}</div>`;}
 function parseWA(text){const lines=text.split(/[\n;]+/).map(s=>s.trim()).filter(Boolean),res=[];for(const line of lines){let fp=null,bs=0,up=line.toUpperCase();state.partners.forEach(p=>{const pn=p.name.toUpperCase();if(up.includes(pn)){if(1000+pn.length>bs){fp=p;bs=1000+pn.length;}return;}let sc=0;pn.split(/\s+/).forEach(w=>{if(w.length>=3&&up.includes(w))sc+=w.length;});if(sc>bs&&sc>=3){fp=p;bs=sc;}});let c=0,cb=0;const cm=line.match(/(?:C\+|Canal\s*\+?|CANAL\s*\+?)\s*[:=]?\s*(\d[\d\s.,]*)/i),cbm=line.match(/(?:CB|CanalBox|Canal\s*Box)\s*[:=]?\s*(\d[\d\s.,]*)/i);if(cm)c=n(cm[1]);if(cbm)cb=n(cbm[1]);res.push({line,partner:fp,canal:c,canalbox:cb});}return res;}
+
+/* ROULEMENT HELPERS */
+function effectiveFondAlloue(dateStr){
+  const hist=(state.roulementConfig&&state.roulementConfig.fondHistory)||[];
+  let best=null;
+  hist.forEach(h=>{if(String(h.date)<=dateStr&&(!best||String(h.date)>=String(best.date)))best=h;});
+  if(best)return Number(best.amount)||0;
+  return Number(state.roulementConfig?.fondAlloue)||2000000;
+}
+function computeRoulementTotals(row){
+  const actifs=(Number(row.canalMachine)||0)+(Number(row.canalboxMachine)||0)+(Number(row.myPos)||0)+(Number(row.agregateur)||0)+(Number(row.flashAirtel)||0)+(Number(row.flashLibertis)||0)+(Number(row.espece)||0)+(Number(row.autre1)||0)+(Number(row.autre2)||0)+(Number(row.autre3)||0);
+  const creance=(row.aRembourser||[]).reduce((a,x)=>a+(Number(x.amount)||0),0);
+  const totalActif=actifs+creance;
+  const totalPassif=creance;
+  const actifNet=totalActif-totalPassif;
+  const fondAlloue=effectiveFondAlloue(row.date);
+  const etatDuFond=actifNet-fondAlloue;
+  const totalFond=fondAlloue+etatDuFond;
+  return {actifs,creance,totalActif,totalPassif,actifNet,fondAlloue,etatDuFond,totalFond};
+}
+function getRoulementByDate(dateStr){
+  return state.roulements.find(r=>r.date===dateStr);
+}
 
 /* RENDU */
 function render(){
@@ -426,19 +512,25 @@ function render(){
   const allowed=TABS.filter(t=>can(t.perm));
   if(!allowed.length){app.innerHTML='<div class="section"><h2>Accès insuffisant</h2></div>';return;}
   if(!allowed.some(t=>t.id===ui.tab))ui.tab=allowed[0].id;
-  app.innerHTML=`<header class="topbar"><div class="brand"><div class="ent-logo">INTEGRALE SOLUTION</div><div><h1>Gestion Sous-Compte Canal+ / CanalBox</h1><p>Ventes · Recharges · Commissions (hors solde) · Sauvegardes programmées</p></div></div><div class="top-right"><span id="cloudStatus" class="cloud-pill">☁️ Cloud</span><button class="btn btn-sm" id="syncNowBtn" title="Synchroniser">🔄</button><button class="btn btn-sm" id="quickBackupBtn" title="Sauvegarder maintenant">💾</button><span class="user-chip">👤 ${esc(u.name)} <span class="role-badge">${esc(ROLE_LABELS[u.role])}</span></span><button class="btn btn-sm" id="themeBtn">☀️</button><button class="btn btn-sm" id="logoutBtn">Déconnexion</button></div></header><nav class="tabs">${allowed.map(t=>`<button class="tab-btn ${ui.tab===t.id?'active':''}" data-tab="${t.id}">${t.label}</button>`).join('')}</nav><main id="view"></main><footer>${APP_NAME} — Gestion Sous-Compte Canal+ / CanalBox · Sauvegarde locale + Cloud · Fuseau Gabon UTC+1</footer>`;
+  app.innerHTML=`<header class="topbar"><div class="brand"><div class="ent-logo">INTEGRALE SOLUTION</div><div><h1>Gestion Sous-Compte Canal+ / CanalBox</h1><p>Ventes · Recharges · Roulement / Trésorerie · Cloud</p></div></div><div class="top-right"><span id="cloudStatus" class="cloud-pill">☁️ Cloud</span><button class="btn btn-sm" id="syncNowBtn">🔄</button><button class="btn btn-sm" id="quickBackupBtn">💾</button><span class="user-chip">👤 ${esc(u.name)} <span class="role-badge">${esc(ROLE_LABELS[u.role])}</span></span><button class="btn btn-sm" id="themeBtn">🌙</button><button class="btn btn-sm" id="logoutBtn">Déconnexion</button></div></header><nav class="tabs">${allowed.map(t=>`<button class="tab-btn ${ui.tab===t.id?'active':''}" data-tab="${t.id}">${t.label}</button>`).join('')}</nav><main id="view"></main><footer>${APP_NAME} — Gestion Sous-Compte Canal+ / CanalBox · Sauvegarde locale + Cloud · Fuseau Gabon UTC+1</footer>`;
   app.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{ui.tab=b.dataset.tab;render();});
   app.querySelector('#logoutBtn').onclick=()=>{logAudit('Déconnexion','');saveState();currentUserId=null;sSet('local',LS_SESSION,null);sSet('session',SS_SESSION,null);render();};
-  app.querySelector('#themeBtn').onclick=()=>{document.body.classList.toggle('light');sSet('local','gestion_canal_theme',document.body.classList.contains('light')?'light':'dark');};
+  app.querySelector('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');sSet('local','gestion_canal_theme',document.body.classList.contains('dark')?'dark':'light');};
   app.querySelector('#syncNowBtn').onclick=()=>pushSync(true);
   app.querySelector('#quickBackupBtn').onclick=()=>{if(!requireCan('backup.manage'))return;runBackup(backupCfg.mode,false);};
   const v=document.getElementById('view');
-  if(ui.tab==='dashboard')renderDashboard(v);else if(ui.tab==='saisie')renderSaisie(v);else if(ui.tab==='recharges')renderRecharges(v);else if(ui.tab==='partenaires')renderPartenaires(v);else if(ui.tab==='rapports')renderRapports(v);else renderParametres(v);
+  if(ui.tab==='dashboard')renderDashboard(v);
+  else if(ui.tab==='saisie')renderSaisie(v);
+  else if(ui.tab==='recharges')renderRecharges(v);
+  else if(ui.tab==='roulement')renderRoulement(v);
+  else if(ui.tab==='partenaires')renderPartenaires(v);
+  else if(ui.tab==='rapports')renderRapports(v);
+  else renderParametres(v);
   startClock();
 }
 function renderLogin(){
   const app=document.getElementById('app'),users=state.users.filter(u=>u.active),def=state.users.length===1&&state.users[0].role==='admin'&&state.users[0].pinHash===hashPin('1234');
-  app.innerHTML=`<div class="login-wrap"><div class="login-card"><div class="login-logo"><div class="login-ent">INTEGRALE SOLUTION</div><div style="display:flex;gap:6px">${logoCanal(34)}${logoCanalbox(34)}</div></div><h1>Gestion Sous-Compte Canal+ / CanalBox</h1><p class="small">Connectez-vous pour accéder à votre espace partagé.</p><div class="field"><label>Utilisateur</label><select id="loginUser" class="input">${users.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} — ${esc(ROLE_LABELS[u.role])}</option>`).join('')}</select></div><div class="field"><label>Mot de passe</label><input id="loginPin" type="password" class="input" placeholder="Mot de passe (lettres/chiffres/symboles)"></div><label class="small" style="display:flex;gap:6px;align-items:center;margin:8px 0"><input type="checkbox" id="loginRemember"> Se souvenir de moi</label><button class="btn btn-primary" id="loginBtn" style="width:100%">🔓 Se connecter</button><div id="loginMsg" class="small" style="color:#f87171;margin-top:8px"></div>${def?'<div class="warn-box" style="margin-top:12px">Premier démarrage : <strong>Propriétaire</strong>, mot de passe <strong>1234</strong>. Changez-le dans Administration → Utilisateurs.</div>':''}</div></div>`;
+  app.innerHTML=`<div class="login-wrap"><div class="login-card"><div class="login-logo"><div class="login-ent">INTEGRALE SOLUTION</div><div style="display:flex;gap:6px">${logoCanal(34)}${logoCanalbox(34)}</div></div><h1>Gestion Sous-Compte Canal+ / CanalBox</h1><p class="small">Connectez-vous pour accéder à votre espace partagé.</p><div class="field"><label>Utilisateur</label><select id="loginUser" class="input">${users.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} — ${esc(ROLE_LABELS[u.role])}</option>`).join('')}</select></div><div class="field"><label>Mot de passe</label><input id="loginPin" type="password" class="input" placeholder="Mot de passe"></div><label class="small" style="display:flex;gap:6px;align-items:center;margin:8px 0"><input type="checkbox" id="loginRemember"> Se souvenir de moi</label><button class="btn btn-primary" id="loginBtn" style="width:100%">🔓 Se connecter</button><div id="loginMsg" class="small" style="color:#f87171;margin-top:8px"></div>${def?'<div class="warn-box" style="margin-top:12px">Premier démarrage : <strong>Propriétaire</strong>, mot de passe <strong>1234</strong>.</div>':''}</div></div>`;
   const go=()=>{const id=app.querySelector('#loginUser').value,pwd=app.querySelector('#loginPin').value,rem=app.querySelector('#loginRemember').checked,msg=app.querySelector('#loginMsg'),u=state.users.find(x=>x.id===id&&x.active);if(!u){msg.textContent='Utilisateur introuvable.';return;}if(u.pinHash!==hashPin(pwd)){msg.textContent='Mot de passe incorrect.';return;}currentUserId=u.id;if(rem){sSet('local',LS_SESSION,u.id);sSet('session',SS_SESSION,null);}else{sSet('session',SS_SESSION,u.id);sSet('local',LS_SESSION,null);}logAudit('Connexion',u.name);saveState();render();};
   app.querySelector('#loginBtn').onclick=go;app.querySelector('#loginPin').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
 }
@@ -456,14 +548,12 @@ function renderDashboard(v){
   const ad=Number(state.settings.unpaidAlertDays)||0;if(ad>0){const lim=refDateMinus(ad);let cnt=0,amt=0;state.sales.forEach(s=>{if(String(s.date)>lim)return;let u=0;if(!s.settledCanal)u+=Number(s.canal)||0;if(!s.settledCanalbox)u+=Number(s.canalbox)||0;if(u>0){cnt++;amt+=u;}});if(cnt)alerts.push({l:'orange',t:cnt+' vente(s) non payée(s) depuis plus de '+ad+' jour(s) — '+fmtMoney(amt)});}
   (st.rechargeDiscrepancies||[]).forEach(d=>alerts.push({l:'orange',t:'Écart recharge '+fmtDay(d.date)+' : attendu '+fmtMoney(d.expected)+', reçu '+fmtMoney(d.actual)}));
   const recuC=st.grossisteCommC,recuCB=st.grossisteCommCB,revC=st.partnerCommC,revCB=st.partnerCommCB,resteC=recuC-revC,resteCB=recuCB-revCB,totalCum=resteC+resteCB+st.diverseTotal;
-  const commBars=hbars([{label:'Reçu C+',value:recuC,color:'#22c55e'},{label:'Reçu CB',value:recuCB,color:'#00d4ff'},{label:'À reverser C+',value:revC,color:'#facc15'},{label:'À reverser CB',value:revCB,color:'#f59e0b'},{label:'Reste C+',value:resteC,color:'#eab308'},{label:'Reste CB',value:resteCB,color:'#38bdf8'},{label:'Divers',value:st.diverseTotal,color:'#94a3b8'}]);
   let yRows='';for(let i=1;i<=12;i++){const ms=yst.months[i],mStr=y+'-'+String(i).padStart(2,'0'),hl=mStr===m?'style="background:rgba(250,204,21,.12)"':'';yRows+=`<tr ${hl}><td>${MONTH_NAMES_SHORT[i-1]} ${y}</td><td>${fmtMoney(ms.salesC)}</td><td>${fmtMoney(ms.salesCB)}</td><td><strong>${fmtMoney(ms.totalSales)}</strong></td><td>${fmtMoney(ms.rechargePaidC+ms.rechargePaidCB)}</td><td>${fmtMoney(ms.grossisteComm)}</td><td>${fmtMoney(ms.diverseTotal)}</td><td>${fmtMoney(ms.partnerComm)}</td><td><strong>${fmtMoney(ms.marge)}</strong></td></tr>`;}
   const pRows=Object.entries(st.byPartner).map(([pid,x])=>{const p=partnerById(pid),pp=pst.byPartner[pid]||{canal:0,canalbox:0};return {p,...x,pc:pp.canal,pcb:pp.canalbox};}).filter(x=>x.p).sort((a,b)=>(b.canal+b.canalbox)-(a.canal+a.canalbox));
   const topHtml=pRows.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Partenaire</th><th>Ventes C+</th><th>Ventes CB</th><th>Total</th><th>Évol.</th><th>Taux</th><th>Commission</th><th>Payé C+</th><th>Attente C+</th><th>Payé CB</th><th>Attente CB</th></tr></thead><tbody>${pRows.map(x=>{const tot=x.canal+x.canalbox,pt=x.pc+x.pcb;return `<tr><td><strong>${esc(x.p.name)}</strong></td><td>${fmtMoney(x.canal)}</td><td>${fmtMoney(x.canalbox)}</td><td><strong>${fmtMoney(tot)}</strong></td><td>${deltaHtml(tot,pt)}</td><td>${x.p.rateCanal}% / ${x.p.rateCanalbox}%</td><td>${fmtMoney(x.comm)}</td><td><span class="up">${fmtMoney(x.settledC)}</span></td><td><span class="down">${fmtMoney(x.pendingC)}</span></td><td><span class="up">${fmtMoney(x.settledCB)}</span></td><td><span class="down">${fmtMoney(x.pendingCB)}</span></td></tr>`;}).join('')}</tbody></table></div>`:'<p class="small">Aucune vente.</p>';
   v.innerHTML=clockBannerHtml()+`<div class="section"><div class="controls"><div class="field"><label>Mois analysé</label><input type="month" id="dashMonth" class="input" value="${m}"></div><span class="badge cyan">Solde fin ${esc(monthLabel(m))} (hors commission)</span></div>${alerts.length?`<div style="margin-bottom:12px">${alerts.map(a=>`<div class="alert-item alert-${a.l}">${esc(a.t)}</div>`).join('')}</div>`:''}<h2>📌 Aujourd’hui</h2><div class="cards">${cardHtml('📺','Ventes C+ jour',fmtMoney(day.salesC),'Payé '+fmtMoney(day.settledC)+' · Attente '+fmtMoney(day.pendingC),'canal')}${cardHtml('📦','Ventes CB jour',fmtMoney(day.salesCB),'Payé '+fmtMoney(day.settledCB)+' · Attente '+fmtMoney(day.pendingCB),'cyan')}${cardHtml('✅','Encaissé jour',fmtMoney(day.settledC+day.settledCB),'C+ et CB validés','green')}${cardHtml('⏳','En attente jour',fmtMoney(day.pendingC+day.pendingCB),'À valider','orange')}${cardHtml('🏦','Solde C+ actuel',fmtMoney(soldeNow.canal),fmtSecondary(soldeNow.canal),soldeNow.canal<0?'red':'canal')}${cardHtml('🏦','Solde CB actuel',fmtMoney(soldeNow.canalbox),fmtSecondary(soldeNow.canalbox),soldeNow.canalbox<0?'red':'cyan')}</div></div>
   <div class="dash-grid"><div class="panel panel-canal"><div class="panel-head">${logoCanal(28)}<h3>CANAL+</h3><span class="small">${esc(monthLabel(m))}</span></div><div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${cardHtml('🔋','Total recharge',fmtMoney(st.rechargePaidC),'Payé au grossiste','orange')}${cardHtml('💰','Ventes payées',fmtMoney(st.settledC),'Sur '+fmtMoney(st.salesC)+' vendus','green')}${cardHtml('📈','Commission',fmtMoney(recuC),'Taux '+state.settings.grossisteCanal+'% (hors solde)','blue')}${cardHtml('🏦','Solde fin mois',fmtMoney(solde.canal),fmtSecondary(solde.canal),solde.canal<0?'red':'canal')}</div>${svgBars(ymC,'#facc15')}<div class="spark-cap">Ventes Canal+ par mois — ${y}</div></div>
   <div class="panel panel-canalbox"><div class="panel-head">${logoCanalbox(28)}<h3>CANALBOX</h3><span class="small">${esc(monthLabel(m))}</span></div><div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${cardHtml('🔋','Total recharge',fmtMoney(st.rechargePaidCB),'Payé au grossiste','orange')}${cardHtml('💰','Ventes payées',fmtMoney(st.settledCB),'Sur '+fmtMoney(st.salesCB)+' vendus','green')}${cardHtml('📈','Commission',fmtMoney(recuCB),'Taux '+state.settings.grossisteCanalbox+'% (hors solde)','blue')}${cardHtml('🏦','Solde fin mois',fmtMoney(solde.canalbox),fmtSecondary(solde.canalbox),solde.canalbox<0?'red':'cyan')}</div>${svgBars(ymCB,'#00d4ff')}<div class="spark-cap">Ventes CanalBox par mois — ${y}</div></div></div>
-  <div class="panel panel-comm" style="margin-bottom:16px"><div class="panel-head"><span class="card-ico" style="font-size:22px">💼</span><h3>COMMISSIONS — ${esc(monthLabel(m))}</h3><span class="small">Marge totale : <strong>${fmtMoney(totalCum)}</strong></span></div><div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${cardHtml('📥','Reçu C+',fmtMoney(recuC),'Grossiste '+state.settings.grossisteCanal+'%','green')}${cardHtml('📥','Reçu CB',fmtMoney(recuCB),'Grossiste '+state.settings.grossisteCanalbox+'%','green')}${cardHtml('📤','À reverser C+',fmtMoney(revC),'Partenaires','orange')}${cardHtml('📤','À reverser CB',fmtMoney(revCB),'Partenaires','orange')}${cardHtml('🧮','Reste C+',fmtMoney(resteC),'Marge C+','canal')}${cardHtml('🧮','Reste CB',fmtMoney(resteCB),'Marge CB','cyan')}${cardHtml('➕','Divers',fmtMoney(st.diverseTotal),'Paramétrables','blue')}${cardHtml('🏁','Total cumulé',fmtMoney(totalCum),'Toutes marges','green')}</div>${commBars}</div>
   <div class="section"><h2>📅 Vue annuelle ${y}</h2><div class="table-wrap"><table class="table"><thead><tr><th>Mois</th><th>Ventes C+</th><th>Ventes CB</th><th>Total ventes</th><th>Recharges payées</th><th>Comm. grossiste</th><th>Divers</th><th>Comm. partenaires</th><th>Marge</th></tr></thead><tbody>${yRows}</tbody><tfoot><tr><td>Total ${y}</td><td>${fmtMoney(yst.salesC)}</td><td>${fmtMoney(yst.salesCB)}</td><td>${fmtMoney(yst.totalSales)}</td><td>${fmtMoney(yst.rechargePaid)}</td><td>${fmtMoney(yst.grossisteComm)}</td><td>${fmtMoney(yst.diverseTotal)}</td><td>${fmtMoney(yst.partnerComm)}</td><td>${fmtMoney(yst.marge)}</td></tr></tfoot></table></div></div>
   <div class="section"><h2>🏆 Partenaires — ${esc(monthLabel(m))}</h2>${topHtml}</div>`;
   v.querySelector('#dashMonth').onchange=e=>{ui.month=e.target.value||currentMonth();render();};
@@ -489,7 +579,7 @@ function renderSaisie(v){
   rec=rec.sort((a,b)=>{const d=String(b.date).localeCompare(String(a.date));if(d)return d;const pa=partnerById(a.partnerId),pb=partnerById(b.partnerId);return String(pa?pa.name:'').localeCompare(String(pb?pb.name:''));}).slice(0,120);
   const recRows=rec.length?rec.map(s=>{const p=partnerById(s.partnerId),c=Number(s.canal)||0,cb=Number(s.canalbox)||0;return `<tr><td>${esc(fmtDay(s.date))}</td><td>${p?esc(p.name):'<span class="badge red">Supprimé</span>'}</td><td>${fmtMoney(c)}</td><td>${fmtMoney(cb)}</td><td><strong>${fmtMoney(c+cb)}</strong></td><td>${statusBadgeFor(s,'canal')}${toggleBtnFor(s,'canal')?'<div style="margin-top:4px">'+toggleBtnFor(s,'canal')+'</div>':''}</td><td>${statusBadgeFor(s,'canalbox')}${toggleBtnFor(s,'canalbox')?'<div style="margin-top:4px">'+toggleBtnFor(s,'canalbox')+'</div>':''}</td><td>${can('sales.delete')?`<button class="btn btn-sm btn-danger" data-del-sale="${esc(s.id)}">Suppr.</button>`:''}</td></tr>`;}).join(''):`<tr><td colspan="8" class="small">Aucune vente.</td></tr>`;
   let waHtml='';if(ui.waPreview&&ui.waPreview.length){waHtml=`<div class="table-wrap" style="margin-top:8px"><table class="table"><thead><tr><th>Ligne</th><th>Partenaire</th><th>C+</th><th>CB</th><th>Statut</th></tr></thead><tbody>${ui.waPreview.map(r=>`<tr><td class="small" style="white-space:normal;max-width:260px">${esc(r.line)}</td><td>${r.partner?`<strong>${esc(r.partner.name)}</strong>`:'<span class="badge red">Non reconnu</span>'}</td><td>${fmtMoney(r.canal)}</td><td>${fmtMoney(r.canalbox)}</td><td>${r.partner?'<span class="badge green">OK</span>':'<span class="badge red">À corriger</span>'}</td></tr>`).join('')}</tbody></table></div>`;}
-  v.innerHTML=`<div class="section"><h2>✍️ Saisie des ventes journalières</h2><div class="controls"><div class="field"><label>Date de la vente</label><input type="date" id="saisieDate" class="input" value="${date}"></div><button class="btn btn-sm" data-quick-date="${refToday()}">Aujourd'hui</button><button class="btn btn-sm" data-quick-date="${yest}">Hier</button><span class="badge cyan">${esc(monthLabel(m))}</span>${ed&&!locked?`<button class="btn btn-sm" id="dupYesterday">📋 Charger hier</button>`:''}${can('sales.validate')&&pC?`<button class="btn btn-sm btn-cyan" id="settleDayCanal">✅ Solder C+ (${pC})</button>`:''}${can('sales.validate')&&pCB?`<button class="btn btn-sm btn-cyan" id="settleDayCanalbox">✅ Solder CB (${pCB})</button>`:''}${can('sales.validate')&&pAny?`<button class="btn btn-sm" id="settleDayAll">✅ Solder tout (${pAny})</button>`:''}</div>${locked?`<div class="lock-banner">🔒 ${esc(lm)} — Lecture seule.</div>`:''}${ed&&!locked?`<details style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:700;padding:6px 0;color:var(--gold)">📱 Import rapide WhatsApp</summary><div class="warn-box" style="margin-top:8px">Collez une ligne par partenaire : <strong>Moussa C+ 16000 CB 100000</strong>.</div><div class="field" style="margin-top:8px"><label>Date cible</label><input type="date" id="waDate" class="input" value="${ui.waDate||date}" style="width:180px"></div><div class="field" style="margin-top:8px"><label>Message</label><textarea id="waText" class="input" rows="4" placeholder="Moussa C+ 16000 CB 100000">${esc(ui.waText)}</textarea></div><div class="flex" style="margin-top:8px"><button class="btn btn-cyan" id="waAnalyze">🔍 Analyser</button><button class="btn btn-primary" id="waApply" ${ui.waPreview?'':'disabled'}>💾 Appliquer</button></div>${waHtml}</details>`:''}<div class="cards" style="margin-bottom:12px">${cardHtml('✅','Payé C+ (jour)',fmtMoney(dt.sc),'Ventes C+ : '+fmtMoney(dt.c),'green')}${cardHtml('⏳','Attente C+ (jour)',fmtMoney(dt.pc),'À valider','orange')}${cardHtml('✅','Payé CB (jour)',fmtMoney(dt.scb),'Ventes CB : '+fmtMoney(dt.cb),'green')}${cardHtml('⏳','Attente CB (jour)',fmtMoney(dt.pcb),'À valider','orange')}</div><div class="warn-box" style="margin-bottom:12px">Saisis les ventes puis enregistre. Validation séparée <strong>Canal+</strong> / <strong>CanalBox</strong>. Garde la date réelle de vente.</div>${state.partners.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Partenaire</th><th>Vente Canal+</th><th>Vente CanalBox</th><th>Statut C+</th><th>Statut CB</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total journée</td><td id="saisieTotalC">0</td><td id="saisieTotalCB">0</td><td></td><td></td></tr></tfoot></table></div>${ed&&!locked?`<div class="flex" style="margin-top:12px"><button class="btn btn-primary" id="saveSaisie">💾 Enregistrer la journée</button><span class="small">Total : <strong id="saisieTotal">0</strong></span></div>`:'<p class="small">Lecture seule.</p>'}`:'<p class="small">Aucun partenaire.</p>'}</div>
+  v.innerHTML=`<div class="section"><h2>✍️ Saisie des ventes journalières</h2><div class="controls"><div class="field"><label>Date de la vente</label><input type="date" id="saisieDate" class="input" value="${date}"></div><button class="btn btn-sm" data-quick-date="${refToday()}">Aujourd'hui</button><button class="btn btn-sm" data-quick-date="${yest}">Hier</button><span class="badge cyan">${esc(monthLabel(m))}</span>${ed&&!locked?`<button class="btn btn-sm" id="dupYesterday">📋 Charger hier</button>`:''}${can('sales.validate')&&pC?`<button class="btn btn-sm btn-cyan" id="settleDayCanal">✅ Solder C+ (${pC})</button>`:''}${can('sales.validate')&&pCB?`<button class="btn btn-sm btn-cyan" id="settleDayCanalbox">✅ Solder CB (${pCB})</button>`:''}${can('sales.validate')&&pAny?`<button class="btn btn-sm" id="settleDayAll">✅ Solder tout (${pAny})</button>`:''}</div>${locked?`<div class="lock-banner">🔒 ${esc(lm)} — Lecture seule.</div>`:''}${ed&&!locked?`<details style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:700;padding:6px 0;color:var(--gold)">📱 Import rapide WhatsApp</summary><div class="warn-box" style="margin-top:8px">Collez une ligne par partenaire : <strong>Moussa C+ 16000 CB 100000</strong>.</div><div class="field" style="margin-top:8px"><label>Date cible</label><input type="date" id="waDate" class="input" value="${ui.waDate||date}" style="width:180px"></div><div class="field" style="margin-top:8px"><label>Message</label><textarea id="waText" class="input" rows="4" placeholder="Moussa C+ 16000 CB 100000">${esc(ui.waText)}</textarea></div><div class="flex" style="margin-top:8px"><button class="btn btn-cyan" id="waAnalyze">🔍 Analyser</button><button class="btn btn-primary" id="waApply" ${ui.waPreview?'':'disabled'}>💾 Appliquer</button></div>${waHtml}</details>`:''}<div class="cards" style="margin-bottom:12px">${cardHtml('✅','Payé C+ (jour)',fmtMoney(dt.sc),'Ventes C+ : '+fmtMoney(dt.c),'green')}${cardHtml('⏳','Attente C+ (jour)',fmtMoney(dt.pc),'À valider','orange')}${cardHtml('✅','Payé CB (jour)',fmtMoney(dt.scb),'Ventes CB : '+fmtMoney(dt.cb),'green')}${cardHtml('⏳','Attente CB (jour)',fmtMoney(dt.pcb),'À valider','orange')}</div><div class="warn-box" style="margin-bottom:12px">Saisis les ventes puis enregistre. Validation séparée <strong>Canal+</strong> / <strong>CanalBox</strong>.</div>${state.partners.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Partenaire</th><th>Vente Canal+</th><th>Vente CanalBox</th><th>Statut C+</th><th>Statut CB</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total journée</td><td id="saisieTotalC">0</td><td id="saisieTotalCB">0</td><td></td><td></td></tr></tfoot></table></div>${ed&&!locked?`<div class="flex" style="margin-top:12px"><button class="btn btn-primary" id="saveSaisie">💾 Enregistrer la journée</button><span class="small">Total : <strong id="saisieTotal">0</strong></span></div>`:'<p class="small">Lecture seule.</p>'}`:'<p class="small">Aucun partenaire.</p>'}</div>
   <div class="section"><h2>📋 Ventes enregistrées — ${esc(monthLabel(m))}</h2><div class="controls"><div class="field"><label>Filtre</label><select id="listFilter" class="input"><option value="all" ${ui.filter==='all'?'selected':''}>Toutes</option><option value="unpaidC" ${ui.filter==='unpaidC'?'selected':''}>C+ non payé</option><option value="unpaidCB" ${ui.filter==='unpaidCB'?'selected':''}>CB non payé</option><option value="unpaidAny" ${ui.filter==='unpaidAny'?'selected':''}>Non payé (C+ ou CB)</option><option value="paidAll" ${ui.filter==='paidAll'?'selected':''}>Entièrement payé</option></select></div><div class="field"><label>Rechercher</label><input id="listSearch" class="input" value="${esc(ui.search)}" placeholder="Nom..."></div></div><div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Partenaire</th><th>Canal+</th><th>CanalBox</th><th>Total</th><th>Statut C+</th><th>Statut CB</th><th></th></tr></thead><tbody>${recRows}</tbody></table></div></div>`;
   v.querySelector('#saisieDate').onchange=e=>{ui.saisieDate=e.target.value||refToday();render();};
   v.querySelectorAll('[data-quick-date]').forEach(b=>b.onclick=()=>{ui.saisieDate=b.dataset.quickDate;render();});
@@ -525,11 +615,268 @@ function renderRecharges(v){
   v.innerHTML=`<div class="section"><h2>🔋 Recharges du compte principal</h2><div class="controls"><div class="field"><label>Date</label><input type="date" id="rechargeDate" class="input" value="${date}"></div><span class="badge cyan">${esc(monthLabel(m))}</span></div>${locked?`<div class="lock-banner">🔒 ${esc(lm)}</div>`:''}<div class="grid-3"><div class="field"><label>Montant payé Canal+</label><input id="rechCanal" class="input" inputmode="decimal" value="${exC?exC:''}" ${ed&&!locked?'':'disabled'}></div><div class="field"><label>Montant payé CanalBox</label><input id="rechCanalbox" class="input" inputmode="decimal" value="${exCB?exCB:''}" ${ed&&!locked?'':'disabled'}></div><div class="field"><label>Total crédité par le grossiste (optionnel)</label><input id="rechCredited" class="input" inputmode="decimal" value="${exCT?exCT:''}" ${ed&&!locked?'':'disabled'}></div><div class="field"><label>Note</label><input id="rechNote" class="input" value="${esc(exNote)}" ${ed&&!locked?'':'disabled'}></div></div><div class="note-box" id="rechPreview" style="margin:12px 0"></div>${ed&&!locked?`<button class="btn btn-primary" id="saveRecharge">💾 Enregistrer la recharge</button>`:'<p class="small">Lecture seule.</p>'}</div>
   <div class="section"><h2>📋 Recharges — ${esc(monthLabel(m))}</h2><div class="cards">${cardHtml('🔋','Payé Canal+',fmtMoney(st.rechargePaidC),'','orange')}${cardHtml('🔋','Payé CanalBox',fmtMoney(st.rechargePaidCB),'','cyan')}${cardHtml('📈','Commission grossiste (hors solde)',fmtMoney(st.grossisteComm),'C+ '+fmtMoney(st.grossisteCommC)+' · CB '+fmtMoney(st.grossisteCommCB),'green')}</div><div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Payé C+</th><th>Payé CB</th><th>Comm. grossiste (hors solde)</th><th>Crédité (réel)</th><th>Contrôle</th><th>Note</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   v.querySelector('#rechargeDate').onchange=e=>{ui.rechargeDate=e.target.value||refToday();render();};
-  const prev=()=>{const c=n(v.querySelector('#rechCanal').value),cb=n(v.querySelector('#rechCanalbox').value),ct=n(v.querySelector('#rechCredited').value),comm=c*rc+cb*rcb,exp=c*(1+rc)+cb*(1+rcb);let ctrl='';if(ct>0){const d=ct-exp;ctrl=Math.abs(d)<=1?'<div style="color:#86efac;font-weight:700">✅ Contrôle OK</div>':`<div style="color:#fecaca;font-weight:700">⚠️ Écart de ${d>0?'+':''}${fmtMoney(d)} (attendu ${fmtMoney(exp)})</div>`;}v.querySelector('#rechPreview').innerHTML=`<strong>Montant porté au solde pour ventes (hors commission) :</strong> Canal+ ${fmtMoney(c)} · CanalBox ${fmtMoney(cb)} · Total ${fmtMoney(c+cb)}<br><strong>Commission grossiste calculée (séparée, non ajoutée au solde) :</strong> ${fmtMoney(comm)} (C+ ${fmtMoney(c*rc)} · CB ${fmtMoney(cb*rcb)})${ctrl}`;};
+  const prev=()=>{const c=n(v.querySelector('#rechCanal').value),cb=n(v.querySelector('#rechCanalbox').value),ct=n(v.querySelector('#rechCredited').value),comm=c*rc+cb*rcb,exp=c*(1+rc)+cb*(1+rcb);let ctrl='';if(ct>0){const d=ct-exp;ctrl=Math.abs(d)<=1?'<div style="color:#166534;font-weight:700">✅ Contrôle OK</div>':`<div style="color:#991b1b;font-weight:700">⚠️ Écart de ${d>0?'+':''}${fmtMoney(d)} (attendu ${fmtMoney(exp)})</div>`;}v.querySelector('#rechPreview').innerHTML=`<strong>Montant porté au solde pour ventes (hors commission) :</strong> Canal+ ${fmtMoney(c)} · CanalBox ${fmtMoney(cb)} · Total ${fmtMoney(c+cb)}<br><strong>Commission grossiste calculée (séparée, non ajoutée au solde) :</strong> ${fmtMoney(comm)}`;};
   v.querySelector('#rechCanal').addEventListener('input',prev);v.querySelector('#rechCanalbox').addEventListener('input',prev);v.querySelector('#rechCredited').addEventListener('input',prev);prev();
   if(v.querySelector('#saveRecharge'))v.querySelector('#saveRecharge').onclick=()=>{if(!requireCan('recharges.edit'))return;if(isDateLocked(date)&&currentUser().role!=='admin'){alert('Recharge verrouillée.');return;}upsertRecharge(date,Math.max(0,n(v.querySelector('#rechCanal').value)),Math.max(0,n(v.querySelector('#rechCanalbox').value)),Math.max(0,n(v.querySelector('#rechCredited').value)),v.querySelector('#rechNote').value.trim());saveState();toast('Recharge enregistrée');render();};
   v.querySelectorAll('[data-del-recharge]').forEach(b=>b.onclick=()=>{if(!requireCan('recharges.delete'))return;if(!confirm('Supprimer ?'))return;const r=state.recharges.find(x=>x.id===b.dataset.delRecharge);if(r&&isDateLocked(r.date)&&currentUser().role!=='admin'){alert('Verrouillé.');return;}if(r)markDeleted('recharges',r.id);state.recharges=state.recharges.filter(x=>x.id!==b.dataset.delRecharge);saveState();render();});
 }
+
+/* =========================================================
+   NOUVEL ONGLET ROULEMENT / TRESORERIE
+========================================================= */
+function renderRoulement(v){
+  const date=ui.roulementDate||refToday();
+  const ed=can('roulement.edit');
+  const locked=!canEditDate(date);
+  const lm=locked?lockReason(date):'';
+  let row=getRoulementByDate(date);
+  const soldeDate=soldeUpTo(date);
+  if(!row){
+    row=defaultRoulementRow(date);
+    row.canalMachine=r2(soldeDate.canal);
+    row.canalboxMachine=r2(soldeDate.canalbox);
+  }
+  const tot=computeRoulementTotals(row);
+  const th=Number(state.roulementConfig?.lowFundThreshold)||0;
+
+  // Liste triée
+  let rows=state.roulements.filter(r=>!ui.roulementMonth||String(r.date).slice(0,7)===ui.roulementMonth);
+  rows=rows.slice().sort((a,b)=>{
+    const ta=computeRoulementTotals(a),tb=computeRoulementTotals(b);
+    if(ui.roulementSort==='date_asc')return String(a.date).localeCompare(String(b.date));
+    if(ui.roulementSort==='total_desc')return tb.actifNet-ta.actifNet;
+    if(ui.roulementSort==='total_asc')return ta.actifNet-tb.actifNet;
+    if(ui.roulementSort==='etat_asc')return ta.etatDuFond-tb.etatDuFond;
+    return String(b.date).localeCompare(String(a.date));
+  });
+
+  // Sparkline évolution (30 derniers ou mois)
+  const sortedAsc=rows.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const valsFond=sortedAsc.map(r=>computeRoulementTotals(r).actifNet);
+  const valsEtat=sortedAsc.map(r=>computeRoulementTotals(r).etatDuFond);
+
+  const histFond=(state.roulementConfig?.fondHistory||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+
+  const inputRow=(key,label,icon,val,commentKey,commentVal)=>`<div class="roum-row">
+    <label style="font-weight:700;color:#334155">${icon} ${esc(label)}</label>
+    <input class="input num-input roum-in" data-key="${key}" inputmode="decimal" value="${val?val:''}" placeholder="0" ${ed&&!locked?'':'disabled'}>
+    <input class="input roum-comment" data-ckey="${commentKey}" value="${esc(commentVal||'')}" placeholder="Commentaire (optionnel)" ${ed&&!locked?'':'disabled'}>
+  </div>`;
+
+  const aRembHtml=(row.aRembourser||[]).map((it,idx)=>`<div class="roum-row">
+    <input class="input" data-ar-label="${idx}" value="${esc(it.label||('A REMBOURSER '+(idx+1)))}" placeholder="Libellé / Client" ${ed&&!locked?'':'disabled'}>
+    <input class="input num-input roum-in-ar" data-ar-amount="${idx}" inputmode="decimal" value="${it.amount?it.amount:''}" placeholder="0" ${ed&&!locked?'':'disabled'}>
+    <input class="input" data-ar-comment="${idx}" value="${esc(it.comment||'')}" placeholder="Motif / Commentaire" ${ed&&!locked?'':'disabled'}>
+  </div>`).join('');
+
+  const tableRows=rows.length?rows.map(r=>{
+    const t=computeRoulementTotals(r);
+    return `<tr>
+      <td><strong>${esc(fmtDay(r.date))}</strong></td>
+      <td>${fmtMoney(t.actifs)}</td>
+      <td>${fmtMoney(t.creance)}</td>
+      <td>${fmtMoney(t.totalActif)}</td>
+      <td>${fmtMoney(t.totalPassif)}</td>
+      <td>${fmtMoney(t.fondAlloue)}</td>
+      <td><strong>${fmtMoney(t.actifNet)}</strong></td>
+      <td><span class="${t.etatDuFond<0?'down':'up'}">${fmtMoney(t.etatDuFond)}</span></td>
+      <td>${r.phoneLibertis?fmtMoney(r.phoneLibertis):'—'}</td>
+      <td>${r.phoneAirtel?fmtMoney(r.phoneAirtel):'—'}</td>
+      <td><button class="btn btn-sm" data-load-roum="${esc(r.date)}">✏️ Ouvrir</button></td>
+    </tr>`;
+  }).join(''):`<tr><td colspan="11" class="small">Aucun roulement enregistré pour ce filtre.</td></tr>`;
+
+  v.innerHTML=clockBannerHtml()+`
+  <div class="section">
+    <h2>💰 Roulement / Trésorerie journalière</h2>
+    <div class="controls">
+      <div class="field"><label>Date du point</label><input type="date" id="roumDate" class="input" value="${date}"></div>
+      <button class="btn btn-sm" id="roumToday">Aujourd'hui</button>
+      <button class="btn btn-sm" id="roumYesterday">Hier</button>
+      <button class="btn btn-sm btn-cyan" id="roumRefreshSolde" ${ed&&!locked?'':'disabled'}>🔄 Reporter soldes machine C+ / CB</button>
+      <span class="badge cyan">Fond alloué à cette date : ${fmtMoney(tot.fondAlloue)}</span>
+    </div>
+    ${locked?`<div class="lock-banner">🔒 ${esc(lm)} — Lecture seule.</div>`:''}
+    ${th>0&&tot.actifNet<th?`<div class="alert-item alert-orange">⚠️ Alerte : Actif net (${fmtMoney(tot.actifNet)}) inférieur au seuil du fond (${fmtMoney(th)})</div>`:''}
+    ${tot.etatDuFond<0?`<div class="alert-item alert-red">⚠️ État du fond négatif : ${fmtMoney(tot.etatDuFond)} par rapport au fond alloué (${fmtMoney(tot.fondAlloue)})</div>`:''}
+
+    <div class="cards">
+      ${cardHtml('💵','TOTAL disponible',fmtMoney(tot.actifs),'Somme des actifs','green')}
+      ${cardHtml('📌','TOTAL Créance',fmtMoney(tot.creance),'À rembourser 1 à 5','orange')}
+      ${cardHtml('📊','TOTAL ACTIF',fmtMoney(tot.totalActif),'Dispo + Créance','blue')}
+      ${cardHtml('📉','TOTAL PASSIF',fmtMoney(tot.totalPassif),'Créances','red')}
+      ${cardHtml('🏦','FOND ALLOUÉ',fmtMoney(tot.fondAlloue),'À la date choisie','canal')}
+      ${cardHtml('🏁','ACTIF NET / TOTAL FOND',fmtMoney(tot.actifNet),'Total Actif − Passif','green')}
+      ${cardHtml('⚖️','ÉTAT DU FOND',fmtMoney(tot.etatDuFond),'Actif net − Fond alloué',tot.etatDuFond<0?'red':'cyan')}
+    </div>
+
+    <div class="grid-2">
+      <div class="panel panel-canal">
+        <div class="panel-head"><h3>1. Actifs disponibles (haut)</h3><span class="small">Commentaire à côté de chaque case</span></div>
+        ${inputRow('canalMachine','Canal+ (Machine)','📺',row.canalMachine,'canalMachine',row.comments?.canalMachine)}
+        ${inputRow('canalboxMachine','CanalBox (Machine)','📦',row.canalboxMachine,'canalboxMachine',row.comments?.canalboxMachine)}
+        ${inputRow('myPos','MY POS','💳',row.myPos,'myPos',row.comments?.myPos)}
+        ${inputRow('agregateur','AGREGATEUR','🔗',row.agregateur,'agregateur',row.comments?.agregateur)}
+        ${inputRow('flashAirtel','FLASH AIRTEL','📱',row.flashAirtel,'flashAirtel',row.comments?.flashAirtel)}
+        ${inputRow('flashLibertis','FLASH LIBERTIS','📲',row.flashLibertis,'flashLibertis',row.comments?.flashLibertis)}
+        ${inputRow('espece','ESPECE','💵',row.espece,'espece',row.comments?.espece)}
+        ${inputRow('autre1','AUTRE 1','➕',row.autre1,'autre1',row.comments?.autre1)}
+        ${inputRow('autre2','AUTRE 2','➕',row.autre2,'autre2',row.comments?.autre2)}
+        ${inputRow('autre3','AUTRE 3','➕',row.autre3,'autre3',row.comments?.autre3)}
+      </div>
+
+      <div class="panel panel-canalbox">
+        <div class="panel-head"><h3>2. À Rembourser / Créances (bas)</h3><span class="small">Montants payés en avance / en sus</span></div>
+        ${aRembHtml}
+        <div class="field" style="margin-top:10px"><label>Commentaire global créances</label><input class="input" id="roumCommentTotal" value="${esc(row.comments?.total||'')}" placeholder="Note sur les créances" ${ed&&!locked?'':'disabled'}></div>
+        <h3 style="margin-top:12px">Phone Libertis & Phone Airtel</h3>
+        <div class="roum-row">
+          <label style="font-weight:700">📱 Phone Libertis</label>
+          <input class="input num-input roum-in" data-key="phoneLibertis" inputmode="decimal" value="${row.phoneLibertis?row.phoneLibertis:''}" ${ed&&!locked?'':'disabled'}>
+          <input class="input" id="roumPhoneLibCom" value="${esc(row.phoneLibertisComment||'')}" placeholder="Commentaire" ${ed&&!locked?'':'disabled'}>
+        </div>
+        <div class="roum-row">
+          <label style="font-weight:700">📱 Phone Airtel</label>
+          <input class="input num-input roum-in" data-key="phoneAirtel" inputmode="decimal" value="${row.phoneAirtel?row.phoneAirtel:''}" ${ed&&!locked?'':'disabled'}>
+          <input class="input" id="roumPhoneAirCom" value="${esc(row.phoneAirtelComment||'')}" placeholder="Commentaire" ${ed&&!locked?'':'disabled'}>
+        </div>
+        <div class="field" style="margin-top:8px"><label>Note générale du jour</label><textarea class="input" id="roumNote" rows="2" ${ed&&!locked?'':'disabled'}>${esc(row.note||'')}</textarea></div>
+        ${ed&&!locked?`<div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="roumSave">💾 Enregistrer le roulement du ${esc(fmtDay(date))}</button></div>`:''}
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>⚙️ Fond de roulement alloué (Admin)</h2>
+    ${can('settings.edit')?`
+    <div class="grid-3">
+      <div class="field"><label>Date d'application du nouveau fond</label><input type="date" id="fondHistDate" class="input" value="${refToday()}"></div>
+      <div class="field"><label>Nouveau montant exact du fond alloué</label><input type="number" step="1" id="fondHistAmount" class="input" value="${state.roulementConfig?.fondAlloue||2000000}"></div>
+      <div class="field"><label>Motif / Commentaire</label><input id="fondHistComment" class="input" placeholder="Ex: Ajustement fond"></div>
+    </div>
+    <div class="flex" style="margin-top:8px">
+      <button class="btn btn-primary" id="fondHistAdd">💾 Appliquer à partir de cette date</button>
+      <div class="field" style="margin-left:20px"><label>Seuil alerte fond bas</label><input type="number" id="roumThreshold" class="input" value="${state.roulementConfig?.lowFundThreshold||0}" style="width:160px"></div>
+      <button class="btn" id="roumSaveThreshold">💾 Seuil</button>
+    </div>`:`<p class="small">Seul l’administrateur peut modifier le montant exact du fond de roulement.</p>`}
+    <div class="table-wrap" style="margin-top:10px"><table class="table">
+      <thead><tr><th>Date d'effet</th><th>Montant fond alloué</th><th>Motif</th><th>Enregistré le</th></tr></thead>
+      <tbody>${histFond.length?histFond.map(h=>`<tr><td>${esc(fmtDay(h.date))}</td><td><strong>${fmtMoney(h.amount)}</strong></td><td>${esc(h.comment||'')}</td><td>${esc(fmtDateTime(h.at))}</td></tr>`).join(''):'<tr><td colspan="4" class="small">Aucun historique.</td></tr>'}</tbody>
+    </table></div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="panel panel-comm">
+      <div class="panel-head"><h3>📈 Évolution de l'actif net</h3><span class="small">${rows.length} point(s)</span></div>
+      ${svgBars(valsFond,'#16a34a',70)}
+      <div class="spark-cap">Actif net / Total fond par jour</div>
+    </div>
+    <div class="panel panel-canalbox">
+      <div class="panel-head"><h3>📊 Évolution de l'état du fond</h3><span class="small">Écart vs fond alloué</span></div>
+      ${svgBars(valsEtat,'#0284c7',70)}
+      <div class="spark-cap">État du fond par jour</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📋 Historique des roulements</h2>
+    <div class="controls">
+      <div class="field"><label>Mois</label><input type="month" id="roumMonth" class="input" value="${ui.roulementMonth}"></div>
+      <div class="field"><label>Trier par</label><select id="roumSort" class="input">
+        <option value="date_desc" ${ui.roulementSort==='date_desc'?'selected':''}>Date (récent → ancien)</option>
+        <option value="date_asc" ${ui.roulementSort==='date_asc'?'selected':''}>Date (ancien → récent)</option>
+        <option value="total_desc" ${ui.roulementSort==='total_desc'?'selected':''}>Actif net (décroissant)</option>
+        <option value="total_asc" ${ui.roulementSort==='total_asc'?'selected':''}>Actif net (croissant)</option>
+        <option value="etat_asc" ${ui.roulementSort==='etat_asc'?'selected':''}>État du fond (croissant)</option>
+      </select></div>
+    </div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Date</th><th>Total dispo</th><th>Créance</th><th>Total Actif</th><th>Total Passif</th><th>Fond alloué</th><th>Actif Net</th><th>État du fond</th><th>Phone Lib.</th><th>Phone Air.</th><th></th></tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table></div>
+  </div>`;
+
+  // Handlers Roulement
+  v.querySelector('#roumDate').onchange=e=>{ui.roulementDate=e.target.value||refToday();render();};
+  v.querySelector('#roumToday').onclick=()=>{ui.roulementDate=refToday();render();};
+  v.querySelector('#roumYesterday').onclick=()=>{ui.roulementDate=refDateMinus(1);render();};
+  v.querySelector('#roumRefreshSolde').onclick=()=>{
+    if(!requireCan('roulement.edit'))return;
+    const s=soldeUpTo(date);
+    const inC=v.querySelector('.roum-in[data-key="canalMachine"]');
+    const inCB=v.querySelector('.roum-in[data-key="canalboxMachine"]');
+    if(inC)inC.value=r2(s.canal);
+    if(inCB)inCB.value=r2(s.canalbox);
+    toast('Soldes machine C+ et CB reportés pour le '+fmtDay(date));
+  };
+  if(v.querySelector('#roumSave')){
+    v.querySelector('#roumSave').onclick=()=>{
+      if(!requireCan('roulement.edit'))return;
+      if(isDateLocked(date)&&currentUser().role!=='admin'){alert('Date verrouillée.');return;}
+      let target=getRoulementByDate(date);
+      if(!target){target=defaultRoulementRow(date);state.roulements.push(target);}
+      const getVal=k=>{const el=v.querySelector('.roum-in[data-key="'+k+'"]');return el?Math.max(0,n(el.value)):0;};
+      target.canalMachine=getVal('canalMachine');
+      target.canalboxMachine=getVal('canalboxMachine');
+      target.myPos=getVal('myPos');
+      target.agregateur=getVal('agregateur');
+      target.flashAirtel=getVal('flashAirtel');
+      target.flashLibertis=getVal('flashLibertis');
+      target.espece=getVal('espece');
+      target.autre1=getVal('autre1');
+      target.autre2=getVal('autre2');
+      target.autre3=getVal('autre3');
+      target.phoneLibertis=getVal('phoneLibertis');
+      target.phoneAirtel=getVal('phoneAirtel');
+      target.comments=target.comments||{};
+      v.querySelectorAll('.roum-comment').forEach(inp=>{target.comments[inp.dataset.ckey]=inp.value.trim();});
+      target.comments.total=(v.querySelector('#roumCommentTotal')?.value||'').trim();
+      target.phoneLibertisComment=(v.querySelector('#roumPhoneLibCom')?.value||'').trim();
+      target.phoneAirtelComment=(v.querySelector('#roumPhoneAirCom')?.value||'').trim();
+      target.note=(v.querySelector('#roumNote')?.value||'').trim();
+      target.aRembourser=(target.aRembourser||[]).map((it,idx)=>({
+        label:(v.querySelector('[data-ar-label="'+idx+'"]')?.value||('A REMBOURSER '+(idx+1))).trim(),
+        amount:Math.max(0,n(v.querySelector('[data-ar-amount="'+idx+'"]')?.value||0)),
+        comment:(v.querySelector('[data-ar-comment="'+idx+'"]')?.value||'').trim()
+      }));
+      target._updatedAt=Date.now();
+      logAudit('Roulement',date+' — Actif net '+fmtMoney(computeRoulementTotals(target).actifNet));
+      saveState();
+      toast('Roulement du '+fmtDay(date)+' enregistré');
+      render();
+    };
+  }
+  if(v.querySelector('#fondHistAdd')){
+    v.querySelector('#fondHistAdd').onclick=()=>{
+      if(!requireCan('settings.edit'))return;
+      const d=v.querySelector('#fondHistDate').value||refToday();
+      const amt=n(v.querySelector('#fondHistAmount').value);
+      const com=(v.querySelector('#fondHistComment').value||'').trim();
+      if(!confirm('Appliquer le fond alloué de '+fmtMoney(amt)+' à partir du '+fmtDay(d)+' ?'))return;
+      if(!state.roulementConfig)state.roulementConfig=defaultRoulementConfig();
+      if(!Array.isArray(state.roulementConfig.fondHistory))state.roulementConfig.fondHistory=[];
+      state.roulementConfig.fondHistory.push({id:uid(),date:d,amount:amt,comment:com||'Modification admin',at:new Date().toISOString()});
+      state.roulementConfig.fondAlloue=amt;
+      state.roulementConfig._updatedAt=Date.now();
+      state._roulementConfigUpdatedAt=Date.now();
+      logAudit('Fond roulement',fmtDay(d)+' → '+fmtMoney(amt)+(com?' ('+com+')':''));
+      saveState();toast('Fond de roulement mis à jour à partir du '+fmtDay(d));render();
+    };
+  }
+  if(v.querySelector('#roumSaveThreshold')){
+    v.querySelector('#roumSaveThreshold').onclick=()=>{
+      if(!requireCan('settings.edit'))return;
+      state.roulementConfig.lowFundThreshold=Math.max(0,n(v.querySelector('#roumThreshold').value));
+      state.roulementConfig._updatedAt=Date.now();
+      state._roulementConfigUpdatedAt=Date.now();
+      saveState();toast('Seuil enregistré');render();
+    };
+  }
+  v.querySelector('#roumMonth').onchange=e=>{ui.roulementMonth=e.target.value||'';render();};
+  v.querySelector('#roumSort').onchange=e=>{ui.roulementSort=e.target.value;render();};
+  v.querySelectorAll('[data-load-roum]').forEach(b=>b.onclick=()=>{ui.roulementDate=b.dataset.loadRoum;render();window.scrollTo({top:0,behavior:'smooth'});});
+}
+
 function renderPartenaires(v){
   const ed=can('partners.edit'),del=can('partners.delete');
   const rows=state.partners.map(p=>{const ps=state.sales.filter(s=>s.partnerId===p.id),tot=ps.reduce((a,s)=>a+(Number(s.canal)||0)+(Number(s.canalbox)||0),0),set=ps.reduce((a,s)=>a+(s.settledCanal?(Number(s.canal)||0):0)+(s.settledCanalbox?(Number(s.canalbox)||0):0),0),pend=ps.reduce((a,s)=>a+(!s.settledCanal?(Number(s.canal)||0):0)+(!s.settledCanalbox?(Number(s.canalbox)||0):0),0);return `<tr><td><strong>${esc(p.name)}</strong></td><td>${p.rateCanal} %</td><td>${p.rateCanalbox} %</td><td>${ps.length} vente(s)</td><td>${fmtMoney(tot)}</td><td><span class="up">${fmtMoney(set)}</span></td><td><span class="down">${fmtMoney(pend)}</span></td><td>${ed?`<button class="btn btn-sm" data-edit-partner="${esc(p.id)}">Modifier</button>`:''}${del?`<button class="btn btn-sm btn-danger" data-del-partner="${esc(p.id)}">Supprimer</button>`:''}</td></tr>`;}).join('');
@@ -556,35 +903,37 @@ function renderRapports(v){
     const rc=Number(p.rateCanal)||0,rcb=Number(p.rateCanalbox)||0;
     const lines=pSales.map(s=>{const c=Number(s.canal)||0,cb=Number(s.canalbox)||0,cc=c*rc/100,ccb=cb*rcb/100;tC+=c;tCB+=cb;tCC+=cc;tCCB+=ccb;const sc=c>0?(s.settledCanal?'<span class="badge green">✅ Payé</span>':'<span class="badge">⏳ Attente</span>'):'—',scb=cb>0?(s.settledCanalbox?'<span class="badge green">✅ Payé</span>':'<span class="badge">⏳ Attente</span>'):'—';return `<tr><td>${esc(fmtDay(s.date))}</td><td>${fmtMoney(c)}</td><td>${rc}%</td><td>${fmtMoney(cc)}<div class="small">${rc}% × ${fmtMoney(c)}</div></td><td>${fmtMoney(cb)}</td><td>${rcb}%</td><td>${fmtMoney(ccb)}<div class="small">${rcb}% × ${fmtMoney(cb)}</div></td><td><strong>${fmtMoney(cc+ccb)}</strong></td><td>${sc}</td><td>${scb}</td></tr>`;}).join('');
     totCP=tCC+tCCB;paidP=paymentsFor(p.id,m);dueP=totCP-paidP;
-    bHtml=`<div id="bulletinPrint" class="bulletin"><div class="bulletin-head"><div style="display:flex;gap:10px;align-items:center">${logoCanal(36)}${logoCanalbox(36)}<div><h2>Bulletin de commission partenaire</h2><div class="small">INTEGRALE SOLUTION — Gestion Sous-Compte Canal+ / CanalBox</div></div></div><div class="right small"><strong>Partenaire :</strong> ${esc(p.name)}<br><strong>Période :</strong> ${esc(monthLabel(m))}<br><strong>Taux attribués :</strong> C+ ${rc}% · CB ${rcb}%</div></div><table><thead><tr><th>Date</th><th>Ventes C+</th><th>Taux C+</th><th>Comm. C+</th><th>Ventes CB</th><th>Taux CB</th><th>Comm. CB</th><th>Total commission</th><th>Statut C+</th><th>Statut CB</th></tr></thead><tbody>${lines||'<tr><td colspan="10" class="small">Aucune vente.</td></tr>'}</tbody><tfoot><tr><td>Totaux</td><td>${fmtMoney(tC)}</td><td>${rc}%</td><td>${fmtMoney(tCC)}</td><td>${fmtMoney(tCB)}</td><td>${rcb}%</td><td>${fmtMoney(tCCB)}</td><td>${fmtMoney(totCP)}</td><td colspan="2"></td></tr></tfoot></table><div class="flex" style="margin-top:14px"><div><div class="small">Commission totale due</div><strong>${fmtMoney(totCP)}</strong></div><div><div class="small">Déjà payé</div><strong>${fmtMoney(paidP)}</strong></div><div><div class="small">Reste à payer</div><strong>${fmtMoney(dueP)}</strong></div><div>${dueP<=0.5?'<span class="badge green">Soldé</span>':'<span class="badge red">À payer</span>'}</div></div><div class="small" style="margin-top:10px">Calcul : Canal+ = ventes × ${rc} % ; CanalBox = ventes × ${rcb} %.</div><div class="small" style="margin-top:24px;display:flex;justify-content:space-between"><span>Établi le ${fmtDay(refToday())}</span><span>Signature</span></div></div>`;
+    bHtml=`<div id="bulletinPrint" class="bulletin"><div class="bulletin-head"><div style="display:flex;gap:10px;align-items:center">${logoCanal(36)}${logoCanalbox(36)}<div><h2>Bulletin de commission partenaire</h2><div class="small">INTEGRALE SOLUTION — Gestion Sous-Compte Canal+ / CanalBox</div></div></div><div class="right small"><strong>Partenaire :</strong> ${esc(p.name)}<br><strong>Période :</strong> ${esc(monthLabel(m))}<br><strong>Taux attribués :</strong> C+ ${rc}% · CB ${rcb}%</div></div><table><thead><tr><th>Date</th><th>Ventes C+</th><th>Taux C+</th><th>Comm. C+</th><th>Ventes CB</th><th>Taux CB</th><th>Comm. CB</th><th>Total commission</th><th>Statut C+</th><th>Statut CB</th></tr></thead><tbody>${lines||'<tr><td colspan="10" class="small">Aucune vente.</td></tr>'}</tbody><tfoot><tr><td>Totaux</td><td>${fmtMoney(tC)}</td><td>${rc}%</td><td>${fmtMoney(tCC)}</td><td>${fmtMoney(tCB)}</td><td>${rcb}%</td><td>${fmtMoney(tCCB)}</td><td>${fmtMoney(totCP)}</td><td colspan="2"></td></tr></tfoot></table><div class="flex" style="margin-top:14px"><div><div class="small">Commission totale due</div><strong>${fmtMoney(totCP)}</strong></div><div><div class="small">Déjà payé</div><strong>${fmtMoney(paidP)}</strong></div><div><div class="small">Reste à payer</div><strong>${fmtMoney(dueP)}</strong></div><div>${dueP<=0.5?'<span class="badge green">Soldé</span>':'<span class="badge red">À payer</span>'}</div></div></div>`;
   }
   v.innerHTML=`<div class="section no-print"><h2>🧾 Rapports & bulletins</h2><div class="controls"><div class="field"><label>Mois</label><input type="month" id="reportMonth" class="input" value="${m}"></div><div class="field"><label>Partenaire</label><select id="reportPartner" class="input">${state.partners.map(x=>`<option value="${esc(x.id)}" ${x.id===pid?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div></div><h2 style="margin-top:16px">Synthèse — ${esc(monthLabel(m))}</h2><div class="table-wrap"><table class="table"><thead><tr><th>Partenaire</th><th>Ventes C+</th><th>Ventes CB</th><th>Total</th><th>Commission</th><th>Payé</th><th>Statut</th></tr></thead><tbody>${sHtml}</tbody><tfoot><tr><td>Total</td><td colspan="3"></td><td>${fmtMoney(totC)}</td><td>${fmtMoney(totP)}</td><td>${totD>0.5?fmtMoney(totD)+' dû':'Soldé'}</td></tr></tfoot></table></div></div><div class="section"><div class="flex no-print" style="margin-bottom:12px"><button class="btn" id="printBulletin">🖨️ Imprimer / PDF</button><button class="btn btn-wa" id="waBulletin">📱 WhatsApp</button></div>${bHtml}${p&&can('payments.edit')?`<div class="flex no-print" style="margin-top:14px"><div class="field"><label>Paiement commission</label><input id="payAmount" class="input" inputmode="decimal" value="${dueP>0.5?r2(dueP):''}" style="width:150px"></div><div class="field"><label>Note</label><input id="payNote" class="input"></div><button class="btn btn-primary" id="addPayment">💾 Enregistrer paiement</button></div>`:''}</div>`;
   v.querySelector('#reportMonth').onchange=e=>{ui.reportMonth=e.target.value||currentMonth();render();};
   v.querySelector('#reportPartner').onchange=e=>{ui.reportPartner=e.target.value;render();};
   v.querySelector('#printBulletin').onclick=()=>printEl('bulletinPrint');
-  if(v.querySelector('#waBulletin'))v.querySelector('#waBulletin').onclick=()=>{if(!p)return;const rc=Number(p.rateCanal)||0,rcb=Number(p.rateCanalbox)||0;const txt='*INTEGRALE SOLUTION — Bulletin de commission*\n\n👤 *Partenaire :* '+p.name+'\n📅 *Période :* '+monthLabel(m)+'\n📊 *Taux :* C+ '+rc+'% · CB '+rcb+'%\n\n*Ventes Canal+ :* '+fmtMoney(tC)+'\n*Commission Canal+ :* '+fmtMoney(tCC)+' ('+rc+'%)\n\n*Ventes CanalBox :* '+fmtMoney(tCB)+'\n*Commission CanalBox :* '+fmtMoney(tCCB)+' ('+rcb+'%)\n\n━━━━━━━━━━━━━━\n*Commission totale due :* '+fmtMoney(totCP)+'\n*Déjà payé :* '+fmtMoney(paidP)+'\n*Reste à payer :* '+fmtMoney(dueP)+'\n\nÉtabli le '+fmtDay(refToday());window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');};
-  if(v.querySelector('#addPayment'))v.querySelector('#addPayment').onclick=()=>{if(!requireCan('payments.edit')||!p)return;const amt=n(v.querySelector('#payAmount').value);if(amt<=0){alert('Montant invalide');return;}state.payments.push({id:uid(),date:refToday(),partnerId:p.id,month:m,amount:amt,note:v.querySelector('#payNote').value.trim(),_updatedAt:Date.now()});saveState();toast('Paiement enregistré');render();};
+  if(v.querySelector('#waBulletin'))v.querySelector('#waBulletin').onclick=()=>{if(!p)return;const rc=Number(p.rateCanal)||0,rcb=Number(p.rateCanalbox)||0;const txt='*INTEGRALE SOLUTION — Bulletin de commission*\n\n👤 *Partenaire :* '+p.name+'\n📅 *Période :* '+monthLabel(m)+'\n📊 *Taux :* C+ '+rc+'% · CB '+rcb+'%\n\n*Ventes Canal+ :* '+fmtMoney(tC)+'\n*Commission Canal+ :* '+fmtMoney(tCC)+'\n\n*Ventes CanalBox :* '+fmtMoney(tCB)+'\n*Commission CanalBox :* '+fmtMoney(tCCB)+'\n\n*Commission totale due :* '+fmtMoney(totCP)+'\n*Déjà payé :* '+fmtMoney(paidP)+'\n*Reste à payer :* '+fmtMoney(dueP);window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');};
+  if(v.querySelector('#addPayment'))v.querySelector('#addPayment').onclick=()=>{if(!requireCan('payments.edit')||!p)return;const amt=n(v.querySelector('#payAmount').value);if(amt<=0)return;state.payments.push({id:uid(),date:refToday(),partnerId:p.id,month:m,amount:amt,note:v.querySelector('#payNote').value.trim(),_updatedAt:Date.now()});saveState();toast('Paiement enregistré');render();};
 }
 function loadDemo(){const m=currentMonth();state.sales=[];state.recharges=[];state.payments=[];const ps=state.partners.slice(0,8);state.recharges.push({id:uid(),date:m+'-01',canal:1000000,canalbox:500000,creditedTotal:0,note:'Démo',_updatedAt:Date.now()});for(let d=1;d<=8;d++){const dt=m+'-'+String(d).padStart(2,'0');ps.forEach((p,i)=>{if((d+i)%3===0)return;const c=Math.round((((i+1)*15000+d*7000)%90000)/5000)*5000,cb=Math.round((((i+2)*8000+d*3000)%50000)/5000)*5000;if(c<=0&&cb<=0)return;state.sales.push({id:uid(),date:dt,partnerId:p.id,canal:c,canalbox:cb,note:'Démo',settledCanal:(d+i)%5===0,settledCanalAt:(d+i)%5===0?new Date().toISOString():null,settledCanalbox:(d+i)%4===0,settledCanalboxAt:(d+i)%4===0?new Date().toISOString():null,_updatedAt:Date.now(),_amountUpdatedAt:Date.now()});});}}
 function renderParametres(v){
   const s=state.settings,cur=s.currency,u=currentUser();
   const dcRows=(state.diverseCommissions||[]).map(dc=>{const bl={salesC:'Ventes C+',salesCB:'Ventes CB',salesTotal:'Total ventes',rechargeC:'Recharges C+',rechargeCB:'Recharges CB',rechargeTotal:'Total recharges',none:'Aucune'};return `<tr><td><strong>${esc(dc.label)}</strong></td><td>${dc.type==='percent'?'%':'Fixe'}</td><td>${esc(bl[dc.base]||dc.base)}</td><td>${esc(dc.sign)} ${dc.type==='percent'?dc.value+'%':fmtMoney(dc.value)}</td><td>${dc.month?esc(monthLabel(dc.month)):'Tous'}</td><td><span class="badge ${dc.active?'green':''}">${dc.active?'Active':'Inactive'}</span></td><td><button class="btn btn-sm" data-edit-dc="${esc(dc.id)}">Mod.</button><button class="btn btn-sm" data-toggle-dc="${esc(dc.id)}">${dc.active?'Désact.':'Activer'}</button><button class="btn btn-sm btn-danger" data-del-dc="${esc(dc.id)}">Suppr.</button></td></tr>`;}).join('');
-  const uRows=state.users.map(x=>{const self=x.id===u.id;return `<tr><td><strong>${esc(x.name)}</strong>${self?' <span class="badge cyan">Vous</span>':''}</td><td><select class="input" data-role-user="${esc(x.id)}" style="min-height:32px;padding:4px">${['admin','manager','viewer'].map(r=>`<option value="${r}" ${x.role===r?'selected':''}>${ROLE_LABELS[r]}</option>`).join('')}</select></td><td><input type="checkbox" data-active-user="${esc(x.id)}" ${x.active?'checked':''}></td><td>${esc(fmtDateTime(x.createdAt))}</td><td><button class="btn btn-sm" data-reset-pin="${esc(x.id)}">Changer mot de passe</button>${!self?`<button class="btn btn-sm btn-danger" data-del-user="${esc(x.id)}">Suppr.</button>`:''}</td></tr>`;}).join('');
+  const uRows=state.users.map(x=>{const self=x.id===u.id;const permChecks=ALL_PERMS.map(([k,lbl])=>`<label class="perm-item"><input type="checkbox" data-u-perm="${esc(x.id)}" data-perm-key="${k}" ${Array.isArray(x.customPerms)?(x.customPerms.includes(k)?'checked':''):((PERMS[k]||[]).includes(x.role)?'checked':'')}> ${esc(lbl)}</label>`).join('');
+  return `<tr><td><strong>${esc(x.name)}</strong>${self?' <span class="badge cyan">Vous</span>':''}<div class="small">Accès personnalisés : ${Array.isArray(x.customPerms)?x.customPerms.length+' droit(s) spécifiques':'selon rôle ('+ROLE_LABELS[x.role]+')'}</div><details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;color:#b45309">🔐 Accès détaillés</summary><div class="perm-grid">${permChecks}</div><div class="flex" style="margin-top:6px"><button class="btn btn-sm btn-primary" data-save-perms="${esc(x.id)}">💾 Enregistrer accès</button><button class="btn btn-sm" data-reset-perms="${esc(x.id)}">↩️ Réinitialiser selon rôle</button></div></details></td><td><select class="input" data-role-user="${esc(x.id)}" style="min-height:32px;padding:4px">${['admin','manager','viewer'].map(r=>`<option value="${r}" ${x.role===r?'selected':''}>${ROLE_LABELS[r]}</option>`).join('')}</select></td><td><input type="checkbox" data-active-user="${esc(x.id)}" ${x.active?'checked':''}></td><td>${esc(fmtDateTime(x.createdAt))}</td><td><button class="btn btn-sm" data-reset-pin="${esc(x.id)}">Changer mot de passe</button>${!self?`<button class="btn btn-sm btn-danger" data-del-user="${esc(x.id)}">Suppr.</button>`:''}</td></tr>`;}).join('');
   const aRows=(state.audit||[]).slice().reverse().slice(0,80).map(a=>`<tr><td>${esc(fmtDateTime(a.at))}</td><td>${esc(a.userName)} (${esc(ROLE_LABELS[a.role]||a.role)})</td><td>${esc(a.action)}</td><td class="small" style="white-space:normal;max-width:400px">${esc(a.details)}</td></tr>`).join('');
   const lockedM=(s.lockedMonths||[]).slice().sort().reverse(),lmHtml=lockedM.length?lockedM.map(m=>`<tr><td>${esc(monthLabel(m))}</td><td>Verrouillé</td><td><button class="btn btn-sm btn-danger" data-unlock-month="${esc(m)}">🔓 Rouvrir</button></td></tr>`).join(''):'<tr><td colspan="3" class="small">Aucun mois clôturé.</td></tr>';
-  const vRows=vault.length?vault.slice().reverse().map((b,idx)=>`<tr><td>${esc(fmtDateTime(b.meta.createdAt))}</td><td><span class="badge ${b.meta.type==='complet'?'green':b.meta.type==='differentiel'?'cyan':'orange'}">${esc(b.meta.type)}</span></td><td>${b.data.counts?('C+ Ventes:'+b.data.counts.sales+' · Rech:'+b.data.counts.recharges):'Complet'}</td><td><button class="btn btn-sm" data-dl-vault="${vault.length-1-idx}">⬇️</button><button class="btn btn-sm btn-primary" data-restore-vault="${vault.length-1-idx}">♻️ Restaurer</button></td></tr>`).join(''):'<tr><td colspan="4" class="small">Aucune sauvegarde dans le coffre.</td></tr>';
-  v.innerHTML=`<div class="section"><h2>💾 Sauvegardes automatiques programmées</h2><div class="grid-3"><div class="field"><label>Activer la sauvegarde auto</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="bkEnabled" ${backupCfg.enabled?'checked':''}> Activée</label></div><div class="field"><label>Type de sauvegarde</label><select id="bkMode" class="input"><option value="complet" ${backupCfg.mode==='complet'?'selected':''}>Complète (tout l’état)</option><option value="differentiel" ${backupCfg.mode==='differentiel'?'selected':''}>Différentielle (depuis dernière complète)</option><option value="incrementiel" ${backupCfg.mode==='incrementiel'?'selected':''}>Incrémentielle (depuis dernière sauvegarde)</option></select></div><div class="field"><label>Planification</label><select id="bkSched" class="input"><option value="interval" ${backupCfg.scheduleType==='interval'?'selected':''}>Toutes les X minutes</option><option value="daily" ${backupCfg.scheduleType==='daily'?'selected':''}>Chaque jour à heure fixe</option></select></div><div class="field"><label>Intervalle (minutes)</label><input id="bkInterval" type="number" min="1" class="input" value="${backupCfg.intervalMinutes}"></div><div class="field"><label>Heure quotidienne (HH:MM)</label><input id="bkDaily" type="time" class="input" value="${backupCfg.dailyTime}"></div><div class="field"><label>Nombre max dans le coffre</label><input id="bkKeep" type="number" min="1" max="30" class="input" value="${backupCfg.keepMax}"></div><div class="field"><label>Téléchargement auto .json</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="bkAutoDl" ${backupCfg.autoDownload?'checked':''}> Télécharger le fichier</label></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="saveBkCfg">💾 Enregistrer la planification</button><button class="btn btn-cyan" id="runBkNow">▶️ Sauvegarder maintenant (${backupCfg.mode})</button></div><h3 style="margin-top:16px">Coffre local (${vault.length})</h3><div class="table-wrap"><table class="table"><thead><tr><th>Date/heure</th><th>Type</th><th>Contenu</th><th></th></tr></thead><tbody>${vRows}</tbody></table></div><div class="note-box" style="margin-top:10px">Le coffre local conserve les sauvegardes dans ce navigateur. Pour une sécurité maximale, activez « Télécharger le fichier » ou exportez régulièrement le JSON.</div></div>
+  const vRows=vault.length?vault.slice().reverse().map((b,idx)=>`<tr><td>${esc(fmtDateTime(b.meta.createdAt))}</td><td><span class="badge ${b.meta.type==='complet'?'green':b.meta.type==='differentiel'?'cyan':'orange'}">${esc(b.meta.type)}</span></td><td>${b.data.counts?('Ventes:'+b.data.counts.sales+' · Rech:'+b.data.counts.recharges+' · Roum:'+(b.data.counts.roulements||0)):'Complet'}</td><td><button class="btn btn-sm" data-dl-vault="${vault.length-1-idx}">⬇️</button><button class="btn btn-sm btn-primary" data-restore-vault="${vault.length-1-idx}">♻️ Restaurer</button></td></tr>`).join(''):'<tr><td colspan="4" class="small">Aucune sauvegarde dans le coffre.</td></tr>';
+  v.innerHTML=`<div class="section"><h2>💾 Sauvegardes automatiques programmées</h2><div class="grid-3"><div class="field"><label>Activer la sauvegarde auto</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="bkEnabled" ${backupCfg.enabled?'checked':''}> Activée</label></div><div class="field"><label>Type de sauvegarde</label><select id="bkMode" class="input"><option value="complet" ${backupCfg.mode==='complet'?'selected':''}>Complète</option><option value="differentiel" ${backupCfg.mode==='differentiel'?'selected':''}>Différentielle</option><option value="incrementiel" ${backupCfg.mode==='incrementiel'?'selected':''}>Incrémentielle</option></select></div><div class="field"><label>Planification</label><select id="bkSched" class="input"><option value="interval" ${backupCfg.scheduleType==='interval'?'selected':''}>Toutes les X minutes</option><option value="daily" ${backupCfg.scheduleType==='daily'?'selected':''}>Chaque jour à heure fixe</option></select></div><div class="field"><label>Intervalle (minutes)</label><input id="bkInterval" type="number" min="1" class="input" value="${backupCfg.intervalMinutes}"></div><div class="field"><label>Heure quotidienne (HH:MM)</label><input id="bkDaily" type="time" class="input" value="${backupCfg.dailyTime}"></div><div class="field"><label>Nombre max dans le coffre</label><input id="bkKeep" type="number" min="1" max="30" class="input" value="${backupCfg.keepMax}"></div><div class="field"><label>Téléchargement auto .json</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="bkAutoDl" ${backupCfg.autoDownload?'checked':''}> Télécharger le fichier</label></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="saveBkCfg">💾 Enregistrer la planification</button><button class="btn btn-cyan" id="runBkNow">▶️ Sauvegarder maintenant (${backupCfg.mode})</button></div><h3 style="margin-top:16px">Coffre local (${vault.length})</h3><div class="table-wrap"><table class="table"><thead><tr><th>Date/heure</th><th>Type</th><th>Contenu</th><th></th></tr></thead><tbody>${vRows}</tbody></table></div></div>
   <div class="section"><h2>🔐 Verrouillage & clôture</h2><div class="grid-3"><div class="field"><label>Verrouiller après (jours, 0=désactivé)</label><input id="setLockDays" type="number" min="0" class="input" value="${s.lockAfterDays}"></div><div class="field"><label>Décalage fuseau (min, 60=Gabon)</label><input id="setTzOffset" type="number" step="15" class="input" value="${s.referenceTimezoneOffset}"></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="saveLockSettings">💾 Enregistrer</button></div><h3 style="margin-top:16px">Clôturer un mois</h3><div class="controls"><input id="lockMonthInput" type="month" class="input" value="${currentMonth()}"><button class="btn btn-primary" id="lockMonthBtn">🔒 Clôturer</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Mois clôturé</th><th>Statut</th><th></th></tr></thead><tbody>${lmHtml}</tbody></table></div></div>
-  <div class="section"><h2>⚙️ Commissions</h2><div class="grid-3"><div class="field"><label>Grossiste Canal+ (%)</label><input id="setGC" type="number" step="0.01" class="input" value="${s.grossisteCanal}"></div><div class="field"><label>Grossiste CanalBox (%)</label><input id="setGCB" type="number" step="0.01" class="input" value="${s.grossisteCanalbox}"></div><div class="field"><label>Partenaire C+ défaut (%)</label><input id="setPC" type="number" step="0.01" class="input" value="${s.defaultPartnerCanal}"></div><div class="field"><label>Partenaire CB défaut (%)</label><input id="setPCB" type="number" step="0.01" class="input" value="${s.defaultPartnerCanalbox}"></div><div class="field"><label>Solde initial C+</label><input id="setIC" type="number" class="input" value="${s.initialCanal}"></div><div class="field"><label>Solde initial CB</label><input id="setICB" type="number" class="input" value="${s.initialCanalbox}"></div><div class="field"><label>Seuil alerte solde bas</label><input id="setLow" type="number" class="input" value="${s.lowBalanceThreshold}"></div><div class="field"><label>Alerte impayés (jours)</label><input id="setUnpaid" type="number" class="input" value="${s.unpaidAlertDays}"></div></div><div class="flex" style="margin-top:12px"><button class="btn btn-primary" id="saveSettings">💾 Enregistrer</button><button class="btn" id="applyDefaultRates">Appliquer taux par défaut à tous</button></div><div class="note-box" style="margin-top:12px">Les commissions grossiste sont calculées à part et ne s’ajoutent plus automatiquement au solde disponible pour les ventes.</div></div>
+  <div class="section"><h2>⚙️ Commissions</h2><div class="grid-3"><div class="field"><label>Grossiste Canal+ (%)</label><input id="setGC" type="number" step="0.01" class="input" value="${s.grossisteCanal}"></div><div class="field"><label>Grossiste CanalBox (%)</label><input id="setGCB" type="number" step="0.01" class="input" value="${s.grossisteCanalbox}"></div><div class="field"><label>Partenaire C+ défaut (%)</label><input id="setPC" type="number" step="0.01" class="input" value="${s.defaultPartnerCanal}"></div><div class="field"><label>Partenaire CB défaut (%)</label><input id="setPCB" type="number" step="0.01" class="input" value="${s.defaultPartnerCanalbox}"></div><div class="field"><label>Solde initial C+</label><input id="setIC" type="number" class="input" value="${s.initialCanal}"></div><div class="field"><label>Solde initial CB</label><input id="setICB" type="number" class="input" value="${s.initialCanalbox}"></div><div class="field"><label>Seuil alerte solde bas</label><input id="setLow" type="number" class="input" value="${s.lowBalanceThreshold}"></div><div class="field"><label>Alerte impayés (jours)</label><input id="setUnpaid" type="number" class="input" value="${s.unpaidAlertDays}"></div></div><div class="flex" style="margin-top:12px"><button class="btn btn-primary" id="saveSettings">💾 Enregistrer</button><button class="btn" id="applyDefaultRates">Appliquer taux par défaut à tous</button></div></div>
   <div class="section"><h2>💱 Devise d’affichage</h2><div class="grid-3"><div class="field"><label>Symbole</label><input id="curSymbol" class="input" value="${esc(cur.symbol)}"></div><div class="field"><label>Position</label><select id="curPosition" class="input"><option value="after" ${cur.position==='after'?'selected':''}>Après</option><option value="before" ${cur.position==='before'?'selected':''}>Avant</option></select></div><div class="field"><label>Séparateur milliers</label><select id="curSep" class="input"><option value=" " ${cur.separator===' '?'selected':''}>Espace</option><option value="," ${cur.separator===','?'selected':''}>Virgule</option><option value="." ${cur.separator==='.'?'selected':''}>Point</option><option value="" ${cur.separator===''?'selected':''}>Aucun</option></select></div><div class="field"><label>Décimales</label><input id="curDecimals" type="number" min="0" max="4" class="input" value="${cur.decimals}"></div><div class="field"><label>Séparateur décimal</label><select id="curDecSep" class="input"><option value="," ${cur.decimalSeparator===','?'selected':''}>Virgule</option><option value="." ${cur.decimalSeparator==='.'?'selected':''}>Point</option></select></div><div class="field"><label>Devise secondaire</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="curSecEnabled" ${cur.secondaryEnabled?'checked':''}> Activer</label></div><div class="field"><label>Symbole secondaire</label><input id="curSecSymbol" class="input" value="${esc(cur.secondarySymbol)}"></div><div class="field"><label>Taux de change</label><input id="curSecRate" type="number" step="0.000001" class="input" value="${cur.secondaryRate}"></div></div><div class="note-box" id="curPreview" style="margin-top:12px"></div><div class="flex" style="margin-top:12px"><button class="btn btn-primary" id="saveCurrency">💾 Enregistrer devise</button></div></div>
   <div class="section"><h2>➕ Commissions diverses</h2><div class="grid-3"><div class="field"><label>Libellé</label><input id="dcLabel" class="input"></div><div class="field"><label>Type</label><select id="dcType" class="input"><option value="percent">%</option><option value="fixed">Fixe</option></select></div><div class="field"><label>Base</label><select id="dcBase" class="input"><option value="none">Aucune</option><option value="salesC">Ventes C+</option><option value="salesCB">Ventes CB</option><option value="salesTotal">Total ventes</option><option value="rechargeC">Recharges C+</option><option value="rechargeCB">Recharges CB</option><option value="rechargeTotal">Total recharges</option></select></div><div class="field"><label>Valeur</label><input id="dcValue" type="number" step="0.01" class="input"></div><div class="field"><label>Signe</label><select id="dcSign" class="input"><option value="+">+ Ajout</option><option value="-">− Déduction</option></select></div><div class="field"><label>Mois (optionnel)</label><input id="dcMonth" type="month" class="input"></div><div class="field"><label>Active</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="dcActive" checked> Active</label></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="dcSave">➕ Ajouter</button><button class="btn" id="dcCancel" style="display:none">Annuler</button><input type="hidden" id="dcId"></div><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>Libellé</th><th>Type</th><th>Base</th><th>Valeur</th><th>Mois</th><th>Statut</th><th></th></tr></thead><tbody>${dcRows||'<tr><td colspan="7" class="small">Aucune.</td></tr>'}</tbody></table></div></div>
-  <div class="section"><h2>🔐 Utilisateurs & accès</h2><div class="grid-3"><div class="field"><label>Nom</label><input id="userName" class="input"></div><div class="field"><label>Rôle</label><select id="userRole" class="input"><option value="manager">Gérant</option><option value="viewer">Lecture seule</option><option value="admin">Administrateur</option></select></div><div class="field"><label>Mot de passe (min 4 car.)</label><input id="userPin" type="password" class="input" placeholder="Lettres, chiffres, symboles"></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="addUser">➕ Créer l’utilisateur</button></div><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>Nom</th><th>Rôle</th><th>Actif</th><th>Créé le</th><th></th></tr></thead><tbody>${uRows}</tbody></table></div><div class="warn-box" style="margin-top:10px">Utilisez des mots de passe multicaractères (ex. <strong>Canal#2026!</strong>). Le 1234 par défaut doit être changé.</div></div>
+  <div class="section"><h2>🔐 Utilisateurs & accès granulaires</h2><div class="grid-3"><div class="field"><label>Nom</label><input id="userName" class="input"></div><div class="field"><label>Rôle de base</label><select id="userRole" class="input"><option value="manager">Gérant</option><option value="viewer">Lecture seule</option><option value="admin">Administrateur</option></select></div><div class="field"><label>Mot de passe (min 4 car.)</label><input id="userPin" type="password" class="input"></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="addUser">➕ Créer l’utilisateur</button></div><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>Nom & accès détaillés</th><th>Rôle</th><th>Actif</th><th>Créé le</th><th></th></tr></thead><tbody>${uRows}</tbody></table></div></div>
   <div class="section"><h2>📜 Journal des actions</h2><div class="table-wrap"><table class="table"><thead><tr><th>Date/heure</th><th>Utilisateur</th><th>Action</th><th>Détails</th></tr></thead><tbody>${aRows||'<tr><td colspan="4" class="small">Aucune action.</td></tr>'}</tbody></table></div></div>
   <div class="section"><h2>💾 Sauvegarde / restauration manuelle</h2><div class="flex"><button class="btn" id="exportJson">⬇️ Exporter JSON (sauvegarde)</button><label class="btn" style="cursor:pointer">⬆️ Importer JSON<input type="file" id="importJson" accept=".json" style="display:none"></label><button class="btn" id="exportSalesCsv">⬇️ Export ventes CSV</button><button class="btn" id="exportRechargesCsv">⬇️ Export recharges CSV</button><button class="btn" id="loadDemo">🎬 Démo</button><button class="btn btn-danger" id="resetAll">🗑️ Réinitialiser</button></div></div>`;
+
   v.querySelector('#saveBkCfg').onclick=()=>{backupCfg.enabled=v.querySelector('#bkEnabled').checked;backupCfg.mode=v.querySelector('#bkMode').value;backupCfg.scheduleType=v.querySelector('#bkSched').value;backupCfg.intervalMinutes=Math.max(1,n(v.querySelector('#bkInterval').value));backupCfg.dailyTime=v.querySelector('#bkDaily').value||'23:59';backupCfg.keepMax=Math.max(1,Math.min(30,n(v.querySelector('#bkKeep').value)));backupCfg.autoDownload=v.querySelector('#bkAutoDl').checked;saveBackupCfg();startBackupScheduler();toast('Planification enregistrée');render();};
   v.querySelector('#runBkNow').onclick=()=>{if(!requireCan('backup.manage'))return;runBackup(backupCfg.mode,false);};
   v.querySelectorAll('[data-dl-vault]').forEach(b=>b.onclick=()=>{const idx=Number(b.dataset.dlVault),bk=vault[idx];if(bk)download('backup-'+bk.meta.type+'-'+bk.meta.id+'.json',JSON.stringify(bk,null,2));});
-  v.querySelectorAll('[data-restore-vault]').forEach(b=>b.onclick=()=>{if(!requireCan('backup.manage'))return;const idx=Number(b.dataset.restoreVault),bk=vault[idx];if(!bk)return;if(!confirm('Restaurer cette sauvegarde ('+bk.meta.type+') ? Les données seront fusionnées/remplacées.'))return;try{restoreFromBackupPayload(bk);state._settingsUpdatedAt=Date.now();saveState();toast('Sauvegarde restaurée');render();}catch(e){alert(e.message);}});
+  v.querySelectorAll('[data-restore-vault]').forEach(b=>b.onclick=()=>{if(!requireCan('backup.manage'))return;const idx=Number(b.dataset.restoreVault),bk=vault[idx];if(!bk)return;if(!confirm('Restaurer cette sauvegarde ('+bk.meta.type+') ?'))return;try{restoreFromBackupPayload(bk);state._settingsUpdatedAt=Date.now();saveState();toast('Sauvegarde restaurée');render();}catch(e){alert(e.message);}});
   v.querySelector('#saveLockSettings').onclick=()=>{if(!requireCan('settings.edit'))return;state.settings.lockAfterDays=Math.max(0,Math.round(n(v.querySelector('#setLockDays').value)));state.settings.referenceTimezoneOffset=Math.round(n(v.querySelector('#setTzOffset').value));state._settingsUpdatedAt=Date.now();saveState();toast('Enregistré');render();};
   v.querySelector('#lockMonthBtn').onclick=()=>{if(!requireCan('months.lock'))return;const m=v.querySelector('#lockMonthInput').value;if(!/^\d{4}-\d{2}$/.test(m)||isMonthLocked(m))return;if(!confirm('Clôturer '+monthLabel(m)+' ?'))return;state.settings.lockedMonths=[...state.settings.lockedMonths,m];state._settingsUpdatedAt=Date.now();saveState();render();};
   v.querySelectorAll('[data-unlock-month]').forEach(b=>b.onclick=()=>{if(!requireCan('months.lock'))return;if(!confirm('Rouvrir ?'))return;state.settings.lockedMonths=state.settings.lockedMonths.filter(x=>x!==b.dataset.unlockMonth);state._settingsUpdatedAt=Date.now();saveState();render();});
@@ -600,9 +949,11 @@ function renderParametres(v){
   v.querySelectorAll('[data-edit-dc]').forEach(b=>b.onclick=()=>{const dc=state.diverseCommissions.find(x=>x.id===b.dataset.editDc);if(!dc)return;dcId.value=dc.id;v.querySelector('#dcLabel').value=dc.label;v.querySelector('#dcType').value=dc.type;v.querySelector('#dcBase').value=dc.base;v.querySelector('#dcValue').value=dc.value;v.querySelector('#dcSign').value=dc.sign;v.querySelector('#dcMonth').value=dc.month||'';v.querySelector('#dcActive').checked=dc.active;dcSave.textContent='💾 Mettre à jour';dcCan.style.display='';});
   v.querySelectorAll('[data-toggle-dc]').forEach(b=>b.onclick=()=>{const dc=state.diverseCommissions.find(x=>x.id===b.dataset.toggleDc);if(dc){dc.active=!dc.active;dc._updatedAt=Date.now();saveState();render();}});
   v.querySelectorAll('[data-del-dc]').forEach(b=>b.onclick=()=>{if(!confirm('Supprimer ?'))return;const dc=state.diverseCommissions.find(x=>x.id===b.dataset.delDc);if(dc)markDeleted('diverseCommissions',dc.id);state.diverseCommissions=state.diverseCommissions.filter(x=>x.id!==b.dataset.delDc);saveState();render();});
-  v.querySelector('#addUser').onclick=()=>{if(!requireCan('users.edit'))return;const name=v.querySelector('#userName').value.trim(),role=v.querySelector('#userRole').value,pwd=v.querySelector('#userPin').value.trim();if(!name||pwd.length<4){alert('Nom obligatoire et mot de passe min 4 caractères.');return;}if(state.users.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('Existe déjà');return;}state.users.push({id:uid(),name,role,pinHash:hashPin(pwd),active:true,createdAt:new Date().toISOString(),_updatedAt:Date.now()});saveState();toast('Utilisateur créé');render();};
+  v.querySelector('#addUser').onclick=()=>{if(!requireCan('users.edit'))return;const name=v.querySelector('#userName').value.trim(),role=v.querySelector('#userRole').value,pwd=v.querySelector('#userPin').value.trim();if(!name||pwd.length<4){alert('Nom obligatoire et mot de passe min 4 caractères.');return;}if(state.users.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('Existe déjà');return;}state.users.push({id:uid(),name,role,pinHash:hashPin(pwd),active:true,createdAt:new Date().toISOString(),_updatedAt:Date.now(),customPerms:null});saveState();toast('Utilisateur créé');render();};
   v.querySelectorAll('[data-role-user]').forEach(sel=>sel.onchange=()=>{const usr=state.users.find(x=>x.id===sel.dataset.roleUser);if(!usr)return;if(usr.role==='admin'&&usr.active&&sel.value!=='admin'&&state.users.filter(x=>x.role==='admin'&&x.active).length<=1){alert('Garder au moins un admin actif.');render();return;}usr.role=sel.value;usr._updatedAt=Date.now();saveState();render();});
   v.querySelectorAll('[data-active-user]').forEach(ch=>ch.onchange=()=>{const usr=state.users.find(x=>x.id===ch.dataset.activeUser);if(!usr)return;if(!ch.checked&&usr.id===currentUser().id){alert('Impossible de se désactiver.');render();return;}usr.active=ch.checked;usr._updatedAt=Date.now();saveState();render();});
+  v.querySelectorAll('[data-save-perms]').forEach(b=>b.onclick=()=>{if(!requireCan('users.edit'))return;const usr=state.users.find(x=>x.id===b.dataset.savePerms);if(!usr)return;const checks=v.querySelectorAll('[data-u-perm="'+b.dataset.savePerms+'"]');const list=[];checks.forEach(c=>{if(c.checked)list.push(c.dataset.permKey);});usr.customPerms=list;usr._updatedAt=Date.now();logAudit('Permissions utilisateur',usr.name+' — '+list.length+' droit(s)');saveState();toast('Accès enregistrés pour '+usr.name);render();});
+  v.querySelectorAll('[data-reset-perms]').forEach(b=>b.onclick=()=>{if(!requireCan('users.edit'))return;const usr=state.users.find(x=>x.id===b.dataset.resetPerms);if(!usr)return;usr.customPerms=null;usr._updatedAt=Date.now();saveState();toast('Accès réinitialisés selon le rôle');render();});
   v.querySelectorAll('[data-reset-pin]').forEach(b=>b.onclick=()=>{const usr=state.users.find(x=>x.id===b.dataset.resetPin);if(!usr)return;const pwd=prompt('Nouveau mot de passe (min 4 car.) :','');if(pwd===null)return;if(String(pwd).trim().length<4){alert('Trop court.');return;}usr.pinHash=hashPin(String(pwd).trim());usr._updatedAt=Date.now();saveState();toast('Mot de passe changé');});
   v.querySelectorAll('[data-del-user]').forEach(b=>b.onclick=()=>{const usr=state.users.find(x=>x.id===b.dataset.delUser);if(!usr||usr.id===currentUser().id)return;if(usr.role==='admin'&&state.users.filter(x=>x.role==='admin'&&x.active&&x.id!==usr.id).length<1){alert('Garder un admin.');return;}if(!confirm('Supprimer ?'))return;markDeleted('users',usr.id);state.users=state.users.filter(x=>x.id!==usr.id);saveState();render();});
   v.querySelector('#exportJson').onclick=()=>download('sauvegarde-canal-'+refToday()+'.json',JSON.stringify(state,null,2));
@@ -612,7 +963,7 @@ function renderParametres(v){
   v.querySelector('#loadDemo').onclick=()=>{if(!confirm('Charger la démo ?'))return;loadDemo();saveState();render();};
   v.querySelector('#resetAll').onclick=()=>{if(!confirm('Tout effacer ?'))return;state=makeDefaultState();currentUserId='u_admin';sSet('local',LS_SESSION,currentUserId);sSet('session',SS_SESSION,null);saveState();render();};
 }
-(function initTheme(){const t=sGet('local','gestion_canal_theme');if(t==='light')document.body.classList.add('light');})();
+(function initTheme(){const t=sGet('local','gestion_canal_theme');if(t==='dark')document.body.classList.add('dark');})();
 render();
 startBackupScheduler();
 setTimeout(()=>{pullSync();},600);
