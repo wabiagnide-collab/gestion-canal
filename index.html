@@ -96,6 +96,7 @@ table.table{width:100%;border-collapse:collapse;font-size:13px}
 .alert-red{background:#fee2e2;color:#991b1b;border-left:4px solid #dc2626}
 .alert-orange{background:#ffedd5;color:#9a3412;border-left:4px solid #f59e0b}
 .lock-banner{background:#fef3c7;border:1px solid #fcd34d;color:#78350f;padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:12px;font-weight:700}
+.unlock-banner{background:#dcfce7;border:1px solid #86efac;color:#166534;padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:12px;font-weight:700}
 .roum-row{display:grid;grid-template-columns:minmax(160px,1.1fr) 130px minmax(160px,1.3fr);gap:8px;align-items:center;margin-bottom:6px}
 .perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-top:6px}
 .perm-item{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
@@ -117,7 +118,7 @@ const LS_SESSION='gestion_canal_session_uid';
 const SS_SESSION='gestion_canal_session_uid';
 
 const DEFAULT_PARTNER_NAMES=["BLA A DROITE","MEBIAME","SAMBALE","EPI","GAYE OWENDO","GAF POUBELLE","BESTIEUX 1","BESTIEUX 2","AWOUNDOU","MOUSSA","AKIM NATION","TIDIANE","SAWAB","ZARE/DJIDE","HERVE","FROMAGER","MIRIS"];
-const DEFAULT_SETTINGS={grossisteCanal:4.16,grossisteCanalbox:3,defaultPartnerCanal:3,defaultPartnerCanalbox:2,initialCanal:0,initialCanalbox:0,lowBalanceThreshold:0,unpaidAlertDays:3,lockAfterDays:2,referenceTimezoneOffset:60,lockedMonths:[],currency:{symbol:'FCFA',position:'after',separator:' ',decimals:0,decimalSeparator:',',secondaryEnabled:false,secondarySymbol:'CAD',secondaryRate:0.0022}};
+const DEFAULT_SETTINGS={grossisteCanal:4.16,grossisteCanalbox:3,defaultPartnerCanal:3,defaultPartnerCanalbox:2,initialCanal:0,initialCanalbox:0,lowBalanceThreshold:0,unpaidAlertDays:3,lockAfterDays:2,lockAfterHours:48,referenceTimezoneOffset:60,lockedMonths:[],dateUnlocks:[],currency:{symbol:'FCFA',position:'after',separator:' ',decimals:0,decimalSeparator:',',secondaryEnabled:false,secondarySymbol:'CAD',secondaryRate:0.0022}};
 const ROLE_LABELS={admin:'Administrateur',manager:'Gérant',viewer:'Lecture seule'};
 
 const ALL_PERMS=[
@@ -216,7 +217,7 @@ function defaultRoulementRow(date){
   return {
     id:'r_'+date,date,
     canalMachine:0,canalboxMachine:0,myPos:0,agregateur:0,flashAirtel:0,flashLibertis:0,espece:0,autre1:0,autre2:0,autre3:0,
-    comments:{canalMachine:'',canalboxMachine:'',myPos:'',agregateur:'',flashAirtel:'',flashLibertis:'',espece:'',autre1:'',autre2:'',autre3:'',total:'',aRemb1:'',aRemb2:'',aRemb3:'',aRemb4:'',aRemb5:'',phoneLibertis:'',phoneAirtel:''},
+    comments:{canalMachine:'',canalboxMachine:'',myPos:'',agregateur:'',flashAirtel:'',flashLibertis:'',espece:'',autre1:'',autre2:'',autre3:'',total:''},
     aRembourser:[
       {label:'A REMBOURSER 1',amount:0,comment:''},
       {label:'A REMBOURSER 2',amount:0,comment:''},
@@ -263,7 +264,9 @@ function normalizeRoulementRow(x){
 }
 function normalizeState(data){
   const def=makeDefaultState();const rs=data.settings||{};const cur=rs.currency||{};
-  const settings={grossisteCanal:numOr(rs.grossisteCanal,4.16),grossisteCanalbox:numOr(rs.grossisteCanalbox,3),defaultPartnerCanal:numOr(rs.defaultPartnerCanal,3),defaultPartnerCanalbox:numOr(rs.defaultPartnerCanalbox,2),initialCanal:numOr(rs.initialCanal,0),initialCanalbox:numOr(rs.initialCanalbox,0),lowBalanceThreshold:numOr(rs.lowBalanceThreshold,0),unpaidAlertDays:numOr(rs.unpaidAlertDays,3),lockAfterDays:numOr(rs.lockAfterDays,2),referenceTimezoneOffset:numOr(rs.referenceTimezoneOffset,60),lockedMonths:Array.isArray(rs.lockedMonths)?rs.lockedMonths.filter(x=>/^\d{4}-\d{2}$/.test(x)):[],currency:{symbol:cur.symbol!==undefined?String(cur.symbol):'FCFA',position:cur.position==='before'?'before':'after',separator:cur.separator!==undefined?String(cur.separator):' ',decimals:Math.max(0,Math.min(4,numOr(cur.decimals,0))),decimalSeparator:cur.decimalSeparator!==undefined?String(cur.decimalSeparator):',',secondaryEnabled:!!cur.secondaryEnabled,secondarySymbol:cur.secondarySymbol!==undefined?String(cur.secondarySymbol):'CAD',secondaryRate:numOr(cur.secondaryRate,0.0022)}};
+  const lockHours=numOr(rs.lockAfterHours, numOr(rs.lockAfterDays,2)*24);
+  const dateUnlocks=Array.isArray(rs.dateUnlocks)?rs.dateUnlocks.filter(x=>x&&x.date).map(x=>({id:String(x.id||uid()),date:String(x.date).slice(0,10),userId:String(x.userId||'role:manager'),note:String(x.note||''),grantedBy:String(x.grantedBy||''),grantedAt:String(x.grantedAt||new Date().toISOString())})):[];
+  const settings={grossisteCanal:numOr(rs.grossisteCanal,4.16),grossisteCanalbox:numOr(rs.grossisteCanalbox,3),defaultPartnerCanal:numOr(rs.defaultPartnerCanal,3),defaultPartnerCanalbox:numOr(rs.defaultPartnerCanalbox,2),initialCanal:numOr(rs.initialCanal,0),initialCanalbox:numOr(rs.initialCanalbox,0),lowBalanceThreshold:numOr(rs.lowBalanceThreshold,0),unpaidAlertDays:numOr(rs.unpaidAlertDays,3),lockAfterDays:Math.max(0,lockHours/24),lockAfterHours:Math.max(0,lockHours),referenceTimezoneOffset:numOr(rs.referenceTimezoneOffset,60),lockedMonths:Array.isArray(rs.lockedMonths)?rs.lockedMonths.filter(x=>/^\d{4}-\d{2}$/.test(x)):[],dateUnlocks:dateUnlocks,currency:{symbol:cur.symbol!==undefined?String(cur.symbol):'FCFA',position:cur.position==='before'?'before':'after',separator:cur.separator!==undefined?String(cur.separator):' ',decimals:Math.max(0,Math.min(4,numOr(cur.decimals,0))),decimalSeparator:cur.decimalSeparator!==undefined?String(cur.decimalSeparator):',',secondaryEnabled:!!cur.secondaryEnabled,secondarySymbol:cur.secondarySymbol!==undefined?String(cur.secondarySymbol):'CAD',secondaryRate:numOr(cur.secondaryRate,0.0022)}};
   const rc=data.roulementConfig||{};
   const roulementConfig={
     fondAlloue:numOr(rc.fondAlloue,2000000),
@@ -331,7 +334,7 @@ function runBackup(mode,auto){
   const p=computeBackupPayload(mode);
   vault.push(p);if(vault.length>Math.max(1,backupCfg.keepMax||10))vault=vault.slice(-backupCfg.keepMax);saveVault();
   if(backupCfg.autoDownload||!auto)download('backup-'+mode+'-'+todayStr()+'-'+Date.now()+'.json',JSON.stringify(p,null,2),'application/json');
-  if(currentUser())logAudit('Sauvegarde',mode);
+  if(currentUser())logAudit('Sauvegarde',mode+' ('+(p.data.counts?JSON.stringify(p.data.counts):'')+')');
   saveState();
   toast(auto?'Sauvegarde auto ('+mode+')':'Sauvegarde '+mode+' effectuée');
   if(ui.tab==='parametres')render();
@@ -426,7 +429,14 @@ async function pullSync(){
 function currentUser(){if(!currentUserId)return null;return state.users.find(u=>u.id===currentUserId&&u.active)||null;}
 function can(p){
   const u=currentUser();if(!u)return false;
-  if(Array.isArray(u.customPerms))return u.customPerms.includes(p);
+  if(Array.isArray(u.customPerms)){
+    if(u.customPerms.includes(p))return true;
+    // Migration de sécurité : si des accès personnalisés avaient été enregistrés avant l'ajout du Roulement
+    if((p==='roulement.view'||p==='roulement.edit') && u.role==='manager' && !u.customPerms.some(k=>String(k).startsWith('roulement.'))){
+      return true;
+    }
+    return false;
+  }
   return (PERMS[p]||[]).includes(u.role);
 }
 function requireCan(p){if(can(p))return true;toast('Accès refusé');return false;}
@@ -435,9 +445,55 @@ function toast(m){const t=document.getElementById('toast');if(!t)return;t.textCo
 function partnerById(id){return state.partners.find(p=>p.id===id);}
 function ratesFor(pid){const p=partnerById(pid);return {c:p?Number(p.rateCanal)||0:Number(state.settings.defaultPartnerCanal)||0,cb:p?Number(p.rateCanalbox)||0:Number(state.settings.defaultPartnerCanalbox)||0};}
 function isMonthLocked(m){return (state.settings.lockedMonths||[]).includes(m);}
-function isDateLocked(d){if(isMonthLocked(String(d).slice(0,7)))return true;const days=numOr(state.settings.lockAfterDays,0);return days>0&&d<refDateMinus(days);}
-function canEditDate(d){const u=currentUser();if(!u)return false;if(u.role==='admin')return true;return !isDateLocked(d);}
-function lockReason(d){if(isMonthLocked(String(d).slice(0,7)))return 'Mois '+monthLabel(String(d).slice(0,7))+' clôturé';const days=numOr(state.settings.lockAfterDays,0);return days>0&&d<refDateMinus(days)?'Verrouillé après '+days+' jour(s)':'';}
+function dateStartRefTs(dateStr){
+  const [y,m,d]=String(dateStr).split('-').map(Number);
+  const off=numOr(state.settings.referenceTimezoneOffset,60);
+  return Date.UTC(y, m-1, d, 0, 0, 0) - off*60000;
+}
+function isDateLocked(dateStr){
+  if(isMonthLocked(String(dateStr).slice(0,7)))return true;
+  const hours=numOr(state.settings.lockAfterHours, numOr(state.settings.lockAfterDays,2)*24);
+  if(hours<=0)return false;
+  return (Date.now() - dateStartRefTs(dateStr)) > hours*3600*1000;
+}
+function hasDateUnlock(dateStr, user){
+  u=user||currentUser(); if(!u)return false;
+  const list=state.settings.dateUnlocks||[];
+  return list.some(x=>x.date===dateStr && (x.userId===u.id || x.userId==='all' || (x.userId==='role:manager' && u.role==='manager')));
+}
+function canEditDate(dateStr){
+  const u=currentUser();if(!u)return false;
+  if(u.role==='admin')return true;
+  if(hasDateUnlock(dateStr,u))return true;
+  return !isDateLocked(dateStr);
+}
+function lockReason(dateStr){
+  if(isMonthLocked(String(dateStr).slice(0,7)))return 'Mois '+monthLabel(String(dateStr).slice(0,7))+' clôturé';
+  const hours=numOr(state.settings.lockAfterHours, numOr(state.settings.lockAfterDays,2)*24);
+  return hours>0?'Verrouillé après '+hours+'h (délai dépassé)':'';
+}
+function grantDateUnlock(dateStr, userId, note){
+  if(!currentUser()||currentUser().role!=='admin')return;
+  if(!Array.isArray(state.settings.dateUnlocks))state.settings.dateUnlocks=[];
+  const exists=state.settings.dateUnlocks.find(x=>x.date===dateStr && x.userId===userId);
+  if(exists){exists.note=note||exists.note;exists.grantedAt=new Date().toISOString();}
+  else state.settings.dateUnlocks.push({id:uid(),date:dateStr,userId:userId||'role:manager',note:note||'',grantedBy:currentUser().name,grantedAt:new Date().toISOString()});
+  state._settingsUpdatedAt=Date.now();
+  logAudit('Autorisation date',fmtDay(dateStr)+' → '+(userId==='all'?'Tous':userId==='role:manager'?'Gérant':(state.users.find(u=>u.id===userId)?.name||userId)));
+  saveState();
+  toast('Autorisation accordée pour le '+fmtDay(dateStr));
+  render();
+}
+function revokeDateUnlock(id){
+  if(!currentUser()||currentUser().role!=='admin')return;
+  const item=(state.settings.dateUnlocks||[]).find(x=>x.id===id);
+  state.settings.dateUnlocks=(state.settings.dateUnlocks||[]).filter(x=>x.id!==id);
+  state._settingsUpdatedAt=Date.now();
+  if(item)logAudit('Révocation autorisation date',fmtDay(item.date));
+  saveState();
+  toast('Autorisation retirée');
+  render();
+}
 
 function computeDiverse(st,m){st.diverseLines=[];st.diverseTotal=0;(state.diverseCommissions||[]).forEach(dc=>{if(!dc.active||(dc.month&&dc.month!==m))return;let b=0;switch(dc.base){case'salesC':b=st.salesC;break;case'salesCB':b=st.salesCB;break;case'salesTotal':b=st.salesC+st.salesCB;break;case'rechargeC':b=st.rechargePaidC;break;case'rechargeCB':b=st.rechargePaidCB;break;case'rechargeTotal':b=st.rechargePaidC+st.rechargePaidCB;break;}let a=dc.type==='percent'?b*(Number(dc.value)||0)/100:(Number(dc.value)||0);if(dc.sign==='-')a=-a;st.diverseTotal+=a;st.diverseLines.push({label:dc.label||'Divers',amount:a});});}
 function monthStats(m){
@@ -501,9 +557,7 @@ function computeRoulementTotals(row){
   const totalFond=fondAlloue+etatDuFond;
   return {actifs,creance,totalActif,totalPassif,actifNet,fondAlloue,etatDuFond,totalFond};
 }
-function getRoulementByDate(dateStr){
-  return state.roulements.find(r=>r.date===dateStr);
-}
+function getRoulementByDate(dateStr){return state.roulements.find(r=>r.date===dateStr);}
 
 /* RENDU */
 function render(){
@@ -512,7 +566,7 @@ function render(){
   const allowed=TABS.filter(t=>can(t.perm));
   if(!allowed.length){app.innerHTML='<div class="section"><h2>Accès insuffisant</h2></div>';return;}
   if(!allowed.some(t=>t.id===ui.tab))ui.tab=allowed[0].id;
-  app.innerHTML=`<header class="topbar"><div class="brand"><div class="ent-logo">INTEGRALE SOLUTION</div><div><h1>Gestion Sous-Compte Canal+ / CanalBox</h1><p>Ventes · Recharges · Roulement / Trésorerie · Cloud</p></div></div><div class="top-right"><span id="cloudStatus" class="cloud-pill">☁️ Cloud</span><button class="btn btn-sm" id="syncNowBtn">🔄</button><button class="btn btn-sm" id="quickBackupBtn">💾</button><span class="user-chip">👤 ${esc(u.name)} <span class="role-badge">${esc(ROLE_LABELS[u.role])}</span></span><button class="btn btn-sm" id="themeBtn">🌙</button><button class="btn btn-sm" id="logoutBtn">Déconnexion</button></div></header><nav class="tabs">${allowed.map(t=>`<button class="tab-btn ${ui.tab===t.id?'active':''}" data-tab="${t.id}">${t.label}</button>`).join('')}</nav><main id="view"></main><footer>${APP_NAME} — Gestion Sous-Compte Canal+ / CanalBox · Sauvegarde locale + Cloud · Fuseau Gabon UTC+1</footer>`;
+  app.innerHTML=`<header class="topbar"><div class="brand"><div class="ent-logo">INTEGRALE SOLUTION</div><div><h1>Gestion Sous-Compte Canal+ / CanalBox</h1><p>Ventes · Recharges · Roulement / Trésorerie · Cloud</p></div></div><div class="top-right"><span id="cloudStatus" class="cloud-pill">☁️ Cloud</span><button class="btn btn-sm" id="syncNowBtn">🔄</button><button class="btn btn-sm" id="quickBackupBtn">💾</button><span class="user-chip">👤 ${esc(u.name)} <span class="role-badge">${esc(ROLE_LABELS[u.role])}</span></span><button class="btn btn-sm" id="themeBtn">🌙</button><button class="btn btn-sm" id="logoutBtn">Déconnexion</button></div></header><nav class="tabs">${allowed.map(t=>`<button class="tab-btn ${ui.tab===t.id?'active':''}" data-tab="${t.id}">${t.label}</button>`).join('')}</nav><main id="view"></main><footer>${APP_NAME} — Gestion Sous-Compte Canal+ / CanalBox · Gèle 48h · Autorisations Admin par date · Cloud</footer>`;
   app.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{ui.tab=b.dataset.tab;render();});
   app.querySelector('#logoutBtn').onclick=()=>{logAudit('Déconnexion','');saveState();currentUserId=null;sSet('local',LS_SESSION,null);sSet('session',SS_SESSION,null);render();};
   app.querySelector('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');sSet('local','gestion_canal_theme',document.body.classList.contains('dark')?'dark':'light');};
@@ -567,8 +621,9 @@ function upsertSale(date,pid,canal,canalbox,note){
 }
 function statusBadgeFor(s,t){const st=t==='canal'?s.settledCanal:s.settledCanalbox,at=t==='canal'?s.settledCanalAt:s.settledCanalboxAt,amt=t==='canal'?(Number(s.canal)||0):(Number(s.canalbox)||0);if(amt<=0)return '<span class="badge">—</span>';return st?`<span class="badge green">✅ Payé</span>${at?`<div class="small">${esc(fmtDateTime(at))}</div>`:''}`:'<span class="badge">⏳ En attente</span>';}
 function toggleBtnFor(s,t){if(!can('sales.validate'))return '';const amt=t==='canal'?(Number(s.canal)||0):(Number(s.canalbox)||0);if(amt<=0)return '';const st=t==='canal'?s.settledCanal:s.settledCanalbox,attr=t==='canal'?'data-toggle-canal':'data-toggle-canalbox';return st?`<button class="btn btn-sm" ${attr}="${esc(s.id)}">↩️ Annuler</button>`:`<button class="btn btn-sm btn-cyan" ${attr}="${esc(s.id)}">✅ Valider</button>`;}
+
 function renderSaisie(v){
-  const date=ui.saisieDate||refToday(),m=date.slice(0,7),yest=refDateMinus(1),ed=can('saisie.edit'),locked=!canEditDate(date),lm=locked?lockReason(date):'',ds=state.sales.filter(s=>s.date===date),map=new Map();
+  const date=ui.saisieDate||refToday(),m=date.slice(0,7),yest=refDateMinus(1),ed=can('saisie.edit'),locked=!canEditDate(date),lm=locked?lockReason(date):'',unlockedForUser=hasDateUnlock(date),ds=state.sales.filter(s=>s.date===date),map=new Map();
   ds.forEach(s=>{const c=map.get(s.partnerId)||{canal:0,canalbox:0};c.canal+=Number(s.canal)||0;c.canalbox+=Number(s.canalbox)||0;map.set(s.partnerId,c);});
   const dt=ds.reduce((a,s)=>({c:a.c+(Number(s.canal)||0),cb:a.cb+(Number(s.canalbox)||0),sc:a.sc+(s.settledCanal?(Number(s.canal)||0):0),scb:a.scb+(s.settledCanalbox?(Number(s.canalbox)||0):0),pc:a.pc+(!s.settledCanal?(Number(s.canal)||0):0),pcb:a.pcb+(!s.settledCanalbox?(Number(s.canalbox)||0):0)}),{c:0,cb:0,sc:0,scb:0,pc:0,pcb:0});
   const pC=ds.filter(s=>!s.settledCanal&&(Number(s.canal)||0)>0).length,pCB=ds.filter(s=>!s.settledCanalbox&&(Number(s.canalbox)||0)>0).length,pAny=ds.filter(s=>((!s.settledCanal&&(Number(s.canal)||0)>0)||(!s.settledCanalbox&&(Number(s.canalbox)||0)>0))).length;
@@ -579,13 +634,22 @@ function renderSaisie(v){
   rec=rec.sort((a,b)=>{const d=String(b.date).localeCompare(String(a.date));if(d)return d;const pa=partnerById(a.partnerId),pb=partnerById(b.partnerId);return String(pa?pa.name:'').localeCompare(String(pb?pb.name:''));}).slice(0,120);
   const recRows=rec.length?rec.map(s=>{const p=partnerById(s.partnerId),c=Number(s.canal)||0,cb=Number(s.canalbox)||0;return `<tr><td>${esc(fmtDay(s.date))}</td><td>${p?esc(p.name):'<span class="badge red">Supprimé</span>'}</td><td>${fmtMoney(c)}</td><td>${fmtMoney(cb)}</td><td><strong>${fmtMoney(c+cb)}</strong></td><td>${statusBadgeFor(s,'canal')}${toggleBtnFor(s,'canal')?'<div style="margin-top:4px">'+toggleBtnFor(s,'canal')+'</div>':''}</td><td>${statusBadgeFor(s,'canalbox')}${toggleBtnFor(s,'canalbox')?'<div style="margin-top:4px">'+toggleBtnFor(s,'canalbox')+'</div>':''}</td><td>${can('sales.delete')?`<button class="btn btn-sm btn-danger" data-del-sale="${esc(s.id)}">Suppr.</button>`:''}</td></tr>`;}).join(''):`<tr><td colspan="8" class="small">Aucune vente.</td></tr>`;
   let waHtml='';if(ui.waPreview&&ui.waPreview.length){waHtml=`<div class="table-wrap" style="margin-top:8px"><table class="table"><thead><tr><th>Ligne</th><th>Partenaire</th><th>C+</th><th>CB</th><th>Statut</th></tr></thead><tbody>${ui.waPreview.map(r=>`<tr><td class="small" style="white-space:normal;max-width:260px">${esc(r.line)}</td><td>${r.partner?`<strong>${esc(r.partner.name)}</strong>`:'<span class="badge red">Non reconnu</span>'}</td><td>${fmtMoney(r.canal)}</td><td>${fmtMoney(r.canalbox)}</td><td>${r.partner?'<span class="badge green">OK</span>':'<span class="badge red">À corriger</span>'}</td></tr>`).join('')}</tbody></table></div>`;}
-  v.innerHTML=`<div class="section"><h2>✍️ Saisie des ventes journalières</h2><div class="controls"><div class="field"><label>Date de la vente</label><input type="date" id="saisieDate" class="input" value="${date}"></div><button class="btn btn-sm" data-quick-date="${refToday()}">Aujourd'hui</button><button class="btn btn-sm" data-quick-date="${yest}">Hier</button><span class="badge cyan">${esc(monthLabel(m))}</span>${ed&&!locked?`<button class="btn btn-sm" id="dupYesterday">📋 Charger hier</button>`:''}${can('sales.validate')&&pC?`<button class="btn btn-sm btn-cyan" id="settleDayCanal">✅ Solder C+ (${pC})</button>`:''}${can('sales.validate')&&pCB?`<button class="btn btn-sm btn-cyan" id="settleDayCanalbox">✅ Solder CB (${pCB})</button>`:''}${can('sales.validate')&&pAny?`<button class="btn btn-sm" id="settleDayAll">✅ Solder tout (${pAny})</button>`:''}</div>${locked?`<div class="lock-banner">🔒 ${esc(lm)} — Lecture seule.</div>`:''}${ed&&!locked?`<details style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:700;padding:6px 0;color:var(--gold)">📱 Import rapide WhatsApp</summary><div class="warn-box" style="margin-top:8px">Collez une ligne par partenaire : <strong>Moussa C+ 16000 CB 100000</strong>.</div><div class="field" style="margin-top:8px"><label>Date cible</label><input type="date" id="waDate" class="input" value="${ui.waDate||date}" style="width:180px"></div><div class="field" style="margin-top:8px"><label>Message</label><textarea id="waText" class="input" rows="4" placeholder="Moussa C+ 16000 CB 100000">${esc(ui.waText)}</textarea></div><div class="flex" style="margin-top:8px"><button class="btn btn-cyan" id="waAnalyze">🔍 Analyser</button><button class="btn btn-primary" id="waApply" ${ui.waPreview?'':'disabled'}>💾 Appliquer</button></div>${waHtml}</details>`:''}<div class="cards" style="margin-bottom:12px">${cardHtml('✅','Payé C+ (jour)',fmtMoney(dt.sc),'Ventes C+ : '+fmtMoney(dt.c),'green')}${cardHtml('⏳','Attente C+ (jour)',fmtMoney(dt.pc),'À valider','orange')}${cardHtml('✅','Payé CB (jour)',fmtMoney(dt.scb),'Ventes CB : '+fmtMoney(dt.cb),'green')}${cardHtml('⏳','Attente CB (jour)',fmtMoney(dt.pcb),'À valider','orange')}</div><div class="warn-box" style="margin-bottom:12px">Saisis les ventes puis enregistre. Validation séparée <strong>Canal+</strong> / <strong>CanalBox</strong>.</div>${state.partners.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Partenaire</th><th>Vente Canal+</th><th>Vente CanalBox</th><th>Statut C+</th><th>Statut CB</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total journée</td><td id="saisieTotalC">0</td><td id="saisieTotalCB">0</td><td></td><td></td></tr></tfoot></table></div>${ed&&!locked?`<div class="flex" style="margin-top:12px"><button class="btn btn-primary" id="saveSaisie">💾 Enregistrer la journée</button><span class="small">Total : <strong id="saisieTotal">0</strong></span></div>`:'<p class="small">Lecture seule.</p>'}`:'<p class="small">Aucun partenaire.</p>'}</div>
+  const isAdmin=currentUser()&&currentUser().role==='admin';
+  const unlockBtnHtml=isAdmin?`<button class="btn btn-sm btn-primary" id="adminUnlockDate">🔓 Autoriser le gérant pour cette date</button>`:'';
+  v.innerHTML=`<div class="section"><h2>✍️ Saisie des ventes journalières</h2><div class="controls"><div class="field"><label>Date de la vente</label><input type="date" id="saisieDate" class="input" value="${date}"></div><button class="btn btn-sm" data-quick-date="${refToday()}">Aujourd'hui</button><button class="btn btn-sm" data-quick-date="${yest}">Hier</button><span class="badge cyan">${esc(monthLabel(m))}</span>${ed&&!locked?`<button class="btn btn-sm" id="dupYesterday">📋 Charger hier</button>`:''}${can('sales.validate')&&pC?`<button class="btn btn-sm btn-cyan" id="settleDayCanal">✅ Solder C+ (${pC})</button>`:''}${can('sales.validate')&&pCB?`<button class="btn btn-sm btn-cyan" id="settleDayCanalbox">✅ Solder CB (${pCB})</button>`:''}${can('sales.validate')&&pAny?`<button class="btn btn-sm" id="settleDayAll">✅ Solder tout (${pAny})</button>`:''}${unlockBtnHtml}</div>
+  ${unlockedForUser?`<div class="unlock-banner">🔓 Cette date a été déverrouillée par l’administrateur pour vous.</div>`:''}
+  ${locked?`<div class="lock-banner">🔒 ${esc(lm)} — Lecture seule pour le gérant. L’administrateur peut autoriser cette date avec le bouton ci-dessus.</div>`:''}
+  ${ed&&!locked?`<details style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:700;padding:6px 0;color:var(--gold)">📱 Import rapide WhatsApp</summary><div class="warn-box" style="margin-top:8px">Collez une ligne par partenaire : <strong>Moussa C+ 16000 CB 100000</strong>.</div><div class="field" style="margin-top:8px"><label>Date cible</label><input type="date" id="waDate" class="input" value="${ui.waDate||date}" style="width:180px"></div><div class="field" style="margin-top:8px"><label>Message</label><textarea id="waText" class="input" rows="4" placeholder="Moussa C+ 16000 CB 100000">${esc(ui.waText)}</textarea></div><div class="flex" style="margin-top:8px"><button class="btn btn-cyan" id="waAnalyze">🔍 Analyser</button><button class="btn btn-primary" id="waApply" ${ui.waPreview?'':'disabled'}>💾 Appliquer</button></div>${waHtml}</details>`:''}
+  <div class="cards" style="margin-bottom:12px">${cardHtml('✅','Payé C+ (jour)',fmtMoney(dt.sc),'Ventes C+ : '+fmtMoney(dt.c),'green')}${cardHtml('⏳','Attente C+ (jour)',fmtMoney(dt.pc),'À valider','orange')}${cardHtml('✅','Payé CB (jour)',fmtMoney(dt.scb),'Ventes CB : '+fmtMoney(dt.cb),'green')}${cardHtml('⏳','Attente CB (jour)',fmtMoney(dt.pcb),'À valider','orange')}</div>
+  <div class="warn-box" style="margin-bottom:12px">Saisis les ventes puis enregistre. Validation séparée <strong>Canal+</strong> / <strong>CanalBox</strong>. Gèle après 48h (paramétrable).</div>
+  ${state.partners.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Partenaire</th><th>Vente Canal+</th><th>Vente CanalBox</th><th>Statut C+</th><th>Statut CB</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total journée</td><td id="saisieTotalC">0</td><td id="saisieTotalCB">0</td><td></td><td></td></tr></tfoot></table></div>${ed&&!locked?`<div class="flex" style="margin-top:12px"><button class="btn btn-primary" id="saveSaisie">💾 Enregistrer la journée</button><span class="small">Total : <strong id="saisieTotal">0</strong></span></div>`:'<p class="small">Lecture seule.</p>'}`:'<p class="small">Aucun partenaire.</p>'}</div>
   <div class="section"><h2>📋 Ventes enregistrées — ${esc(monthLabel(m))}</h2><div class="controls"><div class="field"><label>Filtre</label><select id="listFilter" class="input"><option value="all" ${ui.filter==='all'?'selected':''}>Toutes</option><option value="unpaidC" ${ui.filter==='unpaidC'?'selected':''}>C+ non payé</option><option value="unpaidCB" ${ui.filter==='unpaidCB'?'selected':''}>CB non payé</option><option value="unpaidAny" ${ui.filter==='unpaidAny'?'selected':''}>Non payé (C+ ou CB)</option><option value="paidAll" ${ui.filter==='paidAll'?'selected':''}>Entièrement payé</option></select></div><div class="field"><label>Rechercher</label><input id="listSearch" class="input" value="${esc(ui.search)}" placeholder="Nom..."></div></div><div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Partenaire</th><th>Canal+</th><th>CanalBox</th><th>Total</th><th>Statut C+</th><th>Statut CB</th><th></th></tr></thead><tbody>${recRows}</tbody></table></div></div>`;
   v.querySelector('#saisieDate').onchange=e=>{ui.saisieDate=e.target.value||refToday();render();};
   v.querySelectorAll('[data-quick-date]').forEach(b=>b.onclick=()=>{ui.saisieDate=b.dataset.quickDate;render();});
+  if(v.querySelector('#adminUnlockDate'))v.querySelector('#adminUnlockDate').onclick=()=>{grantDateUnlock(date,'role:manager','Déverrouillage depuis Saisie');};
   const upd=()=>{let tc=0,tcb=0;v.querySelectorAll('.in-canal').forEach(i=>tc+=n(i.value));v.querySelectorAll('.in-canalbox').forEach(i=>tcb+=n(i.value));if(v.querySelector('#saisieTotalC'))v.querySelector('#saisieTotalC').textContent=fmtMoney(tc);if(v.querySelector('#saisieTotalCB'))v.querySelector('#saisieTotalCB').textContent=fmtMoney(tcb);if(v.querySelector('#saisieTotal'))v.querySelector('#saisieTotal').textContent=fmtMoney(tc+tcb);};
   v.querySelectorAll('.in-canal,.in-canalbox').forEach(i=>i.addEventListener('input',upd));upd();
-  if(v.querySelector('#saveSaisie'))v.querySelector('#saveSaisie').onclick=()=>{if(!requireCan('saisie.edit'))return;if(isDateLocked(date)&&currentUser().role!=='admin'){alert('Journée verrouillée.');return;}v.querySelectorAll('tr[data-pid]').forEach(r=>upsertSale(date,r.dataset.pid,Math.max(0,n(r.querySelector('.in-canal').value)),Math.max(0,n(r.querySelector('.in-canalbox').value))));saveState();toast('Journée enregistrée');render();};
+  if(v.querySelector('#saveSaisie'))v.querySelector('#saveSaisie').onclick=()=>{if(!requireCan('saisie.edit'))return;if(isDateLocked(date)&&currentUser().role!=='admin'&&!hasDateUnlock(date)){alert('Journée verrouillée.');return;}v.querySelectorAll('tr[data-pid]').forEach(r=>upsertSale(date,r.dataset.pid,Math.max(0,n(r.querySelector('.in-canal').value)),Math.max(0,n(r.querySelector('.in-canalbox').value))));saveState();toast('Journée enregistrée');render();};
   if(v.querySelector('#dupYesterday'))v.querySelector('#dupYesterday').onclick=()=>{const pr=state.sales.filter(s=>s.date===yest);if(!pr.length){toast('Aucune vente hier');return;}if(!confirm('Charger les montants d’hier ?'))return;const pm=new Map();pr.forEach(s=>{const c=pm.get(s.partnerId)||{canal:0,canalbox:0};c.canal+=Number(s.canal)||0;c.canalbox+=Number(s.canalbox)||0;pm.set(s.partnerId,c);});v.querySelectorAll('tr[data-pid]').forEach(r=>{const ex=pm.get(r.dataset.pid)||{canal:0,canalbox:0};r.querySelector('.in-canal').value=ex.canal||'';r.querySelector('.in-canalbox').value=ex.canalbox||'';});upd();};
   const settle=t=>{if(!requireCan('sales.validate'))return;let cnt=0,now=new Date().toISOString();state.sales.filter(s=>s.date===date).forEach(s=>{const c=Number(s.canal)||0,cb=Number(s.canalbox)||0;if((t==='canal'||t==='all')&&!s.settledCanal&&c>0){s.settledCanal=true;s.settledCanalAt=now;s._settledCanalUpdatedAt=Date.now();s._updatedAt=Date.now();cnt++;}if((t==='canalbox'||t==='all')&&!s.settledCanalbox&&cb>0){s.settledCanalbox=true;s.settledCanalboxAt=now;s._settledCanalboxUpdatedAt=Date.now();s._updatedAt=Date.now();cnt++;}});if(!cnt){toast('Rien à solder');return;}logAudit('Validation journée',t+' — '+date);saveState();toast('Journée soldée');render();};
   if(v.querySelector('#settleDayCanal'))v.querySelector('#settleDayCanal').onclick=()=>{if(confirm('Valider tous les paiements C+ du '+fmtDay(date)+' ?'))settle('canal');};
@@ -593,7 +657,7 @@ function renderSaisie(v){
   if(v.querySelector('#settleDayAll'))v.querySelector('#settleDayAll').onclick=()=>{if(confirm('Valider tous les paiements C+ et CB du '+fmtDay(date)+' ?'))settle('all');};
   v.querySelectorAll('[data-toggle-canal]').forEach(b=>b.onclick=()=>{if(!requireCan('sales.validate'))return;const s=state.sales.find(x=>x.id===b.dataset.toggleCanal);if(!s)return;s.settledCanal=!s.settledCanal;s.settledCanalAt=s.settledCanal?new Date().toISOString():null;s._settledCanalUpdatedAt=Date.now();s._updatedAt=Date.now();logAudit('Validation C+',s.date);saveState();render();});
   v.querySelectorAll('[data-toggle-canalbox]').forEach(b=>b.onclick=()=>{if(!requireCan('sales.validate'))return;const s=state.sales.find(x=>x.id===b.dataset.toggleCanalbox);if(!s)return;s.settledCanalbox=!s.settledCanalbox;s.settledCanalboxAt=s.settledCanalbox?new Date().toISOString():null;s._settledCanalboxUpdatedAt=Date.now();s._updatedAt=Date.now();logAudit('Validation CB',s.date);saveState();render();});
-  v.querySelectorAll('[data-del-sale]').forEach(b=>b.onclick=()=>{if(!requireCan('sales.delete'))return;if(!confirm('Supprimer cette vente ?'))return;const s=state.sales.find(x=>x.id===b.dataset.delSale);if(s&&isDateLocked(s.date)&&currentUser().role!=='admin'){alert('Vente verrouillée.');return;}if(s)markDeleted('sales',s.id);state.sales=state.sales.filter(x=>x.id!==b.dataset.delSale);logAudit('Suppression vente',s?s.date:'');saveState();render();});
+  v.querySelectorAll('[data-del-sale]').forEach(b=>b.onclick=()=>{if(!requireCan('sales.delete'))return;if(!confirm('Supprimer cette vente ?'))return;const s=state.sales.find(x=>x.id===b.dataset.delSale);if(s&&isDateLocked(s.date)&&currentUser().role!=='admin'&&!hasDateUnlock(s.date)){alert('Vente verrouillée.');return;}if(s)markDeleted('sales',s.id);state.sales=state.sales.filter(x=>x.id!==b.dataset.delSale);logAudit('Suppression vente',s?s.date:'');saveState();render();});
   if(v.querySelector('#listFilter'))v.querySelector('#listFilter').onchange=e=>{ui.filter=e.target.value;render();};
   if(v.querySelector('#listSearch'))v.querySelector('#listSearch').oninput=e=>{ui.search=e.target.value;const p=e.target.selectionStart;render();const el=document.querySelector('#listSearch');if(el){el.focus();try{el.setSelectionRange(p,p);}catch(_){}}};
   if(v.querySelector('#waText'))v.querySelector('#waText').oninput=e=>ui.waText=e.target.value;
@@ -617,18 +681,20 @@ function renderRecharges(v){
   v.querySelector('#rechargeDate').onchange=e=>{ui.rechargeDate=e.target.value||refToday();render();};
   const prev=()=>{const c=n(v.querySelector('#rechCanal').value),cb=n(v.querySelector('#rechCanalbox').value),ct=n(v.querySelector('#rechCredited').value),comm=c*rc+cb*rcb,exp=c*(1+rc)+cb*(1+rcb);let ctrl='';if(ct>0){const d=ct-exp;ctrl=Math.abs(d)<=1?'<div style="color:#166534;font-weight:700">✅ Contrôle OK</div>':`<div style="color:#991b1b;font-weight:700">⚠️ Écart de ${d>0?'+':''}${fmtMoney(d)} (attendu ${fmtMoney(exp)})</div>`;}v.querySelector('#rechPreview').innerHTML=`<strong>Montant porté au solde pour ventes (hors commission) :</strong> Canal+ ${fmtMoney(c)} · CanalBox ${fmtMoney(cb)} · Total ${fmtMoney(c+cb)}<br><strong>Commission grossiste calculée (séparée, non ajoutée au solde) :</strong> ${fmtMoney(comm)}`;};
   v.querySelector('#rechCanal').addEventListener('input',prev);v.querySelector('#rechCanalbox').addEventListener('input',prev);v.querySelector('#rechCredited').addEventListener('input',prev);prev();
-  if(v.querySelector('#saveRecharge'))v.querySelector('#saveRecharge').onclick=()=>{if(!requireCan('recharges.edit'))return;if(isDateLocked(date)&&currentUser().role!=='admin'){alert('Recharge verrouillée.');return;}upsertRecharge(date,Math.max(0,n(v.querySelector('#rechCanal').value)),Math.max(0,n(v.querySelector('#rechCanalbox').value)),Math.max(0,n(v.querySelector('#rechCredited').value)),v.querySelector('#rechNote').value.trim());saveState();toast('Recharge enregistrée');render();};
-  v.querySelectorAll('[data-del-recharge]').forEach(b=>b.onclick=()=>{if(!requireCan('recharges.delete'))return;if(!confirm('Supprimer ?'))return;const r=state.recharges.find(x=>x.id===b.dataset.delRecharge);if(r&&isDateLocked(r.date)&&currentUser().role!=='admin'){alert('Verrouillé.');return;}if(r)markDeleted('recharges',r.id);state.recharges=state.recharges.filter(x=>x.id!==b.dataset.delRecharge);saveState();render();});
+  if(v.querySelector('#saveRecharge'))v.querySelector('#saveRecharge').onclick=()=>{if(!requireCan('recharges.edit'))return;if(isDateLocked(date)&&currentUser().role!=='admin'&&!hasDateUnlock(date)){alert('Recharge verrouillée.');return;}upsertRecharge(date,Math.max(0,n(v.querySelector('#rechCanal').value)),Math.max(0,n(v.querySelector('#rechCanalbox').value)),Math.max(0,n(v.querySelector('#rechCredited').value)),v.querySelector('#rechNote').value.trim());saveState();toast('Recharge enregistrée');render();};
+  v.querySelectorAll('[data-del-recharge]').forEach(b=>b.onclick=()=>{if(!requireCan('recharges.delete'))return;if(!confirm('Supprimer ?'))return;const r=state.recharges.find(x=>x.id===b.dataset.delRecharge);if(r&&isDateLocked(r.date)&&currentUser().role!=='admin'&&!hasDateUnlock(r.date)){alert('Verrouillé.');return;}if(r)markDeleted('recharges',r.id);state.recharges=state.recharges.filter(x=>x.id!==b.dataset.delRecharge);saveState();render();});
 }
 
 /* =========================================================
-   NOUVEL ONGLET ROULEMENT / TRESORERIE
+   ONGLET ROULEMENT
 ========================================================= */
 function renderRoulement(v){
   const date=ui.roulementDate||refToday();
   const ed=can('roulement.edit');
   const locked=!canEditDate(date);
   const lm=locked?lockReason(date):'';
+  const unlockedForUser=hasDateUnlock(date);
+  const isAdmin=currentUser()&&currentUser().role==='admin';
   let row=getRoulementByDate(date);
   const soldeDate=soldeUpTo(date);
   if(!row){
@@ -639,7 +705,6 @@ function renderRoulement(v){
   const tot=computeRoulementTotals(row);
   const th=Number(state.roulementConfig?.lowFundThreshold)||0;
 
-  // Liste triée
   let rows=state.roulements.filter(r=>!ui.roulementMonth||String(r.date).slice(0,7)===ui.roulementMonth);
   rows=rows.slice().sort((a,b)=>{
     const ta=computeRoulementTotals(a),tb=computeRoulementTotals(b);
@@ -649,12 +714,9 @@ function renderRoulement(v){
     if(ui.roulementSort==='etat_asc')return ta.etatDuFond-tb.etatDuFond;
     return String(b.date).localeCompare(String(a.date));
   });
-
-  // Sparkline évolution (30 derniers ou mois)
   const sortedAsc=rows.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   const valsFond=sortedAsc.map(r=>computeRoulementTotals(r).actifNet);
   const valsEtat=sortedAsc.map(r=>computeRoulementTotals(r).etatDuFond);
-
   const histFond=(state.roulementConfig?.fondHistory||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 
   const inputRow=(key,label,icon,val,commentKey,commentVal)=>`<div class="roum-row">
@@ -662,7 +724,6 @@ function renderRoulement(v){
     <input class="input num-input roum-in" data-key="${key}" inputmode="decimal" value="${val?val:''}" placeholder="0" ${ed&&!locked?'':'disabled'}>
     <input class="input roum-comment" data-ckey="${commentKey}" value="${esc(commentVal||'')}" placeholder="Commentaire (optionnel)" ${ed&&!locked?'':'disabled'}>
   </div>`;
-
   const aRembHtml=(row.aRembourser||[]).map((it,idx)=>`<div class="roum-row">
     <input class="input" data-ar-label="${idx}" value="${esc(it.label||('A REMBOURSER '+(idx+1)))}" placeholder="Libellé / Client" ${ed&&!locked?'':'disabled'}>
     <input class="input num-input roum-in-ar" data-ar-amount="${idx}" inputmode="decimal" value="${it.amount?it.amount:''}" placeholder="0" ${ed&&!locked?'':'disabled'}>
@@ -686,6 +747,8 @@ function renderRoulement(v){
     </tr>`;
   }).join(''):`<tr><td colspan="11" class="small">Aucun roulement enregistré pour ce filtre.</td></tr>`;
 
+  const unlockBtnHtml=isAdmin?`<button class="btn btn-sm btn-primary" id="adminUnlockDate">🔓 Autoriser le gérant pour cette date</button>`:'';
+
   v.innerHTML=clockBannerHtml()+`
   <div class="section">
     <h2>💰 Roulement / Trésorerie journalière</h2>
@@ -695,8 +758,10 @@ function renderRoulement(v){
       <button class="btn btn-sm" id="roumYesterday">Hier</button>
       <button class="btn btn-sm btn-cyan" id="roumRefreshSolde" ${ed&&!locked?'':'disabled'}>🔄 Reporter soldes machine C+ / CB</button>
       <span class="badge cyan">Fond alloué à cette date : ${fmtMoney(tot.fondAlloue)}</span>
+      ${unlockBtnHtml}
     </div>
-    ${locked?`<div class="lock-banner">🔒 ${esc(lm)} — Lecture seule.</div>`:''}
+    ${unlockedForUser?`<div class="unlock-banner">🔓 Cette date a été déverrouillée par l’administrateur pour vous.</div>`:''}
+    ${locked?`<div class="lock-banner">🔒 ${esc(lm)} — Lecture seule pour le gérant. L’administrateur peut autoriser cette date avec le bouton ci-dessus.</div>`:''}
     ${th>0&&tot.actifNet<th?`<div class="alert-item alert-orange">⚠️ Alerte : Actif net (${fmtMoney(tot.actifNet)}) inférieur au seuil du fond (${fmtMoney(th)})</div>`:''}
     ${tot.etatDuFond<0?`<div class="alert-item alert-red">⚠️ État du fond négatif : ${fmtMoney(tot.etatDuFond)} par rapport au fond alloué (${fmtMoney(tot.fondAlloue)})</div>`:''}
 
@@ -724,7 +789,6 @@ function renderRoulement(v){
         ${inputRow('autre2','AUTRE 2','➕',row.autre2,'autre2',row.comments?.autre2)}
         ${inputRow('autre3','AUTRE 3','➕',row.autre3,'autre3',row.comments?.autre3)}
       </div>
-
       <div class="panel panel-canalbox">
         <div class="panel-head"><h3>2. À Rembourser / Créances (bas)</h3><span class="small">Montants payés en avance / en sus</span></div>
         ${aRembHtml}
@@ -741,7 +805,7 @@ function renderRoulement(v){
           <input class="input" id="roumPhoneAirCom" value="${esc(row.phoneAirtelComment||'')}" placeholder="Commentaire" ${ed&&!locked?'':'disabled'}>
         </div>
         <div class="field" style="margin-top:8px"><label>Note générale du jour</label><textarea class="input" id="roumNote" rows="2" ${ed&&!locked?'':'disabled'}>${esc(row.note||'')}</textarea></div>
-        ${ed&&!locked?`<div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="roumSave">💾 Enregistrer le roulement du ${esc(fmtDay(date))}</button></div>`:''}
+        ${ed&&!locked?`<div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="roumSave">💾 Enregistrer le roulement du ${esc(fmtDay(date))}</button></div>`:`<p class="small">Mode lecture seule (journée verrouillée ou droits insuffisants).</p>`}
       </div>
     </div>
   </div>
@@ -796,10 +860,10 @@ function renderRoulement(v){
     </table></div>
   </div>`;
 
-  // Handlers Roulement
   v.querySelector('#roumDate').onchange=e=>{ui.roulementDate=e.target.value||refToday();render();};
   v.querySelector('#roumToday').onclick=()=>{ui.roulementDate=refToday();render();};
   v.querySelector('#roumYesterday').onclick=()=>{ui.roulementDate=refDateMinus(1);render();};
+  if(v.querySelector('#adminUnlockDate'))v.querySelector('#adminUnlockDate').onclick=()=>{grantDateUnlock(date,'role:manager','Déverrouillage depuis Roulement');};
   v.querySelector('#roumRefreshSolde').onclick=()=>{
     if(!requireCan('roulement.edit'))return;
     const s=soldeUpTo(date);
@@ -812,7 +876,7 @@ function renderRoulement(v){
   if(v.querySelector('#roumSave')){
     v.querySelector('#roumSave').onclick=()=>{
       if(!requireCan('roulement.edit'))return;
-      if(isDateLocked(date)&&currentUser().role!=='admin'){alert('Date verrouillée.');return;}
+      if(isDateLocked(date)&&currentUser().role!=='admin'&&!hasDateUnlock(date)){alert('Date verrouillée.');return;}
       let target=getRoulementByDate(date);
       if(!target){target=defaultRoulementRow(date);state.roulements.push(target);}
       const getVal=k=>{const el=v.querySelector('.roum-in[data-key="'+k+'"]');return el?Math.max(0,n(el.value)):0;};
@@ -917,16 +981,42 @@ function renderParametres(v){
   const s=state.settings,cur=s.currency,u=currentUser();
   const dcRows=(state.diverseCommissions||[]).map(dc=>{const bl={salesC:'Ventes C+',salesCB:'Ventes CB',salesTotal:'Total ventes',rechargeC:'Recharges C+',rechargeCB:'Recharges CB',rechargeTotal:'Total recharges',none:'Aucune'};return `<tr><td><strong>${esc(dc.label)}</strong></td><td>${dc.type==='percent'?'%':'Fixe'}</td><td>${esc(bl[dc.base]||dc.base)}</td><td>${esc(dc.sign)} ${dc.type==='percent'?dc.value+'%':fmtMoney(dc.value)}</td><td>${dc.month?esc(monthLabel(dc.month)):'Tous'}</td><td><span class="badge ${dc.active?'green':''}">${dc.active?'Active':'Inactive'}</span></td><td><button class="btn btn-sm" data-edit-dc="${esc(dc.id)}">Mod.</button><button class="btn btn-sm" data-toggle-dc="${esc(dc.id)}">${dc.active?'Désact.':'Activer'}</button><button class="btn btn-sm btn-danger" data-del-dc="${esc(dc.id)}">Suppr.</button></td></tr>`;}).join('');
   const uRows=state.users.map(x=>{const self=x.id===u.id;const permChecks=ALL_PERMS.map(([k,lbl])=>`<label class="perm-item"><input type="checkbox" data-u-perm="${esc(x.id)}" data-perm-key="${k}" ${Array.isArray(x.customPerms)?(x.customPerms.includes(k)?'checked':''):((PERMS[k]||[]).includes(x.role)?'checked':'')}> ${esc(lbl)}</label>`).join('');
-  return `<tr><td><strong>${esc(x.name)}</strong>${self?' <span class="badge cyan">Vous</span>':''}<div class="small">Accès personnalisés : ${Array.isArray(x.customPerms)?x.customPerms.length+' droit(s) spécifiques':'selon rôle ('+ROLE_LABELS[x.role]+')'}</div><details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;color:#b45309">🔐 Accès détaillés</summary><div class="perm-grid">${permChecks}</div><div class="flex" style="margin-top:6px"><button class="btn btn-sm btn-primary" data-save-perms="${esc(x.id)}">💾 Enregistrer accès</button><button class="btn btn-sm" data-reset-perms="${esc(x.id)}">↩️ Réinitialiser selon rôle</button></div></details></td><td><select class="input" data-role-user="${esc(x.id)}" style="min-height:32px;padding:4px">${['admin','manager','viewer'].map(r=>`<option value="${r}" ${x.role===r?'selected':''}>${ROLE_LABELS[r]}</option>`).join('')}</select></td><td><input type="checkbox" data-active-user="${esc(x.id)}" ${x.active?'checked':''}></td><td>${esc(fmtDateTime(x.createdAt))}</td><td><button class="btn btn-sm" data-reset-pin="${esc(x.id)}">Changer mot de passe</button>${!self?`<button class="btn btn-sm btn-danger" data-del-user="${esc(x.id)}">Suppr.</button>`:''}</td></tr>`;}).join('');
+  return `<tr><td><strong>${esc(x.name)}</strong>${self?' <span class="badge cyan">Vous</span>':''}<div class="small">Accès : ${Array.isArray(x.customPerms)?x.customPerms.length+' droit(s) personnalisés':'selon rôle ('+ROLE_LABELS[x.role]+')'}</div><details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;color:#b45309">🔐 Accès détaillés</summary><div class="perm-grid">${permChecks}</div><div class="flex" style="margin-top:6px"><button class="btn btn-sm btn-primary" data-save-perms="${esc(x.id)}">💾 Enregistrer accès</button><button class="btn btn-sm" data-reset-perms="${esc(x.id)}">↩️ Réinitialiser selon rôle</button></div></details></td><td><select class="input" data-role-user="${esc(x.id)}" style="min-height:32px;padding:4px">${['admin','manager','viewer'].map(r=>`<option value="${r}" ${x.role===r?'selected':''}>${ROLE_LABELS[r]}</option>`).join('')}</select></td><td><input type="checkbox" data-active-user="${esc(x.id)}" ${x.active?'checked':''}></td><td>${esc(fmtDateTime(x.createdAt))}</td><td><button class="btn btn-sm" data-reset-pin="${esc(x.id)}">Mot de passe</button>${!self?`<button class="btn btn-sm btn-danger" data-del-user="${esc(x.id)}">Suppr.</button>`:''}</td></tr>`;}).join('');
   const aRows=(state.audit||[]).slice().reverse().slice(0,80).map(a=>`<tr><td>${esc(fmtDateTime(a.at))}</td><td>${esc(a.userName)} (${esc(ROLE_LABELS[a.role]||a.role)})</td><td>${esc(a.action)}</td><td class="small" style="white-space:normal;max-width:400px">${esc(a.details)}</td></tr>`).join('');
   const lockedM=(s.lockedMonths||[]).slice().sort().reverse(),lmHtml=lockedM.length?lockedM.map(m=>`<tr><td>${esc(monthLabel(m))}</td><td>Verrouillé</td><td><button class="btn btn-sm btn-danger" data-unlock-month="${esc(m)}">🔓 Rouvrir</button></td></tr>`).join(''):'<tr><td colspan="3" class="small">Aucun mois clôturé.</td></tr>';
+  const unlocks=(s.dateUnlocks||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const unlockRows=unlocks.length?unlocks.map(x=>{
+    const target=x.userId==='all'?'Tous':x.userId==='role:manager'?'Gérant':(state.users.find(u=>u.id===x.userId)?.name||x.userId);
+    return `<tr><td><strong>${esc(fmtDay(x.date))}</strong></td><td>${esc(target)}</td><td>${esc(x.note||'')}</td><td>${esc(x.grantedBy||'')} · ${esc(fmtDateTime(x.grantedAt))}</td><td><button class="btn btn-sm btn-danger" data-revoke-unlock="${esc(x.id)}">🗑️ Révoquer</button></td></tr>`;
+  }).join(''):'<tr><td colspan="5" class="small">Aucune autorisation ponctuelle.</td></tr>';
   const vRows=vault.length?vault.slice().reverse().map((b,idx)=>`<tr><td>${esc(fmtDateTime(b.meta.createdAt))}</td><td><span class="badge ${b.meta.type==='complet'?'green':b.meta.type==='differentiel'?'cyan':'orange'}">${esc(b.meta.type)}</span></td><td>${b.data.counts?('Ventes:'+b.data.counts.sales+' · Rech:'+b.data.counts.recharges+' · Roum:'+(b.data.counts.roulements||0)):'Complet'}</td><td><button class="btn btn-sm" data-dl-vault="${vault.length-1-idx}">⬇️</button><button class="btn btn-sm btn-primary" data-restore-vault="${vault.length-1-idx}">♻️ Restaurer</button></td></tr>`).join(''):'<tr><td colspan="4" class="small">Aucune sauvegarde dans le coffre.</td></tr>';
+
   v.innerHTML=`<div class="section"><h2>💾 Sauvegardes automatiques programmées</h2><div class="grid-3"><div class="field"><label>Activer la sauvegarde auto</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="bkEnabled" ${backupCfg.enabled?'checked':''}> Activée</label></div><div class="field"><label>Type de sauvegarde</label><select id="bkMode" class="input"><option value="complet" ${backupCfg.mode==='complet'?'selected':''}>Complète</option><option value="differentiel" ${backupCfg.mode==='differentiel'?'selected':''}>Différentielle</option><option value="incrementiel" ${backupCfg.mode==='incrementiel'?'selected':''}>Incrémentielle</option></select></div><div class="field"><label>Planification</label><select id="bkSched" class="input"><option value="interval" ${backupCfg.scheduleType==='interval'?'selected':''}>Toutes les X minutes</option><option value="daily" ${backupCfg.scheduleType==='daily'?'selected':''}>Chaque jour à heure fixe</option></select></div><div class="field"><label>Intervalle (minutes)</label><input id="bkInterval" type="number" min="1" class="input" value="${backupCfg.intervalMinutes}"></div><div class="field"><label>Heure quotidienne (HH:MM)</label><input id="bkDaily" type="time" class="input" value="${backupCfg.dailyTime}"></div><div class="field"><label>Nombre max dans le coffre</label><input id="bkKeep" type="number" min="1" max="30" class="input" value="${backupCfg.keepMax}"></div><div class="field"><label>Téléchargement auto .json</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="bkAutoDl" ${backupCfg.autoDownload?'checked':''}> Télécharger le fichier</label></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="saveBkCfg">💾 Enregistrer la planification</button><button class="btn btn-cyan" id="runBkNow">▶️ Sauvegarder maintenant (${backupCfg.mode})</button></div><h3 style="margin-top:16px">Coffre local (${vault.length})</h3><div class="table-wrap"><table class="table"><thead><tr><th>Date/heure</th><th>Type</th><th>Contenu</th><th></th></tr></thead><tbody>${vRows}</tbody></table></div></div>
-  <div class="section"><h2>🔐 Verrouillage & clôture</h2><div class="grid-3"><div class="field"><label>Verrouiller après (jours, 0=désactivé)</label><input id="setLockDays" type="number" min="0" class="input" value="${s.lockAfterDays}"></div><div class="field"><label>Décalage fuseau (min, 60=Gabon)</label><input id="setTzOffset" type="number" step="15" class="input" value="${s.referenceTimezoneOffset}"></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="saveLockSettings">💾 Enregistrer</button></div><h3 style="margin-top:16px">Clôturer un mois</h3><div class="controls"><input id="lockMonthInput" type="month" class="input" value="${currentMonth()}"><button class="btn btn-primary" id="lockMonthBtn">🔒 Clôturer</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Mois clôturé</th><th>Statut</th><th></th></tr></thead><tbody>${lmHtml}</tbody></table></div></div>
+  <div class="section"><h2>🔐 Verrouillage & clôture (Gèle après 48h)</h2>
+    <div class="grid-3">
+      <div class="field"><label>Geler les modifications après (heures) — 48h par défaut</label><input id="setLockHours" type="number" min="0" step="1" class="input" value="${s.lockAfterHours}"></div>
+      <div class="field"><label>Décalage fuseau (min, 60=Gabon)</label><input id="setTzOffset" type="number" step="15" class="input" value="${s.referenceTimezoneOffset}"></div>
+    </div>
+    <div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="saveLockSettings">💾 Enregistrer</button></div>
+    <div class="note-box" style="margin-top:10px">Avec 48h : aujourd’hui et hier restent modifiables par le gérant ; la journée d’avant se verrouille automatiquement 48h après son début (00h00 heure Gabon). L’administrateur peut toujours modifier, et peut autoriser une date précise ci-dessous.</div>
+    <h3 style="margin-top:16px">🔓 Déverrouillage / Autorisation ponctuelle par date</h3>
+    <div class="controls">
+      <div class="field"><label>Date à autoriser</label><input type="date" id="unlockDateInput" class="input" value="${refToday()}"></div>
+      <div class="field"><label>Bénéficiaire</label><select id="unlockUserInput" class="input">
+        <option value="role:manager">Gérant (tous les gérants)</option>
+        <option value="all">Tous les utilisateurs</option>
+        ${state.users.filter(x=>x.active&&x.role!=='admin').map(x=>`<option value="${esc(x.id)}">${esc(x.name)} (${esc(ROLE_LABELS[x.role])})</option>`).join('')}
+      </select></div>
+      <div class="field"><label>Note / Motif</label><input id="unlockNoteInput" class="input" placeholder="Ex: correction demandée"></div>
+      <button class="btn btn-primary" id="addUnlockBtn">🔓 Autoriser cette date</button>
+    </div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Date autorisée</th><th>Bénéficiaire</th><th>Note</th><th>Accordée par / le</th><th></th></tr></thead><tbody>${unlockRows}</tbody></table></div>
+    <h3 style="margin-top:16px">Clôturer un mois</h3><div class="controls"><input id="lockMonthInput" type="month" class="input" value="${currentMonth()}"><button class="btn btn-primary" id="lockMonthBtn">🔒 Clôturer</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Mois clôturé</th><th>Statut</th><th></th></tr></thead><tbody>${lmHtml}</tbody></table></div>
+  </div>
   <div class="section"><h2>⚙️ Commissions</h2><div class="grid-3"><div class="field"><label>Grossiste Canal+ (%)</label><input id="setGC" type="number" step="0.01" class="input" value="${s.grossisteCanal}"></div><div class="field"><label>Grossiste CanalBox (%)</label><input id="setGCB" type="number" step="0.01" class="input" value="${s.grossisteCanalbox}"></div><div class="field"><label>Partenaire C+ défaut (%)</label><input id="setPC" type="number" step="0.01" class="input" value="${s.defaultPartnerCanal}"></div><div class="field"><label>Partenaire CB défaut (%)</label><input id="setPCB" type="number" step="0.01" class="input" value="${s.defaultPartnerCanalbox}"></div><div class="field"><label>Solde initial C+</label><input id="setIC" type="number" class="input" value="${s.initialCanal}"></div><div class="field"><label>Solde initial CB</label><input id="setICB" type="number" class="input" value="${s.initialCanalbox}"></div><div class="field"><label>Seuil alerte solde bas</label><input id="setLow" type="number" class="input" value="${s.lowBalanceThreshold}"></div><div class="field"><label>Alerte impayés (jours)</label><input id="setUnpaid" type="number" class="input" value="${s.unpaidAlertDays}"></div></div><div class="flex" style="margin-top:12px"><button class="btn btn-primary" id="saveSettings">💾 Enregistrer</button><button class="btn" id="applyDefaultRates">Appliquer taux par défaut à tous</button></div></div>
   <div class="section"><h2>💱 Devise d’affichage</h2><div class="grid-3"><div class="field"><label>Symbole</label><input id="curSymbol" class="input" value="${esc(cur.symbol)}"></div><div class="field"><label>Position</label><select id="curPosition" class="input"><option value="after" ${cur.position==='after'?'selected':''}>Après</option><option value="before" ${cur.position==='before'?'selected':''}>Avant</option></select></div><div class="field"><label>Séparateur milliers</label><select id="curSep" class="input"><option value=" " ${cur.separator===' '?'selected':''}>Espace</option><option value="," ${cur.separator===','?'selected':''}>Virgule</option><option value="." ${cur.separator==='.'?'selected':''}>Point</option><option value="" ${cur.separator===''?'selected':''}>Aucun</option></select></div><div class="field"><label>Décimales</label><input id="curDecimals" type="number" min="0" max="4" class="input" value="${cur.decimals}"></div><div class="field"><label>Séparateur décimal</label><select id="curDecSep" class="input"><option value="," ${cur.decimalSeparator===','?'selected':''}>Virgule</option><option value="." ${cur.decimalSeparator==='.'?'selected':''}>Point</option></select></div><div class="field"><label>Devise secondaire</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="curSecEnabled" ${cur.secondaryEnabled?'checked':''}> Activer</label></div><div class="field"><label>Symbole secondaire</label><input id="curSecSymbol" class="input" value="${esc(cur.secondarySymbol)}"></div><div class="field"><label>Taux de change</label><input id="curSecRate" type="number" step="0.000001" class="input" value="${cur.secondaryRate}"></div></div><div class="note-box" id="curPreview" style="margin-top:12px"></div><div class="flex" style="margin-top:12px"><button class="btn btn-primary" id="saveCurrency">💾 Enregistrer devise</button></div></div>
   <div class="section"><h2>➕ Commissions diverses</h2><div class="grid-3"><div class="field"><label>Libellé</label><input id="dcLabel" class="input"></div><div class="field"><label>Type</label><select id="dcType" class="input"><option value="percent">%</option><option value="fixed">Fixe</option></select></div><div class="field"><label>Base</label><select id="dcBase" class="input"><option value="none">Aucune</option><option value="salesC">Ventes C+</option><option value="salesCB">Ventes CB</option><option value="salesTotal">Total ventes</option><option value="rechargeC">Recharges C+</option><option value="rechargeCB">Recharges CB</option><option value="rechargeTotal">Total recharges</option></select></div><div class="field"><label>Valeur</label><input id="dcValue" type="number" step="0.01" class="input"></div><div class="field"><label>Signe</label><select id="dcSign" class="input"><option value="+">+ Ajout</option><option value="-">− Déduction</option></select></div><div class="field"><label>Mois (optionnel)</label><input id="dcMonth" type="month" class="input"></div><div class="field"><label>Active</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="dcActive" checked> Active</label></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="dcSave">➕ Ajouter</button><button class="btn" id="dcCancel" style="display:none">Annuler</button><input type="hidden" id="dcId"></div><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>Libellé</th><th>Type</th><th>Base</th><th>Valeur</th><th>Mois</th><th>Statut</th><th></th></tr></thead><tbody>${dcRows||'<tr><td colspan="7" class="small">Aucune.</td></tr>'}</tbody></table></div></div>
-  <div class="section"><h2>🔐 Utilisateurs & accès granulaires</h2><div class="grid-3"><div class="field"><label>Nom</label><input id="userName" class="input"></div><div class="field"><label>Rôle de base</label><select id="userRole" class="input"><option value="manager">Gérant</option><option value="viewer">Lecture seule</option><option value="admin">Administrateur</option></select></div><div class="field"><label>Mot de passe (min 4 car.)</label><input id="userPin" type="password" class="input"></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="addUser">➕ Créer l’utilisateur</button></div><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>Nom & accès détaillés</th><th>Rôle</th><th>Actif</th><th>Créé le</th><th></th></tr></thead><tbody>${uRows}</tbody></table></div></div>
+  <div class="section"><h2>🔐 Utilisateurs & accès granulaires</h2><div class="grid-3"><div class="field"><label>Nom</label><input id="userName" class="input"></div><div class="field"><label>Rôle de base</label><select id="userRole" class="input"><option value="manager">Gérant</option><option value="viewer">Lecture seule</option><option value="admin">Administrateur</option></select></div><div class="field"><label>Mot de passe (min 4 car.)</label><input id="userPin" type="password" class="input"></div></div><div class="flex" style="margin-top:10px"><button class="btn btn-primary" id="addUser">➕ Créer l’utilisateur</button><button class="btn" id="grantAllManagerRoum">✅ Donner accès Roulement à tous les gérants</button></div><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>Nom & accès détaillés</th><th>Rôle</th><th>Actif</th><th>Créé le</th><th></th></tr></thead><tbody>${uRows}</tbody></table></div></div>
   <div class="section"><h2>📜 Journal des actions</h2><div class="table-wrap"><table class="table"><thead><tr><th>Date/heure</th><th>Utilisateur</th><th>Action</th><th>Détails</th></tr></thead><tbody>${aRows||'<tr><td colspan="4" class="small">Aucune action.</td></tr>'}</tbody></table></div></div>
   <div class="section"><h2>💾 Sauvegarde / restauration manuelle</h2><div class="flex"><button class="btn" id="exportJson">⬇️ Exporter JSON (sauvegarde)</button><label class="btn" style="cursor:pointer">⬆️ Importer JSON<input type="file" id="importJson" accept=".json" style="display:none"></label><button class="btn" id="exportSalesCsv">⬇️ Export ventes CSV</button><button class="btn" id="exportRechargesCsv">⬇️ Export recharges CSV</button><button class="btn" id="loadDemo">🎬 Démo</button><button class="btn btn-danger" id="resetAll">🗑️ Réinitialiser</button></div></div>`;
 
@@ -934,7 +1024,9 @@ function renderParametres(v){
   v.querySelector('#runBkNow').onclick=()=>{if(!requireCan('backup.manage'))return;runBackup(backupCfg.mode,false);};
   v.querySelectorAll('[data-dl-vault]').forEach(b=>b.onclick=()=>{const idx=Number(b.dataset.dlVault),bk=vault[idx];if(bk)download('backup-'+bk.meta.type+'-'+bk.meta.id+'.json',JSON.stringify(bk,null,2));});
   v.querySelectorAll('[data-restore-vault]').forEach(b=>b.onclick=()=>{if(!requireCan('backup.manage'))return;const idx=Number(b.dataset.restoreVault),bk=vault[idx];if(!bk)return;if(!confirm('Restaurer cette sauvegarde ('+bk.meta.type+') ?'))return;try{restoreFromBackupPayload(bk);state._settingsUpdatedAt=Date.now();saveState();toast('Sauvegarde restaurée');render();}catch(e){alert(e.message);}});
-  v.querySelector('#saveLockSettings').onclick=()=>{if(!requireCan('settings.edit'))return;state.settings.lockAfterDays=Math.max(0,Math.round(n(v.querySelector('#setLockDays').value)));state.settings.referenceTimezoneOffset=Math.round(n(v.querySelector('#setTzOffset').value));state._settingsUpdatedAt=Date.now();saveState();toast('Enregistré');render();};
+  v.querySelector('#saveLockSettings').onclick=()=>{if(!requireCan('settings.edit'))return;const hrs=Math.max(0,Math.round(n(v.querySelector('#setLockHours').value)));state.settings.lockAfterHours=hrs;state.settings.lockAfterDays=hrs/24;state.settings.referenceTimezoneOffset=Math.round(n(v.querySelector('#setTzOffset').value));state._settingsUpdatedAt=Date.now();saveState();toast('Verrouillage enregistré (gel après '+hrs+'h)');render();};
+  if(v.querySelector('#addUnlockBtn'))v.querySelector('#addUnlockBtn').onclick=()=>{if(!requireCan('settings.edit'))return;const d=v.querySelector('#unlockDateInput').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){alert('Date invalide.');return;}grantDateUnlock(d,v.querySelector('#unlockUserInput').value,v.querySelector('#unlockNoteInput').value.trim());};
+  v.querySelectorAll('[data-revoke-unlock]').forEach(b=>b.onclick=()=>{if(!requireCan('settings.edit'))return;if(!confirm('Révoquer cette autorisation ?'))return;revokeDateUnlock(b.dataset.revokeUnlock);});
   v.querySelector('#lockMonthBtn').onclick=()=>{if(!requireCan('months.lock'))return;const m=v.querySelector('#lockMonthInput').value;if(!/^\d{4}-\d{2}$/.test(m)||isMonthLocked(m))return;if(!confirm('Clôturer '+monthLabel(m)+' ?'))return;state.settings.lockedMonths=[...state.settings.lockedMonths,m];state._settingsUpdatedAt=Date.now();saveState();render();};
   v.querySelectorAll('[data-unlock-month]').forEach(b=>b.onclick=()=>{if(!requireCan('months.lock'))return;if(!confirm('Rouvrir ?'))return;state.settings.lockedMonths=state.settings.lockedMonths.filter(x=>x!==b.dataset.unlockMonth);state._settingsUpdatedAt=Date.now();saveState();render();});
   v.querySelector('#saveSettings').onclick=()=>{if(!requireCan('settings.edit'))return;state.settings.grossisteCanal=Math.max(0,n(v.querySelector('#setGC').value));state.settings.grossisteCanalbox=Math.max(0,n(v.querySelector('#setGCB').value));state.settings.defaultPartnerCanal=Math.max(0,n(v.querySelector('#setPC').value));state.settings.defaultPartnerCanalbox=Math.max(0,n(v.querySelector('#setPCB').value));state.settings.initialCanal=n(v.querySelector('#setIC').value);state.settings.initialCanalbox=n(v.querySelector('#setICB').value);state.settings.lowBalanceThreshold=Math.max(0,n(v.querySelector('#setLow').value));state.settings.unpaidAlertDays=Math.max(0,n(v.querySelector('#setUnpaid').value));state._settingsUpdatedAt=Date.now();saveState();toast('Paramètres enregistrés');render();};
@@ -950,6 +1042,7 @@ function renderParametres(v){
   v.querySelectorAll('[data-toggle-dc]').forEach(b=>b.onclick=()=>{const dc=state.diverseCommissions.find(x=>x.id===b.dataset.toggleDc);if(dc){dc.active=!dc.active;dc._updatedAt=Date.now();saveState();render();}});
   v.querySelectorAll('[data-del-dc]').forEach(b=>b.onclick=()=>{if(!confirm('Supprimer ?'))return;const dc=state.diverseCommissions.find(x=>x.id===b.dataset.delDc);if(dc)markDeleted('diverseCommissions',dc.id);state.diverseCommissions=state.diverseCommissions.filter(x=>x.id!==b.dataset.delDc);saveState();render();});
   v.querySelector('#addUser').onclick=()=>{if(!requireCan('users.edit'))return;const name=v.querySelector('#userName').value.trim(),role=v.querySelector('#userRole').value,pwd=v.querySelector('#userPin').value.trim();if(!name||pwd.length<4){alert('Nom obligatoire et mot de passe min 4 caractères.');return;}if(state.users.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('Existe déjà');return;}state.users.push({id:uid(),name,role,pinHash:hashPin(pwd),active:true,createdAt:new Date().toISOString(),_updatedAt:Date.now(),customPerms:null});saveState();toast('Utilisateur créé');render();};
+  if(v.querySelector('#grantAllManagerRoum'))v.querySelector('#grantAllManagerRoum').onclick=()=>{if(!requireCan('users.edit'))return;state.users.filter(x=>x.role==='manager').forEach(usr=>{if(Array.isArray(usr.customPerms)){if(!usr.customPerms.includes('roulement.view'))usr.customPerms.push('roulement.view');if(!usr.customPerms.includes('roulement.edit'))usr.customPerms.push('roulement.edit');}usr._updatedAt=Date.now();});saveState();toast('Accès Roulement donné aux gérants');render();};
   v.querySelectorAll('[data-role-user]').forEach(sel=>sel.onchange=()=>{const usr=state.users.find(x=>x.id===sel.dataset.roleUser);if(!usr)return;if(usr.role==='admin'&&usr.active&&sel.value!=='admin'&&state.users.filter(x=>x.role==='admin'&&x.active).length<=1){alert('Garder au moins un admin actif.');render();return;}usr.role=sel.value;usr._updatedAt=Date.now();saveState();render();});
   v.querySelectorAll('[data-active-user]').forEach(ch=>ch.onchange=()=>{const usr=state.users.find(x=>x.id===ch.dataset.activeUser);if(!usr)return;if(!ch.checked&&usr.id===currentUser().id){alert('Impossible de se désactiver.');render();return;}usr.active=ch.checked;usr._updatedAt=Date.now();saveState();render();});
   v.querySelectorAll('[data-save-perms]').forEach(b=>b.onclick=()=>{if(!requireCan('users.edit'))return;const usr=state.users.find(x=>x.id===b.dataset.savePerms);if(!usr)return;const checks=v.querySelectorAll('[data-u-perm="'+b.dataset.savePerms+'"]');const list=[];checks.forEach(c=>{if(c.checked)list.push(c.dataset.permKey);});usr.customPerms=list;usr._updatedAt=Date.now();logAudit('Permissions utilisateur',usr.name+' — '+list.length+' droit(s)');saveState();toast('Accès enregistrés pour '+usr.name);render();});
